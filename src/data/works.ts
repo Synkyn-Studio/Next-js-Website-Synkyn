@@ -35,19 +35,6 @@ export interface Work {
 
 export const WORKS: Work[] = [
   {
-    id: "work-ig-1",
-    slug: "skroman-smart-switches",
-    published: { uploadDate: "2026-07-18T11:23:34+05:30", seconds: 16 },
-    title: "Skroman Smart Switches",
-    logo: "https://www.skromanglobal.com/assets/images/logo/skroman.png",
-    category: "Social Reel",
-    tag: "Reels",
-    ratio: "9:16",
-    thumbnail: "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/For%20Album/Album%20Covers/hf_20260621_211115_a8ae6a61-15eb-4fcd-a87e-8b37d91256cf.png?updatedAt=1784388403481",
-    description: "Your home should be as smart as your smartphone ✨<br><br>Imagine controlling your lights, security, curtains & appliances with just one tap or voice command.<br><br>Welcome to the future with Skroman Smart Home Automation.<br><br>🔥 Smart Lighting<br>🔐 Advanced Home Security<br>🎙 Voice & App Control<br>⚡ Energy Saving Automation<br>🏠 Luxury Smart Living Experience<br><br>Turn your ordinary home into an intelligent lifestyle.<br><br>Comfort. Security. Convenience. All automated.",
-    sources: [{ type: "vimeo", src: "https://player.vimeo.com/video/1211043365" }],
-  },
-  {
     id: "work-dragon",
     title: "Dragon",
     category: "Film / Trailer",
@@ -111,19 +98,6 @@ export const WORKS: Work[] = [
     ],
   },
   {
-    id: "work-skroman",
-    title: "Skroman Automation",
-    logo: "https://www.skromanglobal.com/assets/images/logo/skroman.png",
-    category: "Social Reel",
-    tag: "Instagram",
-    thumbnail: "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/skorman_web.png",
-    description: "<strong>Skroman Smart Home Automation</strong><br><br><strong>Concept:</strong> Intelligent living, reimagined.<br><strong>Focus:</strong> Smart lighting · Home security · Voice & App Control · Energy Automation<br><br><strong>Experience:</strong> A sleek lifestyle film showcasing the seamless intersection of technology, comfort and modern living.",
-    sources: [{ type: "instagram", src: "https://www.instagram.com/reel/DZCmDTOhcIK/" }],
-  },
-];
-
-export const WORKS_ROW: Work[] = [
-  {
     id: "work-tata-sampann-haldi",
     slug: "tata-sampann-haldi",
     published: { uploadDate: "2026-10-13T08:37:17+05:30", seconds: 20 },
@@ -139,19 +113,9 @@ export const WORKS_ROW: Work[] = [
       { type: "vimeo", src: "https://player.vimeo.com/video/1235396466" },
     ],
   },
-  {
-    id: "work-the-reserve-club",
-    slug: "the-reserve-club",
-    published: { uploadDate: "2026-10-13T12:56:43+05:30", seconds: 62 },
-    title: "The Reserve Club",
-    logo: "https://www.thereserveclub.in/assets/images/logo/trc-logo.webp",
-    category: "Ad Film",
-    tag: "Film",
-    ratio: "16:9",
-    thumbnail: "https://ik.imagekit.io/mkzeqs9lt/13-10-26/2.png?updatedAt=1791894484002",
-    description: "<strong>The Reserve Club</strong><br><br><strong>Brand:</strong> The Reserve Club<br><strong>Product:</strong> Gym<br><strong>Line:</strong> Fitness, Redefined",
-    sources: [{ type: "vimeo", src: "https://player.vimeo.com/video/1235488798" }],
-  },
+];
+
+export const WORKS_ROW: Work[] = [
   {
     id: "work-418",
     title: "#418 – The Last Warning",
