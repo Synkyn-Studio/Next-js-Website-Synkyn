@@ -15,6 +15,7 @@ const logoSrc = (file: number | string) =>
 const BRANDS: Logo[] = [
   { name: "TATA", file: 8, label: "brand partner" },
   { name: "RedBus", file: 3, label: "brand partner" },
+  { name: "Dharmayana", file: `${LOGO_BASE}/WhatsApp%20Image%202026-11-30%20at%2012.48.52%20PM.jpeg`, label: "brand partner" },
 ];
 
 const AGENCIES: Logo[] = [
