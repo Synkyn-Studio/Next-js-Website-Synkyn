@@ -15,9 +15,6 @@ const logoSrc = (file: number | string) =>
 const BRANDS: Logo[] = [
   { name: "TATA", file: 8, label: "brand partner" },
   { name: "RedBus", file: 3, label: "brand partner" },
-  { name: "SKROMAN", file: 7, label: "brand partner" },
-  { name: "BLCK", file: "https://ik.imagekit.io/mkzeqs9lt/13-10-26/11.png?updatedAt=1791890163565", label: "brand partner" },
-  { name: "The Reserve Club", file: "https://ik.imagekit.io/mkzeqs9lt/13-10-26/12.png?updatedAt=1791890163748", label: "brand partner" },
 ];
 
 const AGENCIES: Logo[] = [
