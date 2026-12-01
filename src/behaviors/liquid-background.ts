@@ -48,7 +48,7 @@ float fbm(vec2 p) {
   float v = 0.0;
   float a = 0.5;
   mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
-  for (int i = 0; i < 5; i++) {
+  for (int i = 0; i < 4; i++) {
     v += a * noise(p);
     p = m * p;
     a *= 0.5;
@@ -138,8 +138,8 @@ export function liquidBackground(scope: Scope) {
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const resize = () => {
-    // A third to a half of CSS resolution: the image is all soft gradients.
-    const scale = window.innerWidth < 768 ? 0.35 : 0.5;
+    // Well under CSS resolution: the image is all soft gradients, so it upscales invisibly.
+    const scale = window.innerWidth < 768 ? 0.28 : 0.4;
     const w = Math.max(2, Math.round(window.innerWidth * scale));
     const h = Math.max(2, Math.round(window.innerHeight * scale));
     if (canvas.width !== w || canvas.height !== h) {
@@ -158,7 +158,17 @@ export function liquidBackground(scope: Scope) {
     mouse.tx = e.clientX / window.innerWidth;
     mouse.ty = 1 - e.clientY / window.innerHeight;
   }, { passive: true });
-  const readScroll = () => { scrollTarget = (window.scrollY / Math.max(1, window.innerHeight)) * 0.22; };
+  /*
+    While the page is actively scrolling the flow holds its last frame: the
+    GPU goes to scrolling, which is where a dropped frame is felt. It resumes
+    ~180ms after the last scroll event; a slow flow pausing that briefly is
+    not noticeable. (The section cut-off still tracks scroll: that is CSS.)
+  */
+  let scrollingUntil = 0;
+  const readScroll = () => {
+    scrollTarget = (window.scrollY / Math.max(1, window.innerHeight)) * 0.22;
+    scrollingUntil = performance.now() + 180;
+  };
   scope.on(window, "scroll", readScroll, { passive: true });
   readScroll();
   scroll = scrollTarget;
@@ -234,7 +244,7 @@ export function liquidBackground(scope: Scope) {
   };
   const frame = (now: number) => {
     if (!running) return;
-    if (now - last >= 33) { last = now; draw(now); } // ~30fps is plenty for a slow flow
+    if (now - last >= 40 && now > scrollingUntil) { last = now; draw(now); } // ~25fps is plenty for a slow flow
     scope.raf(frame);
   };
   function play() {

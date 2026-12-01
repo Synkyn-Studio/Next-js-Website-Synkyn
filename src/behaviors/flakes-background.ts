@@ -26,13 +26,14 @@ export function flakesBackground(scope: Scope) {
   if (!root || !canvas || !ctx) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+  // 1x: the flakes are tiny and soft-edged, so extra density buys nothing but fill cost.
+  const dpr = 1;
   let W = 0;
   let H = 0;
   let flakes: Flake[] = [];
 
   const make = () => {
-    const count = Math.min(64, Math.round((window.innerWidth * window.innerHeight) / 26000));
+    const count = Math.min(46, Math.round((window.innerWidth * window.innerHeight) / 30000));
     flakes = Array.from({ length: count }, () => {
       const depth = Math.random(); // 0 far .. 1 near
       return {
@@ -55,6 +56,7 @@ export function flakesBackground(scope: Scope) {
   };
 
   const draw = (advance: boolean) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = COLOR;
     for (const f of flakes) {
@@ -66,9 +68,8 @@ export function flakesBackground(scope: Scope) {
         if (f.x > W + 12) f.x = -12;
         if (f.y < -12) f.y = H + 12;
       }
-      ctx.save();
-      ctx.translate(f.x, f.y);
-      ctx.rotate(f.rot);
+      const c = Math.cos(f.rot), sn = Math.sin(f.rot);
+      ctx.setTransform(c, sn, -sn, c, f.x, f.y);
       ctx.globalAlpha = f.a;
       ctx.beginPath();
       ctx.moveTo(0, -f.s);
@@ -76,7 +77,6 @@ export function flakesBackground(scope: Scope) {
       ctx.lineTo(-f.s * 0.9, f.s * 0.6);
       ctx.closePath();
       ctx.fill();
-      ctx.restore();
     }
   };
 

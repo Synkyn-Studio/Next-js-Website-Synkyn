@@ -78,20 +78,16 @@
 
 /*
   ---------- Video: a 16:9 frame that dissolves into the page ----------
-  Three mask layers, intersected (all see-through, so the edge melts into
-  whatever is behind the section):
-   1. --edge-x and 2. --edge-y: the same long, eased fade on all four
-      sides (a third of the frame each way), so the picture melts evenly
-      into the page and into the copy it overlaps;
-   3. --blob: a rounded frame whose outline is pushed around by fractal
-      noise and blurred, so the boundary breaks up slightly unevenly instead
-      of reading as a rectangle. Even rows use another noise seed.
+  Two plain gradient mask layers, intersected (see-through, so the edge
+  melts into whatever is behind the section): --edge-x and --edge-y give the
+  same long, eased fade on all four sides (a third of the frame each way).
+  Kept deliberately cheap: no SVG-filter mask and no blended overlay on the
+  video, both of which cost work on every decoded frame.
 */
 .svc-stage {
     --ar: 0.5625; /* height / width: 16:9 */
     --edge-x: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.08) 6%, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.5) 19%, rgba(0, 0, 0, 0.78) 26%, #000 33%, #000 67%, rgba(0, 0, 0, 0.78) 74%, rgba(0, 0, 0, 0.5) 81%, rgba(0, 0, 0, 0.25) 88%, rgba(0, 0, 0, 0.08) 94%, transparent 100%);
     --edge-y: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.08) 6%, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.5) 19%, rgba(0, 0, 0, 0.78) 26%, #000 33%, #000 67%, rgba(0, 0, 0, 0.78) 74%, rgba(0, 0, 0, 0.5) 81%, rgba(0, 0, 0, 0.25) 88%, rgba(0, 0, 0, 0.08) 94%, transparent 100%);
-    --blob: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1600 900%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22f%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.005 0.008%22 numOctaves=%223%22 seed=%227%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2244%22 xChannelSelector=%22R%22 yChannelSelector=%22G%22/%3E%3CfeGaussianBlur stdDeviation=%2234%22/%3E%3C/filter%3E%3Crect x=%2270%22 y=%2260%22 width=%221460%22 height=%22780%22 rx=%22140%22 fill=%22%23fff%22 filter=%22url%28%23f%29%22/%3E%3C/svg%3E");
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -104,30 +100,14 @@
     background: #000;
     z-index: 1;
     order: -1;
-    -webkit-mask-image: var(--edge-x), var(--edge-y), var(--blob);
-    mask-image: var(--edge-x), var(--edge-y), var(--blob);
+    -webkit-mask-image: var(--edge-x), var(--edge-y);
+    mask-image: var(--edge-x), var(--edge-y);
     -webkit-mask-size: 100% 100%;
     mask-size: 100% 100%;
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
+    -webkit-mask-composite: source-in; /* Safari < 15.4 */
     mask-composite: intersect;
-}
-
-/* Another noise seed on the mirrored rows, so no two edges match. */
-.svc-panel:nth-of-type(even) .svc-stage {
-    --blob: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1600 900%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22f%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.005 0.008%22 numOctaves=%223%22 seed=%2223%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2244%22 xChannelSelector=%22R%22 yChannelSelector=%22G%22/%3E%3CfeGaussianBlur stdDeviation=%2234%22/%3E%3C/filter%3E%3Crect x=%2270%22 y=%2260%22 width=%221460%22 height=%22780%22 rx=%22140%22 fill=%22%23fff%22 filter=%22url%28%23f%29%22/%3E%3C/svg%3E");
-}
-
-/* Film grain over the footage. */
-.svc-stage::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url%28%23n%29%22/%3E%3C/svg%3E");
-    opacity: 0.07;
-    mix-blend-mode: overlay;
 }
 
 @media (min-width: 1024px) {
@@ -238,6 +218,7 @@
 .svc-title-line {
     font-family: "Inter Tight", sans-serif;
     font-weight: 600;
+    font-size: clamp(2rem, 4.6vw, 5.4rem); /* fallback before container units (Safari < 16) */
     font-size: min(11cqi, 5.4rem);
     white-space: nowrap;
     line-height: 0.98;
@@ -248,6 +229,7 @@
     font-family: "Inter Tight", sans-serif;
     font-style: italic;
     font-weight: 300;
+    font-size: clamp(2rem, 4.6vw, 5.4rem); /* fallback before container units (Safari < 16) */
     font-size: min(11cqi, 5.4rem);
     white-space: nowrap;
     line-height: 1.05;

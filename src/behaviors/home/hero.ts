@@ -116,6 +116,7 @@ export function showreelModal(scope: Scope) {
   const iframe = document.getElementById("modal-video") as HTMLIFrameElement | null;
   const closeBtn = document.getElementById("modal-close-btn");
   const opener = document.getElementById("hero-how-it-works-btn");
+  const mobileOpener = document.getElementById("hero-showreel-mobile");
   const navbar = document.querySelector<HTMLElement>(".header-two");
   const thumbIframe = document.getElementById("hero-thumbnail-video") as HTMLIFrameElement | null;
   const vTitle = document.getElementById("v-title");
@@ -127,7 +128,8 @@ export function showreelModal(scope: Scope) {
   */
   let thumbStarted = false;
   const startThumb = () => {
-    if (thumbStarted || !thumbIframe) return;
+    // Hidden on phones (the button replaces the card): never stream the preview there.
+    if (thumbStarted || !thumbIframe || thumbIframe.offsetParent === null) return;
     thumbStarted = true;
     if (!thumbIframe.src && thumbIframe.getAttribute("data-src")) thumbIframe.src = thumbIframe.getAttribute("data-src")!;
     // Fade the preview in over its still frame on the first played frame.
@@ -323,7 +325,7 @@ export function showreelModal(scope: Scope) {
       p.setVolume(1).catch(() => undefined);
       isMuted = false; setMuteIcon();
       p.play().catch(() => undefined);
-      const tpOpen = getThumbPlayer();
+      const tpOpen = thumbStarted ? getThumbPlayer() : null;
       if (tpOpen) {
         tpOpen.getCurrentTime().then((t: number) => { p.setCurrentTime(t || 0).catch(() => undefined); tpOpen.pause().catch(() => undefined); })
           .catch(() => { p.setCurrentTime(0).catch(() => undefined); tpOpen.pause().catch(() => undefined); });
@@ -434,6 +436,22 @@ export function showreelModal(scope: Scope) {
 
   // Inline onclick handlers of the static markup.
   if (opener) scope.on(opener, "click", () => openVideoModal());
+  if (mobileOpener) {
+    /*
+      Zero-wait open on phones: the player script is fetched once the page is
+      idle, and the first touch on the button starts the player loading, so
+      by the time the tap lands (and the open animation runs) it is ready.
+    */
+    const warm = () => { loadVimeoApi().then(() => { ensurePlayer(); }).catch(() => undefined); if (!iframe.src && iframe.getAttribute("data-src")) iframe.src = iframe.getAttribute("data-src")!; };
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    if (mobileOpener.offsetParent !== null) {
+      if (ric) ric(() => { loadVimeoApi().catch(() => undefined); }, { timeout: 4000 });
+      else scope.timeout(() => { loadVimeoApi().catch(() => undefined); }, 2500);
+    }
+    scope.on(mobileOpener, "pointerdown", warm, { passive: true });
+    scope.on(mobileOpener, "touchstart", warm, { passive: true });
+    scope.on(mobileOpener, "click", () => openVideoModal());
+  }
   scope.on(videoModal, "click", (e: MouseEvent) => { if (e.target === videoModal) closeVideoModal(); });
   scope.on(backdrop, "click", () => closeVideoModal());
   if (closeBtn) scope.on(closeBtn, "click", () => closeVideoModal());
