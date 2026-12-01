@@ -2,7 +2,7 @@ import type { Scope } from "@/lib/runtime/scope";
 
 /**
  * "What we do" rows (components/home/ServicesSection). Each background video
- * loads as its row comes within two screens of the viewport, and plays only
+ * loads as its row comes within about a screen and a half of the viewport, and plays only
  * while the row is on screen. Also fades each row's copy in the first time it
  * arrives.
  */
@@ -21,9 +21,11 @@ export function servicesReel(scope: Scope) {
     if (win && frames[i]?.src) win.postMessage(JSON.stringify({ method }), "https://player.vimeo.com");
   };
   const show = (f: HTMLIFrameElement) => f.classList.add("is-loaded");
+  // Loads queued by this run (per run, so a disposed earlier run never blocks one).
+  const pendingLoad = new Set<number>();
   const load = (i: number) => {
     const f = frames[i];
-    if (!f || f.classList.contains("is-loaded")) return;
+    if (!f || f.classList.contains("is-loaded") || pendingLoad.has(i)) return;
     /*
       Already given its src by an earlier run of this behaviour (React runs
       effects twice in development, and the page can remount on navigation):
@@ -37,7 +39,14 @@ export function servicesReel(scope: Scope) {
     }, { once: true });
     // Never leave a frame invisible if its load event is missed.
     scope.timeout(() => show(f), 5000);
-    f.src = f.dataset.src;
+    /*
+      Creating a player is a heavy one-off; do it in an idle moment rather
+      than in the middle of a scroll frame (but within 600ms regardless).
+    */
+    pendingLoad.add(i);
+    const start = () => { if (scope.alive && !f.getAttribute("src") && f.dataset.src) f.src = f.dataset.src; };
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    if (ric) ric(start, { timeout: 600 }); else scope.timeout(start, 120);
   };
 
   if (!reduceMotion) section.classList.add("is-armed");
@@ -49,7 +58,7 @@ export function servicesReel(scope: Scope) {
     const vh = window.innerHeight;
     panels.forEach((p, i) => {
       const { top, bottom } = p.getBoundingClientRect();
-      if (top < vh * 3 && bottom > -vh * 2) load(i);
+      if (top < vh * 1.5 && bottom > -vh) load(i);
       const on = top < vh && bottom > 0;
       if (on && top < vh * 0.8) p.classList.add("is-in");
       if (on !== playing[i]) { playing[i] = on; send(i, on ? "play" : "pause"); }

@@ -87,13 +87,12 @@ body {
 }
 
 /*
-  Gradient-filled words (bg-clip:text): a text-shadow would show through
-  their transparent fill and dull them, so they get a drop-shadow filter
-  instead, which sits behind the rendered gradient.
+  Gradient-filled words (bg-clip:text): no halo. A text-shadow would show
+  through their transparent fill and dull them, and a filter on clipped text
+  renders unreliably in Safari; the bright gradient below reads on its own.
 */
 [data-liquid-hero] :is(.text-transparent, .bg-clip-text, .s404-title-gradient) {
     text-shadow: none;
-    filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.5));
 }
 
 /*

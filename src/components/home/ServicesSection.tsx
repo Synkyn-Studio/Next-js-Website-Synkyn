@@ -70,7 +70,7 @@ const SERVICES: Service[] = [
 ];
 
 const videoSrc = ({ id, h, start }: Service["video"]) =>
-  `https://player.vimeo.com/video/${id}?${h ? `h=${h}&` : ""}background=1&autoplay=1&autopause=0&loop=1&muted=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1&quality=720p${start ? `#t=${start}s` : ""}`;
+  `https://player.vimeo.com/video/${id}?${h ? `h=${h}&` : ""}background=1&autoplay=1&autopause=0&loop=1&muted=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1&quality=540p${start ? `#t=${start}s` : ""}`;
 
 export default function ServicesSection() {
   return (

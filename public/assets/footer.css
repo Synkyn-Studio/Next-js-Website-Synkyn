@@ -356,8 +356,9 @@ footer.site-footer {
     }
 
     /* Mobile Ambient Glow Sizing */
+    /* Clear of the top edge, so its blur is never clipped into a line there. */
     .site-footer .footer-blob--right {
-        top: -8%;
+        top: 18%;
         right: -22%;
         width: 320px;
         height: 320px;

@@ -5,7 +5,7 @@ export default function HeroSection() {
         <div className="relative overflow-hidden mx-auto w-full h-full hero-inner" style={{ backgroundColor: "#000" }}>
           <div className="absolute inset-0 -z-0 overflow-hidden hero-video-bg" aria-hidden="true">
             <img className="hero-video-poster" src="/images/hero-poster.webp" alt="" aria-hidden="true" fetchPriority="high" decoding="async" />
-            <iframe suppressHydrationWarning className="hero-bg-iframe" src="https://player.vimeo.com/video/1236253796?background=1&autoplay=1&autopause=0&loop=1&muted=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1&h=54d20a4071&quality=1080p" data-src="https://player.vimeo.com/video/1208143871?background=1&autoplay=1&autopause=0&loop=1&muted=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1&h=54d20a4071&quality=1080p" title="Synkyn Studios background" tabIndex={-1} frameBorder="0" loading="eager" fetchPriority="high" referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" />
+            <iframe suppressHydrationWarning className="hero-bg-iframe" src="https://player.vimeo.com/video/1236253796?background=1&autoplay=1&autopause=0&loop=1&muted=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1&h=54d20a4071&quality=auto" data-src="https://player.vimeo.com/video/1208143871?background=1&autoplay=1&autopause=0&loop=1&muted=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1&h=54d20a4071&quality=auto" title="Synkyn Studios background" tabIndex={-1} frameBorder="0" loading="eager" fetchPriority="high" referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" />
           </div>
           {/* `hero-content` is the handle the GSAP intro and scroll-out use. */}
           <div className="hero-content relative z-10 flex flex-col h-full px-4 sm:px-6 md:px-12 lg:px-24 pb-6 sm:pb-8 md:pb-10 pt-[100px] sm:pt-24 md:pt-28" style={{ placeContent: "center flex-start" }}>
@@ -42,7 +42,7 @@ export default function HeroSection() {
                     © 2026 Synkyn Studios
                   </p>
                 </div>
-                <div id="hero-showreel-wrap" className="shrink-0 flex justify-center md:justify-end w-full md:w-auto my-2 md:my-0">
+                <div id="hero-showreel-wrap" className="shrink-0 hidden md:flex justify-center md:justify-end w-full md:w-auto my-2 md:my-0">
                   <button aria-label="Watch SHOWREEL 2026" className="relative block overflow-hidden group active:scale-[0.97] transition-transform bg-black border-4 sm:border-6 border-accent dark:border-secondary rounded-2xl cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-secondary/50 dark:focus-visible:ring-accent/30 mx-auto md:mx-0" id="hero-how-it-works-btn" type="button" style={{ aspectRatio: "16 / 9" }}>
                     <img className="absolute inset-0 w-full h-full object-cover pointer-events-none" src="/images/showreel-poster.webp" alt="" aria-hidden="true" width={640} height={360} decoding="async" />
                     <iframe suppressHydrationWarning className="absolute inset-0 w-full h-full object-cover pointer-events-none transition-all duration-500 group-hover:blur-sm" id="hero-thumbnail-video" fetchPriority="low" data-src="https://player.vimeo.com/video/1210886734?background=1&autoplay=1&autopause=0&loop=1&muted=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1&quality=360p" title="Synkyn Studios SHOWREEL 2026 preview" tabIndex={-1} frameBorder="0" allow="autoplay; fullscreen; picture-in-picture" />
@@ -54,6 +54,20 @@ export default function HeroSection() {
                         SHOWREEL 2026
                       </span>
                     </div>
+                  </button>
+                </div>
+                {/*
+                  Phones: a button in place of the preview card (which would
+                  stream a second video). It opens the same showreel player;
+                  showreelModal starts loading the player on first touch.
+                */}
+                <div id="hero-showreel-mobile-wrap" className="flex md:hidden justify-center w-full mt-3 mb-1">
+                  <button type="button" id="hero-showreel-mobile" className="hero-showreel-pill" aria-label="Watch Showreel 2026">
+                    <span className="hero-showreel-pill__play" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+                    </span>
+                    <span className="hero-showreel-pill__label">Watch Showreel</span>
+                    <span className="hero-showreel-pill__year">2026</span>
                   </button>
                 </div>
                 <p id="hero-mobile-copyright" className="font-medium tracking-[-0.04em] text-white/60 hero-copyright reveal-text delay-700 block md:hidden text-center w-full mt-1 text-xs sm:text-sm">
