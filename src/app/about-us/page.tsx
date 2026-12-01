@@ -41,7 +41,7 @@ export default function AboutPage() {
           <Footer currentPath={ROUTES.about} />
         </main>
       </PageTransition>
-      <PageRuntime profile="standard" progressBar={false} />
+      <PageRuntime profile="standard" />
     </>
   );
 }

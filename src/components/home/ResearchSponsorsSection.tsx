@@ -1,13 +1,8 @@
 import SponsorEffects from "@/components/home/SponsorEffects";
 
-/** `file`: number of a logo in the Logos folder, or a full ImageKit URL. */
 type Logo = { name: string; file: number | string; label: string };
 
 const LOGO_BASE = "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Logos";
-/*
-  The originals are ~110–155 KB full-size JPEGs shown at ≤116px. ImageKit
-  resizes to 240px (covers 2x/3x screens) and serves WebP/AVIF: ~2 KB each.
-*/
 const LOGO_TR = "tr=w-240,h-240,q-85,f-auto";
 const logoSrc = (file: number | string) =>
   typeof file === "number" ? `${LOGO_BASE}/${file}.png?${LOGO_TR}` : `${file}${file.includes("?") ? "&" : "?"}${LOGO_TR}`;

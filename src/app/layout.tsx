@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Header from "@/components/layout/Header";
-import { BackToTopButton, GtmNoScript, ScrollProgressBar, StickyBlurBar } from "@/components/layout/SiteChrome";
+import { BackToTopButton, GtmNoScript, StickyBlurBar } from "@/components/layout/SiteChrome";
 import SiteRuntime from "@/components/runtime/SiteRuntime";
+import LiquidBackground from "@/components/layout/LiquidBackground";
+import FlakesBackground from "@/components/layout/FlakesBackground";
 import { ASSET_VERSION, DEFAULT_BODY_CLASS, GA_ID, GTM_ID, SITE_NAME, SITE_URL } from "@/lib/site";
 import { VENDOR_SCRIPTS } from "@/lib/runtime/vendors";
 
@@ -12,7 +14,7 @@ import { VENDOR_SCRIPTS } from "@/lib/runtime/vendors";
   pipeline: minification merges navbar.css's duplicate `.header-two` rules and
   drops its `translate: none !important` reset, which double-shifts the header.
 */
-const GLOBAL_STYLESHEETS = ["/assets/main.css", "/assets/navbar.css", "/assets/footer.css"];
+const GLOBAL_STYLESHEETS = ["/assets/main.css", "/assets/navbar.css", "/assets/footer.css", "/assets/liquid.css", "/assets/flakes.css"];
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -40,19 +42,19 @@ const BOOT_SCRIPT = `(function(){var d=document.documentElement;try{if(localStor
   Home's loader markup and CSS arrive in the page body, after the header, so a
   browser that paints mid-stream could show the navbar for a frame first. This
   cover is in <head>, so from the very first paint of Home everything except
-  the loader (which sits above it) is behind loader-coloured ink. It drops the
-  moment the panels start to split (`loader-open`). A pseudo-element rather
+  the loader (which sits above it) is behind black. It drops as soon as the
+  loader is running (`loader-live`): from then on the loader's frosted veil
+  blurs the page instead. A pseudo-element rather
   than hiding <body>: hidden iframes can hold back the hero video's autoplay.
   The 5s timeout above only fires if the loader script never ran at all.
 
-  It is `body::before`, not `html::after`: ambient-fx sets `isolation: isolate`
-  on <body>, which makes body a stacking context. A cover outside body then
-  paints over *everything* in it — the loader included, blacking out the logo,
-  bar and counter for the whole load. Inside body it shares the loader's
-  stacking context and sits just beneath it (9999998 < 9999999), above the
-  header (99999–100005).
+  It is `body::before`, not `html::after`: if <body> ever becomes a stacking
+  context (it used to, via the ambient crystal canvas), a cover outside body
+  paints over *everything* in it — the loader included. Inside body it shares
+  the loader's stacking context and sits just beneath it (9999998 < 9999999),
+  above the header (99999–100005).
 */
-const LOADER_COVER_CSS = `html.show-loader{background:#080808}html.show-loader:not(.loader-open) body::before{content:"";position:fixed;inset:0;z-index:9999998;background:#080808;pointer-events:all}`;
+const LOADER_COVER_CSS = `html.show-loader{background:#000}html.show-loader:not(.loader-open):not(.loader-live) body::before{content:"";position:fixed;inset:0;z-index:9999998;background:#000;pointer-events:all}`;
 
 /*
   Google Tag Manager starts once the page has loaded (idle), not during first
@@ -111,9 +113,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         ))}
       </head>
       <body className={DEFAULT_BODY_CLASS} suppressHydrationWarning>
+        <FlakesBackground />
+        <LiquidBackground />
         <a href="#main-content" className="sk-skip">Skip to content</a>
         <GtmNoScript />
-        <ScrollProgressBar />
         <BackToTopButton />
         <Header />
         {children}

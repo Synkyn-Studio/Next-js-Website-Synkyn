@@ -1,0 +1,288 @@
+/* ==========================================================================
+   WHAT WE DO — one row per service (components/home/ServicesSection)
+   --------------------------------------------------------------------------
+   A "The Pipeline / What do we do?" header, then one row per service in
+   normal flow: copy (bold line + light italic line, both Inter Tight) on one side, the video
+   dissolving into the page on the other, swapping sides every row. Stacked,
+   video first, below 1024px.
+   ========================================================================== */
+
+.svc {
+    position: relative;
+    background: transparent; /* the site's liquid background shows through */
+}
+
+.svc-head {
+    text-align: center;
+    padding: clamp(120px, 18vh, 200px) 24px clamp(8px, 2vh, 24px);
+}
+
+.svc-eyebrow {
+    margin: 0 0 22px;
+    color: #e8b34a;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.46em;
+    text-transform: uppercase;
+}
+
+.svc-heading {
+    margin: 0;
+    /* Same type as the service headlines (.svc-title-line). */
+    color: #fff;
+    font-family: "Inter Tight", sans-serif;
+    font-weight: 600;
+    font-size: clamp(34px, 5.4vw, 64px);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+}
+
+@media (max-width: 767px) {
+    .svc-head {
+        padding-top: clamp(80px, 14vh, 140px);
+    }
+
+    .svc-heading {
+        font-size: clamp(28px, 8vw, 42px);
+    }
+}
+
+.svc-panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: clamp(32px, 6vh, 80px) 1.25rem;
+    isolation: isolate;
+}
+
+/* ---------- Layout ---------- */
+.svc-inner {
+    position: relative;
+    width: 100%;
+    max-width: 1320px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vh, 2.5rem);
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+    .svc-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(2rem, 4vw, 4.5rem);
+        padding: 0 clamp(1rem, 3vw, 3rem);
+    }
+}
+
+/*
+  ---------- Video: a 16:9 frame that dissolves into the page ----------
+  Three mask layers, intersected (all see-through, so the edge melts into
+  whatever is behind the section):
+   1. --edge-x and 2. --edge-y: the same long, eased fade on all four
+      sides (a third of the frame each way), so the picture melts evenly
+      into the page and into the copy it overlaps;
+   3. --blob: a rounded frame whose outline is pushed around by fractal
+      noise and blurred, so the boundary breaks up slightly unevenly instead
+      of reading as a rectangle. Even rows use another noise seed.
+*/
+.svc-stage {
+    --ar: 0.5625; /* height / width: 16:9 */
+    --edge-x: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.08) 6%, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.5) 19%, rgba(0, 0, 0, 0.78) 26%, #000 33%, #000 67%, rgba(0, 0, 0, 0.78) 74%, rgba(0, 0, 0, 0.5) 81%, rgba(0, 0, 0, 0.25) 88%, rgba(0, 0, 0, 0.08) 94%, transparent 100%);
+    --edge-y: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.08) 6%, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.5) 19%, rgba(0, 0, 0, 0.78) 26%, #000 33%, #000 67%, rgba(0, 0, 0, 0.78) 74%, rgba(0, 0, 0, 0.5) 81%, rgba(0, 0, 0, 0.25) 88%, rgba(0, 0, 0, 0.08) 94%, transparent 100%);
+    --blob: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1600 900%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22f%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.005 0.008%22 numOctaves=%223%22 seed=%227%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2244%22 xChannelSelector=%22R%22 yChannelSelector=%22G%22/%3E%3CfeGaussianBlur stdDeviation=%2234%22/%3E%3C/filter%3E%3Crect x=%2270%22 y=%2260%22 width=%221460%22 height=%22780%22 rx=%22140%22 fill=%22%23fff%22 filter=%22url%28%23f%29%22/%3E%3C/svg%3E");
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    /*
+      Solid black behind the (75%) video, inside the same soft-edged mask: the
+      site's background flakes never show through the picture, while the
+      edges still dissolve into the page.
+    */
+    background: #000;
+    z-index: 1;
+    order: -1;
+    -webkit-mask-image: var(--edge-x), var(--edge-y), var(--blob);
+    mask-image: var(--edge-x), var(--edge-y), var(--blob);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    mask-composite: intersect;
+}
+
+/* Another noise seed on the mirrored rows, so no two edges match. */
+.svc-panel:nth-of-type(even) .svc-stage {
+    --blob: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1600 900%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22f%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.005 0.008%22 numOctaves=%223%22 seed=%2223%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2244%22 xChannelSelector=%22R%22 yChannelSelector=%22G%22/%3E%3CfeGaussianBlur stdDeviation=%2234%22/%3E%3C/filter%3E%3Crect x=%2270%22 y=%2260%22 width=%221460%22 height=%22780%22 rx=%22140%22 fill=%22%23fff%22 filter=%22url%28%23f%29%22/%3E%3C/svg%3E");
+}
+
+/* Film grain over the footage. */
+.svc-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url%28%23n%29%22/%3E%3C/svg%3E");
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+}
+
+@media (min-width: 1024px) {
+    .svc-stage {
+        order: 0;
+        /*
+          Copy on the left is left-aligned, so its lines stop well short of
+          the column edge; the video reaches further under it here than on
+          the mirrored rows, so the fade still runs beneath the words.
+        */
+        width: calc(100% + clamp(5rem, 14vw, 13rem));
+        margin-left: calc(-1 * clamp(5rem, 14vw, 13rem));
+    }
+
+    /*
+      Every other row: video on the left, copy on the right. The copy starts
+      right at its column edge here, so the video only tucks slightly under it
+      (the long fade still blends the two) instead of overlapping the words.
+    */
+    .svc-panel:nth-of-type(even) .svc-stage {
+        order: -1;
+        width: calc(100% + clamp(3rem, 7vw, 7rem));
+        margin-left: 0;
+        margin-right: calc(-1 * clamp(3rem, 7vw, 7rem));
+    }
+}
+
+/*
+  The player is 16:9, but footage cut to a wider ratio (e.g. 2.39:1) carries
+  black bars inside it, and those bars would show as hard edges inside the
+  fade. So the player is scaled until a picture of --pic:1 still
+  covers the whole stage: width = --pic × stage height (= --pic × --ar of the
+  stage width), height = 9/16 of that. Set --pic per video (ServicesSection →
+  video.ratio); 1.78 for full-frame 16:9. Percentages, not container units:
+  container-type: size on the stage broke its aspect-ratio.
+*/
+.svc-video {
+    --pic: 2.4;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--pic) * var(--ar) * 100%);
+    height: calc(var(--pic) * 56.25%);
+    /*
+      main.css caps embeds at max-width: 100%. That squeezed the player to the
+      stage width, so Vimeo letterboxed the 16:9 video inside a too-tall frame:
+      black bars, and hard top/bottom edges, inside the fade.
+    */
+    max-width: none;
+    max-height: none;
+    transform: translate(-50%, -50%);
+    border: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+}
+
+.svc-video.is-loaded {
+    opacity: 0.75;
+}
+
+/* ---------- Copy ---------- */
+.svc-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    /* The headline sizes itself to this column (cqi), so neither line ever wraps. */
+    container-type: inline-size;
+}
+
+.svc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 5px 14px 5px 5px;
+    margin: 0 0 clamp(1.2rem, 3vh, 2rem);
+    border-radius: 999px;
+    background: rgba(20, 20, 20, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.svc-pill-num {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #f2d400;
+    color: #0a0a0a;
+    font-weight: 700;
+}
+
+.svc-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0;
+    color: #fff;
+}
+
+.svc-title-line {
+    font-family: "Inter Tight", sans-serif;
+    font-weight: 600;
+    font-size: min(11cqi, 5.4rem);
+    white-space: nowrap;
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+}
+
+.svc-title-accent {
+    font-family: "Inter Tight", sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: min(11cqi, 5.4rem);
+    white-space: nowrap;
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+    padding: 0 0.12em 0.08em 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.svc-desc {
+    max-width: min(560px, 100%);
+    margin: clamp(1.2rem, 3vh, 2rem) 0 0;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- Entrance (armed by servicesReel) ---------- */
+.svc.is-armed .svc-content > * {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svc.is-armed .svc-panel.is-in .svc-content > * {
+    opacity: 1;
+    transform: none;
+}
+
+.svc.is-armed .svc-panel.is-in .svc-content > :nth-child(2) { transition-delay: 0.08s; }
+.svc.is-armed .svc-panel.is-in .svc-content > :nth-child(3) { transition-delay: 0.16s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .svc.is-armed .svc-content > * { opacity: 1; transform: none; transition: none; }
+}

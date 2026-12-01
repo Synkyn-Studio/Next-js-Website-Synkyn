@@ -88,50 +88,6 @@ html {
 }
 
 /* ===== PIPELINE SECTION - ENHANCED MOBILE ===== */
-.pipeline-section {
-  padding: 0 1rem;
-}
-
-.pipeline-section .hero {
-  padding: clamp(120px, 18vh, 220px) 1rem 80px;
-}
-
-@media (max-width: 767px) {
-  .journey-svg {
-    width: 138% !important;
-    margin-left: -19% !important;
-    max-height: 4200px;
-  }
-
-  .stop {
-    width: 92% !important;
-    margin: 2rem auto !important;
-    padding: 1.25rem 1.5rem;
-    background: rgba(10, 10, 10, 0.85);
-    border-radius: 20px;
-    border: 1px solid rgba(255, 216, 77, 0.2);
-    backdrop-filter: blur(16px);
-  }
-
-  .stop.left,
-  .stop.right {
-    left: auto !important;
-    right: auto !important;
-    text-align: center !important;
-    align-items: center !important;
-  }
-
-  .pipeline-section .title {
-    font-size: 1.65rem !important;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  .journey-svg {
-    width: 118% !important;
-    margin-left: -9% !important;
-  }
-}
 
 /* ===== SPACE EARTH TEXT ===== */
 #space-earth-text {

@@ -1,11 +1,10 @@
 :root {
-    --loader-ink: #080808;
     --loader-line: #232323;
     --loader-bone-dim: #8f8f88;
     --loader-volt: #f2d400;
     --loader-ease-film: cubic-bezier(.76, 0, .24, 1);
     --loader-ease-out: cubic-bezier(.16, 1, .3, 1);
-    --loader-split-ms: 760ms;
+    --loader-ease-silk: cubic-bezier(.65, 0, .35, 1);
 }
 
 .loader {
@@ -41,63 +40,58 @@ html.hide-loader .loader,
     pointer-events: none !important;
 }
 
-.loader-panel {
+/*
+  Frosted veil: the page shows through, blurred and darkened, under the
+  counter. When the loader opens (.open), the blur eases down to nothing while
+  the tint fades, so Home comes into focus rather than being uncovered.
+  OPEN_MS in loader.ts covers the longest of these (200ms + 1300ms).
+*/
+.loader-veil {
     position: absolute;
-    left: 0;
-    width: 100%;
-    height: 50.05%;
-    background: var(--loader-ink);
+    inset: 0;
     z-index: 2;
-    will-change: transform;
-    transform: translate3d(0, 0, 0);
+    background:
+        radial-gradient(70% 55% at 50% 50%, rgba(242, 212, 0, .07), transparent 70%),
+        rgba(0, 0, 0, .58);
+    -webkit-backdrop-filter: blur(32px) saturate(1.15);
+    backdrop-filter: blur(32px) saturate(1.15);
+    will-change: opacity, backdrop-filter;
 }
 
-.loader-top {
-    top: 0;
+.loader.open .loader-veil {
+    opacity: 0;
+    -webkit-backdrop-filter: blur(0) saturate(1);
+    backdrop-filter: blur(0) saturate(1);
+    /* Blur clears first, the tint follows: the page comes into focus, then into light. */
+    transition:
+        -webkit-backdrop-filter 1400ms var(--loader-ease-silk) 60ms,
+        backdrop-filter 1400ms var(--loader-ease-silk) 60ms,
+        opacity 1300ms var(--loader-ease-silk) 200ms;
 }
 
-.loader-bottom {
-    bottom: 0;
-}
-
-.loader-top::after,
-.loader-bottom::after {
+/* Film grain and an edge vignette over the frost. */
+.loader-veil::before,
+.loader-veil::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(120% 100% at 50% 100%, rgba(242, 212, 0, .05), transparent 70%);
     pointer-events: none;
 }
 
-.loader-bottom::after {
-    background: radial-gradient(120% 100% at 50% 0%, rgba(242, 212, 0, .05), transparent 70%);
+.loader-veil::before {
+    background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, .55) 100%);
 }
 
-.loader.open .loader-panel {
-    transition: transform var(--loader-split-ms) var(--loader-ease-film);
-    /* Just enough for the stack to start fading; OPEN_MS in loader.ts = 40 + split. */
-    transition-delay: 40ms;
+.loader-veil::after {
+    opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.loader.open .loader-top {
-    transform: translate3d(0, -100.5%, 0);
-}
-
-.loader.open .loader-bottom {
-    transform: translate3d(0, 100.5%, 0);
-}
-
-.loader-canvas {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    opacity: .25;
-    pointer-events: none;
-}
-
-.loader.open .loader-canvas {
-    opacity: 0;
-    transition: opacity 260ms ease;
+/* No backdrop blur available: a darker tint carries the veil instead. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .loader-veil {
+        background: rgba(0, 0, 0, .9);
+    }
 }
 
 .loader-stack {
@@ -114,7 +108,7 @@ html.hide-loader .loader,
     will-change: transform, opacity;
 }
 
-.loader-stack>* {
+.loader-stack>*:not(.loader-logo) {
     animation: loaderRise .4s var(--loader-ease-out) both;
 }
 
@@ -132,8 +126,12 @@ html.hide-loader .loader,
 
 .loader.open .loader-stack {
     opacity: 0;
-    transform: translate3d(0, -10px, 0) scale(.985);
-    transition: opacity 240ms ease, transform 320ms var(--loader-ease-film);
+    filter: blur(10px);
+    transform: translate3d(0, -6px, 0) scale(1.035);
+    transition:
+        opacity 700ms var(--loader-ease-silk),
+        filter 700ms var(--loader-ease-silk),
+        transform 900ms var(--loader-ease-silk);
 }
 
 .loader-tag {
@@ -151,10 +149,45 @@ html.hide-loader .loader,
 }
 
 .loader-logo {
+    position: relative;
     display: inline-flex;
     transform-origin: center;
     filter: drop-shadow(0 0 38px rgba(242, 212, 0, .18));
     transition: filter .4s ease;
+    animation: loaderLogoIn 1.1s var(--loader-ease-out) backwards;
+}
+
+@keyframes loaderLogoIn {
+    from {
+        opacity: 0;
+        transform: scale(.94);
+        filter: blur(10px) drop-shadow(0 0 0 rgba(242, 212, 0, 0));
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0) drop-shadow(0 0 38px rgba(242, 212, 0, .18));
+    }
+}
+
+/* A slow band of light sweeping across the logo, masked to its shape. */
+.loader-logo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 38%, rgba(255, 250, 225, .75) 50%, transparent 62%);
+    background-size: 260% 100%;
+    background-position: 130% 0;
+    -webkit-mask: url(/images/logo.webp) center / contain no-repeat;
+    mask: url(/images/logo.webp) center / contain no-repeat;
+    animation: loaderShine 2.6s var(--loader-ease-silk) .9s infinite;
+    pointer-events: none;
+}
+
+@keyframes loaderShine {
+    0% { background-position: 130% 0; }
+    60%, 100% { background-position: -30% 0; }
 }
 
 .loader-logo img {
@@ -191,6 +224,24 @@ html.hide-loader .loader,
     transition: transform .2s linear;
 }
 
+.loader-bar {
+    overflow: visible;
+}
+
+.loader-bar::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(var(--loader-progress) * 100%);
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: #fff6c8;
+    box-shadow: 0 0 10px 2px rgba(242, 212, 0, .9), 0 0 24px 6px rgba(242, 212, 0, .35);
+    transition: left .2s linear;
+}
+
 .loader.is-complete .loader-bar {
     box-shadow: 0 0 16px rgba(242, 212, 0, .8), 0 0 32px rgba(242, 212, 0, .4);
 }
@@ -218,13 +269,14 @@ html.hide-loader .loader,
         animation: none !important;
     }
 
-    .loader-canvas {
-        display: none;
-    }
-
-    .loader.open .loader-panel {
+    .loader.open .loader-veil {
         transition-duration: 1ms;
         transition-delay: 0ms;
+    }
+
+    .loader-logo,
+    .loader-logo::after {
+        animation: none !important;
     }
 
     .loader.open .loader-stack {

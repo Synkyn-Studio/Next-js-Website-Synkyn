@@ -21,6 +21,5 @@ declare global {
     instgrm?: any;
     openVideoModal?: () => void;
     closeVideoModal?: () => void;
-    __synkynFX?: boolean;
   }
 }

@@ -11,9 +11,10 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { ambientCrystals } from "@/behaviors/ambient-fx";
 import { contextMenu } from "@/behaviors/context-menu";
 import { emailCta } from "@/behaviors/email-cta";
+import { flakesBackground } from "@/behaviors/flakes-background";
+import { liquidBackground } from "@/behaviors/liquid-background";
 import { gradualBlur } from "@/behaviors/gradual-blur";
 import {
   backToTop,
@@ -55,9 +56,11 @@ export default function SiteRuntime() {
   const isFirstRoute = useRef(true);
   const cameFromHistory = useRef(false);
 
-  useImmediateBehavior("ambient-fx", ambientCrystals);
   useImmediateBehavior("context-menu", contextMenu);
   useImmediateBehavior("email-cta", emailCta);
+  // Re-run per route: shown behind the first section of most pages; off on Home, Terms and Privacy.
+  useImmediateBehavior("liquid-background", liquidBackground, [pathname]);
+  useImmediateBehavior("flakes-background", flakesBackground);
 
   useImmediateBehavior("history-tracking", (scope) => {
     scope.on(window, "popstate", () => { cameFromHistory.current = true; });

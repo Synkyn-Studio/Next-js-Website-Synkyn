@@ -250,7 +250,6 @@
     border-radius: var(--logo-radius);
     position: relative;
     overflow: hidden;
-    cursor: pointer;
     /* Opaque rather than backdrop-filter: the section behind is flat black, and
        re-blurring 50+ moving cards every frame was the costliest part of the row. */
     background: rgb(10, 10, 12);

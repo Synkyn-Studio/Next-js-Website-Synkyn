@@ -1,0 +1,33 @@
+/*
+  Synkyn Studios
+  Copyright (c) 2026 Synkyn Studios. All rights reserved.
+*/
+
+/* ==========================================================================
+   Gold triangle flakes (components/layout/FlakesBackground.tsx,
+   behaviors/flakes-background.ts)
+   --------------------------------------------------------------------------
+   Fixed, behind everything, and one layer below the liquid-gold background
+   (z-index -1): where a first section shows the gold flow, the flow covers
+   the flakes, so they only appear on the plain black parts of a page.
+   ========================================================================== */
+
+.flakes-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    contain: strict;
+}
+
+.flakes-bg canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.flakes-bg.is-live canvas {
+    opacity: 1;
+}

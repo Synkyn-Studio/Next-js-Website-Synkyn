@@ -2,11 +2,6 @@
 
 import { GTM_ID } from "@/lib/site";
 
-/** Global smooth-scroll UX: reading progress bar. */
-export function ScrollProgressBar() {
-  return <div id="scroll-progress-bar" className="scroll-progress-bar" aria-hidden="true" />;
-}
-
 export function BackToTopButton() {
   return (
     <button type="button" id="back-to-top-btn" className="back-to-top-btn" aria-label="Back to top">

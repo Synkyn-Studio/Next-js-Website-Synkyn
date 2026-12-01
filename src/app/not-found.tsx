@@ -16,7 +16,7 @@ export const viewport = pageViewport("notFound");
 export default function NotFound() {
   return (
     <>
-      <RouteAttributes bodyClassName="bg-black text-white" bodyBackground="#000000" headerClassName="header-home" />
+      <RouteAttributes bodyClassName="bg-black text-white" headerClassName="header-home" />
       <PageStyle
         id="not-found"
         files={[
