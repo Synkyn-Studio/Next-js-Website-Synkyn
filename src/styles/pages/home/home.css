@@ -93,11 +93,6 @@
     .hero-copyright {
         font-size: clamp(.72rem, 3vw, .85rem) !important;
     }
-
-    .space-earth-container .section-title {
-        font-size: clamp(2rem, 9.5vw, 3.1rem) !important;
-        line-height: 1.06 !important;
-    }
 }
 
 @media (max-width: 430px) {
@@ -318,20 +313,6 @@ html {
     }
 }
 
-.pipeline-section {
-    padding: 0 1rem;
-}
-
-.pipeline-section .hero {
-    padding: clamp(120px, 18vh, 220px) 1rem 80px;
-}
-
-#space-earth-text {
-    font-size: clamp(2.2rem, 9vw, 4.2rem);
-    line-height: 1.05;
-    text-align: center;
-}
-
 .footer-grid {
     grid-template-columns: 1fr;
     gap: 3rem;
@@ -486,7 +467,6 @@ html {
     border: 0;
     padding: 0;
     margin: 0;
-    cursor: pointer;
     z-index: 4;
 }
 
@@ -522,7 +502,6 @@ html {
     border: 1px solid rgba(255, 255, 255, .16);
     border-radius: 50%;
     color: #fff;
-    cursor: pointer;
     transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
 }
 
@@ -545,7 +524,6 @@ html {
     height: 26px;
     display: flex;
     align-items: center;
-    cursor: pointer;
     touch-action: none;
     outline: none;
 }
@@ -650,127 +628,6 @@ html {
 
 /* ===== inline block ===== */
 
-/*
-  The "AI Generated. Human Directed." zoom-through holds the section on screen
-  with native sticky positioning rather than a ScrollTrigger pin. A pin
-  switches the section to position: fixed (reported as a full-screen layout
-  shift, CLS ≈ 2) or moves it with transforms from the main thread (trails the
-  finger on touch scrolling). Sticky is composited by the browser: exact under
-  wheel, trackpad and touch, and no layout shift. 270vh = the 100vh section
-  plus the 170vh the timeline scrubs over.
-*/
-.actually-track {
-    position: relative;
-    height: 270vh;
-    max-width: 100%;
-}
-
-.actually-track > .actually-area {
-    position: sticky;
-    top: 0;
-}
-
-.actually-area {
-    position: relative;
-    height: 100vh !important;
-    min-height: 100vh !important;
-    min-height: 100dvh !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    text-align: center;
-    background-color: transparent !important;
-    overflow: hidden;
-    opacity: 0;
-    transform: translate3d(0, 20px, 0);
-    transition: opacity 0.85s cubic-bezier(.16, 1, .3, 1),
-        transform 0.85s cubic-bezier(.16, 1, .3, 1);
-    will-change: opacity, transform;
-}
-
-.actually-area.is-in-view {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-}
-
-/*
-  Added by actuallyPinnedZoom once the reveal above has played and ScrollTrigger
-  has taken the section over. Pinning writes to this element, and an .85s
-  transition on transform turns every one of those writes into a chase — the
-  section lags the scroll position and settles late. `will-change` goes too: the
-  reveal is over, and holding a layer hint on a 100vh section for the rest of the
-  page costs memory for an animation that will not run again.
-*/
-.actually-area.is-pinned {
-    transition: none;
-    will-change: auto;
-}
-
-.actually-area-inner {
-    position: relative;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.space-earth-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    width: 100%;
-}
-
-.actually-area::before,
-.actually-area::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: clamp(80px, 14vh, 180px);
-    pointer-events: none;
-    z-index: 5;
-}
-
-.actually-area::before {
-    top: -1px;
-    background: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0) 100%);
-}
-
-.actually-area::after {
-    bottom: -1px;
-    background: linear-gradient(to top, #080808 0%, rgba(8, 8, 8, 0) 100%);
-}
-
-#space-earth-text {
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    will-change: background-position;
-}
-
-@media (max-width: 768px) {
-    .actually-area {
-        filter: none !important;
-    }
-
-    .actually-area-inner {
-        padding-top: clamp(48px, 10vh, 80px) !important;
-        padding-bottom: clamp(48px, 10vh, 80px) !important;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .actually-area {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-}
-
-
-/* ===== inline block ===== */
-
 .hero-inner {
     border-radius: 0;
 }
@@ -824,776 +681,6 @@ html {
 
     .hero-bg-mobile {
         display: block;
-    }
-}
-
-.pipeline-section {
-    --gold: #e8b34a;
-    --gold-bright: #ffd77e;
-    --ink: #f2f3f6;
-    --ink-dim: #8f95a0;
-    --font-display: "Inter Tight", system-ui, sans-serif;
-    --font-body: "Inter Tight", system-ui, sans-serif;
-    --ease-soft: cubic-bezier(0.22, 0.61, 0.2, 1);
-    position: relative;
-    overflow: hidden;
-    background: transparent;
-    color: var(--ink);
-    font-family: var(--font-body);
-    -webkit-font-smoothing: antialiased;
-    padding: 0;
-}
-
-.pipeline-section::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 280px;
-    background: linear-gradient(to bottom, transparent 0%, #080808 100%);
-    z-index: 5;
-    pointer-events: none;
-}
-
-.pipeline-section .flecks {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-}
-
-.pipeline-section .fleck {
-    fill: var(--gold);
-    transform-box: fill-box;
-    transform-origin: center;
-    animation:
-        fleck-drift var(--fd, 14s) ease-in-out infinite alternate,
-        fleck-fade var(--ff, 5s) ease-in-out infinite alternate;
-    will-change: transform, opacity;
-}
-
-.pipeline-section .fleck.dust {
-    fill: #aab0bd;
-}
-
-@keyframes fleck-drift {
-    from {
-        transform: translate3d(0, 0, 0) rotate(0deg);
-    }
-
-    to {
-        transform: translate3d(var(--dx, 10px), var(--dy, -14px), 0) rotate(var(--rot, 30deg));
-    }
-}
-
-@keyframes fleck-fade {
-    from {
-        opacity: 0.06;
-    }
-
-    to {
-        opacity: var(--fo, 0.4);
-    }
-}
-
-.pipeline-section .hero {
-    min-height: auto;
-    display: grid;
-    place-content: center;
-    text-align: center;
-    padding: clamp(140px, 20vh, 220px) 24px clamp(40px, 6vh, 60px);
-    background: transparent;
-}
-
-.pipeline-section .hero-eyebrow {
-    color: var(--gold);
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.46em;
-    text-transform: uppercase;
-    margin-bottom: 22px;
-}
-
-.pipeline-section .hero-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(34px, 5.4vw, 64px);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    display: grid;
-    gap: 2px;
-}
-
-.pipeline-section .hero-gold {
-    background: linear-gradient(100deg, #f6c15e 0%, #ffe3a0 45%, #e0a63e 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.pipeline-section .hero-white {
-    color: var(--ink);
-}
-
-.pipeline-section .hero-sub {
-    margin-top: 6px;
-    color: var(--gold);
-    font-size: clamp(13px, 1.5vw, 16px);
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    line-height: 1.4;
-    max-width: 800px;
-    margin-inline: auto;
-    text-transform: none;
-    text-shadow: none;
-}
-
-.pipeline-section .journey {
-    position: relative;
-    max-width: 1360px;
-    margin-inline: auto;
-    background: transparent;
-    margin-top: 0;
-}
-
-.pipeline-section .journey-svg {
-    display: block;
-    width: min(1200px, 100%);
-    height: auto;
-    margin-inline: auto;
-    overflow: visible;
-}
-
-.pipeline-section .trail-dim {
-    stroke: #6f5c2f;
-    stroke-width: 1.6;
-    fill: none;
-    opacity: 0.38;
-    stroke-linecap: round;
-}
-
-.pipeline-section .trail-halo {
-    filter: none !important;
-    stroke: #b97f22;
-    stroke-width: 26;
-    fill: none;
-    opacity: 0.22;
-    stroke-linecap: round;
-}
-
-.pipeline-section .trail-glow {
-    filter: none !important;
-    stroke: #f4b452;
-    stroke-width: 12;
-    fill: none;
-    opacity: 0.45;
-    stroke-linecap: round;
-}
-
-.pipeline-section .trail-core {
-    stroke: url(#g-trail);
-    stroke-width: 3.4;
-    fill: none;
-    stroke-linecap: round;
-}
-
-.pipeline-section .trail-halo,
-.pipeline-section .trail-glow,
-.pipeline-section .trail-core {
-    will-change: stroke-dashoffset;
-}
-
-.pipeline-section .rocket-traveler {
-    will-change: transform, opacity;
-    transition: opacity 0.4s ease;
-}
-
-.pipeline-section .rocket-traveler .rt-glow {
-    animation: rt-breathe 2.2s ease-in-out infinite alternate;
-}
-
-@keyframes rt-breathe {
-    from {
-        opacity: 0.55;
-        transform: scale(0.94);
-    }
-
-    to {
-        opacity: 0.85;
-        transform: scale(1.08);
-    }
-}
-
-.pipeline-section .rocket-traveler .rt-flame-outer,
-.pipeline-section .rocket-traveler .rt-flame-core,
-.rt-flame-outer,
-.rt-flame-core {
-    transform-origin: 0 0;
-    will-change: transform, opacity;
-}
-
-.pipeline-section .rocket-traveler .rt-flame-outer:nth-of-type(1),
-.rt-flame-outer:nth-of-type(1) {
-    animation: flame-outer-a 0.55s ease-in-out infinite;
-}
-
-.pipeline-section .rocket-traveler .rt-flame-outer:nth-of-type(2),
-.rt-flame-outer:nth-of-type(2) {
-    animation: flame-outer-b 0.4s ease-in-out infinite;
-    animation-delay: -0.15s;
-}
-
-.pipeline-section .rocket-traveler .rt-flame-core,
-.rt-flame-core {
-    animation: flame-core 0.25s ease-in-out infinite;
-    animation-delay: -0.08s;
-}
-
-@keyframes flame-outer-a {
-    0% {
-        transform: scaleY(1) scaleX(1);
-        opacity: .85;
-    }
-
-    30% {
-        transform: scaleY(1.08) scaleX(0.95);
-        opacity: 1;
-    }
-
-    55% {
-        transform: scaleY(0.94) scaleX(1.05);
-        opacity: .8;
-    }
-
-    80% {
-        transform: scaleY(1.05) scaleX(0.97);
-        opacity: .95;
-    }
-
-    100% {
-        transform: scaleY(1) scaleX(1);
-        opacity: .85;
-    }
-}
-
-@keyframes flame-outer-b {
-    0% {
-        transform: scaleY(1) translateX(0);
-        opacity: .7;
-    }
-
-    25% {
-        transform: scaleY(1.12) translateX(0.6px);
-        opacity: .9;
-    }
-
-    50% {
-        transform: scaleY(0.9) translateX(-0.4px);
-        opacity: .65;
-    }
-
-    75% {
-        transform: scaleY(1.06) translateX(0.5px);
-        opacity: .85;
-    }
-
-    100% {
-        transform: scaleY(1) translateX(0);
-        opacity: .7;
-    }
-}
-
-@keyframes flame-core {
-    0% {
-        transform: scaleY(1) scaleX(1);
-        opacity: 1;
-    }
-
-    20% {
-        transform: scaleY(1.15) scaleX(0.9);
-        opacity: .9;
-    }
-
-    45% {
-        transform: scaleY(0.92) scaleX(1.08);
-        opacity: 1;
-    }
-
-    70% {
-        transform: scaleY(1.1) scaleX(0.94);
-        opacity: .95;
-    }
-
-    100% {
-        transform: scaleY(1) scaleX(1);
-        opacity: 1;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .pipeline-section .rocket-traveler .rt-flame-outer,
-    .pipeline-section .rocket-traveler .rt-flame-core,
-    .rt-flame-outer,
-    .rt-flame-core {
-        animation: none;
-    }
-}
-
-.rocket-rim {
-    animation: rim-shimmer 2.4s ease-in-out infinite;
-}
-
-@keyframes rim-shimmer {
-
-    0%,
-    100% {
-        opacity: .25;
-    }
-
-    50% {
-        opacity: .5;
-    }
-}
-
-.pipeline-section .clouds,
-.pipeline-section .fg-clouds,
-.pipeline-section .node-clouds,
-.pipeline-section .cloud {
-    pointer-events: none;
-    will-change: transform;
-    transform-origin: center;
-}
-
-.pipeline-section .cloud.drift-a {
-    animation: cloud-drift-a 18s ease-in-out infinite alternate;
-}
-
-.pipeline-section .cloud.drift-b {
-    animation: cloud-drift-b 22s ease-in-out infinite alternate;
-}
-
-.pipeline-section .cloud.drift-c {
-    animation: cloud-drift-c 26s ease-in-out infinite alternate;
-}
-
-@keyframes cloud-drift-a {
-    from {
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-
-    to {
-        transform: translate3d(24px, -12px, 0) scale(1.03);
-    }
-}
-
-@keyframes cloud-drift-b {
-    from {
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-
-    to {
-        transform: translate3d(-24px, 12px, 0) scale(1.03);
-    }
-}
-
-@keyframes cloud-drift-c {
-    from {
-        transform: translate3d(0, 0, 0) scale(1) rotate(-1deg);
-    }
-
-    to {
-        transform: translate3d(16px, 16px, 0) scale(1.04) rotate(1.5deg);
-    }
-}
-
-.pipeline-section .node {
-    opacity: 0.32;
-    transition: opacity 0.7s ease;
-}
-
-.pipeline-section .node .node-glow {
-    opacity: 0;
-    transition: opacity 0.9s ease;
-}
-
-.pipeline-section .node .node-ring {
-    stroke: #7d6a38;
-    fill: none;
-    stroke-width: 1.6;
-    transition: stroke 0.7s ease;
-}
-
-.pipeline-section .node .node-core {
-    fill: #55503f;
-    transition: fill 0.7s ease;
-}
-
-.pipeline-section .node.lit {
-    opacity: 1;
-}
-
-.pipeline-section .node.lit .node-glow {
-    opacity: 0.9;
-}
-
-.pipeline-section .node.lit .node-ring {
-    stroke: var(--gold-bright);
-}
-
-.pipeline-section .node.lit .node-core {
-    fill: #fffdf4;
-}
-
-.pipeline-section .stop {
-    position: absolute;
-    z-index: 30 !important;
-    top: var(--top);
-    width: min(420px, 38%);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    opacity: 0;
-    transform: translateY(26px);
-    transition: opacity 0.9s var(--ease-soft), transform 0.9s var(--ease-soft);
-    will-change: transform, opacity;
-}
-
-.pipeline-section .stop.in {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.pipeline-section .stop.left {
-    left: clamp(20px, 7%, 110px);
-    text-align: left;
-}
-
-.pipeline-section .stop.right {
-    right: clamp(20px, 7%, 110px);
-    text-align: right;
-    align-items: flex-end;
-}
-
-.pipeline-section .num {
-    color: var(--gold);
-    font-size: 13.5px;
-    font-weight: 700;
-    letter-spacing: 0.32em;
-}
-
-.pipeline-section .eyebrow {
-    color: var(--gold);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-}
-
-.pipeline-section .title {
-    margin-top: 4px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(30px, 3.1vw, 42px);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-    color: #ffffff;
-    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.95);
-}
-
-.pipeline-section .desc {
-    margin-top: 4px;
-    color: #e2e8f0;
-    font-size: 16.5px;
-    line-height: 1.75;
-    max-width: 44ch;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
-}
-
-.pipeline-section .outro {
-    padding: 40px 24px 140px;
-    text-align: center;
-}
-
-.pipeline-section .outro-line {
-    color: var(--ink-dim);
-    font-size: 13px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-}
-
-@media (min-width: 768px) and (max-width: 1024px) {
-    .pipeline-section .hero {
-        padding: clamp(100px, 16vh, 180px) 20px 30px !important;
-        min-height: auto !important;
-    }
-
-    .pipeline-section .hero-title {
-        font-size: clamp(28px, 4.2vw, 40px) !important;
-    }
-
-    .pipeline-section .journey {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 auto !important;
-        overflow: visible !important;
-    }
-
-    .pipeline-section .journey-svg {
-        display: block !important;
-        width: 100% !important;
-        max-width: 1000px !important;
-        height: auto !important;
-        margin-inline: auto !important;
-        overflow: visible !important;
-    }
-
-    .pipeline-section .fg-clouds {
-        opacity: 0.35 !important;
-    }
-
-    .pipeline-section .rocket-traveler {
-        z-index: 50;
-    }
-
-    .pipeline-section .stop {
-        width: min(290px, 34%) !important;
-        padding: 14px 16px !important;
-        background: rgba(10, 12, 18, 0.76) !important;
-        backdrop-filter: blur(12px) !important;
-        -webkit-backdrop-filter: blur(12px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.08) !important;
-        border-radius: 16px !important;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
-        z-index: 25 !important;
-    }
-
-    .pipeline-section .stop.left {
-        left: clamp(14px, 2.8%, 30px) !important;
-        text-align: left !important;
-    }
-
-    .pipeline-section .stop.right {
-        right: clamp(14px, 2.8%, 30px) !important;
-        text-align: right !important;
-        align-items: flex-end !important;
-    }
-
-    .pipeline-section .stop .title {
-        font-size: clamp(19px, 2.4vw, 26px) !important;
-        line-height: 1.22 !important;
-        margin-top: 2px !important;
-    }
-
-    .pipeline-section .stop .desc {
-        font-size: 13.5px !important;
-        line-height: 1.55 !important;
-        max-width: 28ch !important;
-        margin-top: 4px !important;
-    }
-
-    .pipeline-section .stop .num {
-        font-size: 11px !important;
-        letter-spacing: 0.24em !important;
-    }
-
-    .pipeline-section .stop .eyebrow {
-        font-size: 11px !important;
-        letter-spacing: 0.2em !important;
-    }
-}
-
-@media (max-width: 767px) {
-    .pipeline-section {
-        position: relative;
-        padding-bottom: 60px !important;
-        overflow: hidden;
-    }
-
-    .pipeline-section::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 160px;
-        background: linear-gradient(to bottom, rgba(8, 8, 8, 0) 0%, rgba(8, 8, 8, 0.8) 50%, #080808 100%);
-        pointer-events: none;
-        z-index: 45;
-    }
-
-    .pipeline-section .flecks {
-        display: none !important;
-    }
-
-    .pipeline-section .journey-svg {
-        position: absolute !important;
-        top: 0;
-        left: 0;
-        width: 0 !important;
-        height: 0 !important;
-        opacity: 0 !important;
-        visibility: hidden !important;
-        pointer-events: none !important;
-        z-index: -1;
-    }
-
-    .pipeline-section .cloud {
-        animation: none !important;
-    }
-
-    .pipeline-section .hero {
-        padding: clamp(80px, 14vh, 140px) 20px 24px !important;
-        min-height: auto !important;
-    }
-
-    .pipeline-section .hero-title {
-        font-size: clamp(28px, 8vw, 42px) !important;
-    }
-
-    .pipeline-section .journey {
-        position: relative !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 28px !important;
-        padding: 20px 16px 80px 16px !important;
-        margin: 0 auto !important;
-        max-width: 600px !important;
-    }
-
-    .pipeline-section .mobile-timeline-track {
-        display: block !important;
-        position: absolute;
-        top: 20px;
-        bottom: 40px;
-        left: 28px;
-        width: 2.5px;
-        transform: translateX(-50%);
-        background: rgba(255, 255, 255, 0.08);
-        border-radius: 999px;
-        z-index: 5;
-        pointer-events: none;
-    }
-
-    .pipeline-section .mobile-timeline-bar {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(to bottom, #fff4d6 0%, #ffd98a 40%, #f2d400 100%);
-        border-radius: 999px;
-        transform-origin: top;
-        transform: scaleY(0);
-        will-change: transform;
-        box-shadow: 0 0 10px rgba(242, 212, 0, 0.8), 0 0 20px rgba(242, 212, 0, 0.4);
-    }
-
-    .pipeline-section .mobile-rocket {
-        display: block !important;
-        position: absolute;
-        top: 20px;
-        left: 28px;
-        width: 58px;
-        height: 140px;
-        transform: translate3d(-50%, 0, 0);
-        will-change: transform, opacity;
-        /* No opacity transition: sections.ts sets opacity every frame already,
-           and a transition restarting on each write made the fade stutter. */
-        z-index: 15;
-        pointer-events: none;
-    }
-
-    .pipeline-section .stop {
-        position: relative !important;
-        top: auto !important;
-        left: auto !important;
-        right: auto !important;
-        width: calc(100% - 48px) !important;
-        margin: 0 0 0 48px !important;
-        padding: 20px 18px !important;
-        /* Solid near-black in the site's palette (the old navy-tinted glass
-           re-blurred the page behind five moving cards on every scroll frame). */
-        background: linear-gradient(160deg, #161616 0%, #0d0d0d 55%, #090909 100%) !important;
-        border: 1px solid rgba(255, 255, 255, 0.07) !important;
-        border-radius: 18px !important;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 30px rgba(0, 0, 0, 0.6) !important;
-        z-index: 20 !important;
-        text-align: left !important;
-        align-items: flex-start !important;
-        opacity: 0.35;
-        transform: translate3d(0, 16px, 0);
-        transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-            transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-            border-color 0.4s ease,
-            box-shadow 0.4s ease !important;
-        will-change: transform, opacity;
-    }
-
-    .pipeline-section .stop.in {
-        opacity: 1 !important;
-        transform: translate3d(0, 0, 0) !important;
-        border-color: rgba(242, 212, 0, 0.32) !important;
-        box-shadow: inset 0 1px 0 rgba(242, 212, 0, 0.08), 0 14px 40px rgba(0, 0, 0, 0.75), 0 0 20px -8px rgba(242, 212, 0, 0.25) !important;
-    }
-
-    .pipeline-section .stop .num {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 11.5px;
-        font-weight: 700;
-        letter-spacing: 0.2em;
-        color: var(--gold);
-        padding: 3px 10px;
-        background: rgba(242, 212, 0, 0.08);
-        border: 1px solid rgba(242, 212, 0, 0.2);
-        border-radius: 999px;
-        margin-bottom: 4px;
-    }
-
-    .pipeline-section .stop.in .num {
-        background: rgba(242, 212, 0, 0.16);
-        border-color: rgba(242, 212, 0, 0.45);
-        color: #fff;
-        text-shadow: 0 0 10px rgba(242, 212, 0, 0.8);
-    }
-
-    .pipeline-section .stop .title {
-        font-size: clamp(18px, 5.2vw, 23px) !important;
-        font-weight: 700 !important;
-        letter-spacing: -0.01em !important;
-        line-height: 1.2 !important;
-        margin-top: 4px !important;
-    }
-
-    .pipeline-section .stop .eyebrow {
-        font-size: 11px !important;
-        letter-spacing: 0.18em !important;
-    }
-
-    .pipeline-section .stop .desc {
-        font-size: 13.5px !important;
-        line-height: 1.6 !important;
-        color: rgba(255, 255, 255, 0.72) !important;
-        margin-top: 6px !important;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .pipeline-section .stop {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-@media (min-width: 1024px) {
-    .pipeline-graphic {
-        mask-image: linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%);
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%);
     }
 }
 
@@ -1656,7 +743,6 @@ html {
     transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     box-shadow: 0 12px 36px rgba(242, 212, 0, 0.28);
     border: 1px solid #f2d400;
-    cursor: pointer;
 }
 
 .synkyn-final-cta-btn svg {
@@ -1747,12 +833,6 @@ html.lenis-scrolling .hero-video-bg,
 }
 
 
-/* WebKit SVG GPU compositing for Safari */
-.pipeline-section .journey-svg {
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-}
-
 /* Minimalist premium dark scrollbar */
 ::-webkit-scrollbar {
     width: 8px;
@@ -1779,24 +859,6 @@ html.lenis-scrolling .hero-video-bg,
     scrollbar-color: rgba(255, 255, 255, 0.16) #080808;
 }
 
-/* Reading / Scroll progress indicator at top edge */
-.scroll-progress-bar {
-    position: fixed;
-    top: 0;
-    top: env(safe-area-inset-top, 0px);
-    left: 0;
-    width: 100%;
-    height: 2.5px;
-    background: linear-gradient(90deg, #f2d400 0%, #ffb700 50%, #ffe45c 100%);
-    box-shadow: 0 0 10px rgba(242, 212, 0, 0.6), 0 0 20px rgba(242, 212, 0, 0.25);
-    z-index: 1000000;
-    pointer-events: none;
-    transform: scaleX(0);
-    transform-origin: left center;
-    will-change: transform;
-    transition: transform 0.05s linear;
-}
-
 /* Floating back-to-top button */
 .back-to-top-btn {
     position: fixed;
@@ -1813,7 +875,6 @@ html.lenis-scrolling .hero-video-bg,
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9InVwU2hhZG93IiB4PSItMzAlIiB5PSItMzAlIiB3aWR0aD0iMTYwJSIgaGVpZ2h0PSIxNjAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuNSIgc3RkRGV2aWF0aW9uPSIxLjUiIGZsb29kLWNvbG9yPSIjMDAwMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjg1Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPGcgZmlsdGVyPSJ1cmwoI3VwU2hhZG93KSI+CiAgICA8cGF0aCBkPSJNMTYgMiBMMjYgMTQgTDIwIDE0IEwyMCAyNiBMMTIgMjYgTDEyIDE0IEw2IDE0IFoiIGZpbGw9IiMwODA4MDgiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMTYgMy41IEwyNC41IDEzLjUgTDE5IDEzLjUgTDE5IDI0LjUgTDEzIDI0LjUgTDEzIDEzLjUgTDcuNSAxMy41IFoiIGZpbGw9IiNmZmQ2MzMiLz4KICAgIDxwYXRoIGQ9Ik0xNiA2IEwyMiAxMyBMMTcuNSAxMyBMMTcuNSAyMi41IEwxNC41IDIyLjUgTDE0LjUgMTMgTDEwIDEzIFoiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMTYsOC41IDE5LDEzIDEzLDEzIiBmaWxsPSIjZjJkNDAwIi8+CiAgPC9nPgo8L3N2Zz4=') 16 2, pointer !important;
     z-index: 9000;
     opacity: 0;
     visibility: hidden;
@@ -1855,7 +916,6 @@ html.lenis-scrolling .hero-video-bg,
 
 .back-to-top-btn:active {
     transform: translateY(0) scale(0.96);
-    cursor: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9InVwU2hhZG93QWN0aXZlIiB4PSItMzAlIiB5PSItMzAlIiB3aWR0aD0iMTYwJSIgaGVpZ2h0PSIxNjAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEiIHN0ZERldmlhdGlvbj0iMi41IiBmbG9vZC1jb2xvcj0iI2ZmZDYzMyIgZmxvb2Qtb3BhY2l0eT0iMC43NSIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxnIGZpbHRlcj0idXJsKCN1cFNoYWRvd0FjdGl2ZSkiPgogICAgPHBhdGggZD0iTTE2IDEgTDI3IDEzIEwyMSAxMyBMMjEgMjQgTDExIDI0IEwxMSAxMyBMNSAxMyBaIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9IiNmMmQ0MDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMTYgMyBMMjQuNSAxMi41IEwxOS41IDEyLjUgTDE5LjUgMjIuNSBMMTIuNSAyMi41IEwxMi41IDEyLjUgTDcuNSAxMi41IFoiIGZpbGw9IiNmZmQ2MzMiLz4KICAgIDxwYXRoIGQ9Ik0xNiA1LjUgTDIyIDEyIEwxNy41IDEyIEwxNy41IDIwLjUgTDE0LjUgMjAuNSBMMTQuNSAxMiBMMTAgMTIgWiIgZmlsbD0iI2ZmZmZmZiIvPgogIDwvZz4KPC9zdmc+') 16 1, pointer !important;
 }
 
 .back-to-top-btn:active svg {
@@ -1899,33 +959,11 @@ picture {
     #hero {
         min-height: 640px;
     }
-
-    .pipeline-section .stop {
-        width: min(360px, 46%);
-    }
-
-    .pipeline-section .title {
-        font-size: clamp(22px, 3.4vw, 30px);
-    }
-
-    .pipeline-section .desc {
-        font-size: 15px;
-    }
 }
 
 @media (max-width: 767px) {
     #hero {
         min-height: 520px;
-    }
-
-    .pipeline-section .hero {
-        padding-top: clamp(70px, 12vh, 120px);
-    }
-}
-
-@media (max-width: 400px) {
-    .pipeline-section .stop {
-        width: min(300px, 82%);
     }
 }
 
@@ -1957,9 +995,7 @@ picture {
    still works by wheel, trackpad, touch, keyboard and Lenis — only the
    visual track is removed.
 
-   This is safe here because #scroll-progress-bar already gives a position
-   cue at the top edge. Without that affordance, hiding the scrollbar would
-   leave people no way to judge page length.
+   (There is no longer a top-edge reading-progress bar either, by design.)
    ========================================================================== */
 html {
     scrollbar-width: none !important;
@@ -2001,7 +1037,6 @@ body::-webkit-scrollbar {
 html.fx-failsafe .reveal-text,
 html.fx-failsafe .reveal-wipe,
 html.fx-failsafe [data-ns-animate],
-html.fx-failsafe .actually-area,
 html.fx-failsafe .hero-brand,
 html.fx-failsafe .hero-services,
 html.fx-failsafe .hero-tagline {
@@ -2209,62 +1244,6 @@ html.hero-armed #hero .hero-video-bg {
 
     .hero-video-bg .hero-video-poster {
         opacity: 1 !important;
-    }
-}
-
-/* ==========================================================================
-   SECTION 2 — "AI Generated. Human Directed."
-   --------------------------------------------------------------------------
-   WHY IT STUTTERED
-
-   The heading carried Tailwind's `transition-all duration-1000`, and
-   `transition-all` includes background-position. GSAP scrubs
-   background-position on that same element every single frame, so CSS was
-   trying to interpolate each new value over a full second while GSAP
-   overwrote it on the next frame. Two engines fighting for one property.
-
-   That is also why it got worse the faster you scrolled: bigger per-frame
-   deltas mean the CSS transition is further behind each time, so the
-   gradient visibly drags.
-
-   THE FIX
-
-   GSAP owns background-position exclusively. CSS only transitions the
-   properties it actually owns — transform for the hover lift, and nothing
-   else. Both are compositor properties, so the hover and the scrub can run
-   at once without either touching layout or paint.
-   ========================================================================== */
-.space-earth-title {
-    display: inline-block;
-    text-align: center;
-    transform-origin: center center;
-    transition: none !important;
-    will-change: background-position, transform, opacity;
-    transform: translate3d(0, 0, 0) scale(1);
-    backface-visibility: hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-shadow: 0 0 20px rgba(242, 194, 0, 0.45);
-    filter: none !important;
-}
-
-.space-earth-glow {
-    display: none !important;
-}
-
-/* Keep the container off the main thread during the scrub. */
-.space-earth-container {
-    transform: translateZ(0);
-    will-change: transform;
-    backface-visibility: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .space-earth-title,
-    .space-earth-glow {
-        transition: none !important;
-        will-change: auto !important;
     }
 }
 

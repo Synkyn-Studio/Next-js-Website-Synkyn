@@ -1,6 +1,8 @@
 .pf-works {
   position: relative;
   z-index: 2;
+  /* See-through, so the site's gold flakes drift behind the videos; the
+     pinned hero fades out as this rises (behaviors/liquid-background.ts). */
   background: transparent;
   border-top: none;
   box-shadow: none;

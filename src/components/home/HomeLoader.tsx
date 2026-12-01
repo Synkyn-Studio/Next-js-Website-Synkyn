@@ -1,7 +1,8 @@
 "use client";
 
 /*
-  Split-panel loading screen shown on every visit to Home.
+  Loading screen shown on every visit to Home: a frosted, blurred veil over
+  the page that eases back into focus when the counter completes.
 
   On the first document load the controller runs from the inline script below,
   so the counter starts while the page is still parsing. On a client-side
@@ -80,7 +81,7 @@ export default function HomeLoader() {
         handle.stop();
         if (window.__synkynLoader === handle) delete window.__synkynLoader;
         // Leaving Home mid-load must never leave the page scroll-locked.
-        document.documentElement.classList.remove("show-loader", "hide-loader", "loader-open");
+        document.documentElement.classList.remove("show-loader", "hide-loader", "loader-open", "loader-live");
       }, 0);
     });
   });
@@ -93,13 +94,11 @@ export default function HomeLoader() {
         hydrates, so the DOM it hands over has moved on from what the server
         rendered. `suppressHydrationWarning` applies to one element only, not to
         its subtree, so every node the controller writes to needs its own:
-        `--loader-progress` and `hidden` here, the backing-store size on the
-        canvas, `aria-valuenow` on the bar and the text of the percentage.
+        `--loader-progress` and `hidden` here, `aria-valuenow` on the bar and the text of the percentage.
       */}
       <div className="loader" id="synkynLoader" suppressHydrationWarning>
-        <canvas className="loader-canvas" aria-hidden="true" suppressHydrationWarning />
-        <div className="loader-panel loader-top" />
-        <div className="loader-panel loader-bottom" />
+        {/* Frosted veil over the page; its blur eases away when the loader opens. */}
+        <div className="loader-veil" />
         <div className="loader-stack">
           <div className="loader-tag">AI-NATIVE PRODUCTION</div>
           <div className="loader-logo">

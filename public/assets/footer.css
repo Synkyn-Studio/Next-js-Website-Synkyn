@@ -30,23 +30,17 @@
 
 /* ─── Footer Wrapper ─── */
 footer.site-footer {
-    background-color: #080808 !important;
+    /* See-through at the top, so the page's background flows into the footer. */
+    background: linear-gradient(to bottom, rgba(8, 8, 8, 0) 0%, rgba(8, 8, 8, 0.82) clamp(110px, 18vh, 180px), #080808 clamp(220px, 34vh, 340px)) !important;
     position: relative;
     overflow: hidden;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-footer.site-footer::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 60px;
-    background: linear-gradient(to bottom, rgba(8, 8, 8, 0.8) 0%, rgba(8, 8, 8, 0) 100%);
-    pointer-events: none;
-    z-index: 3;
-}
+/*
+  Fade between the section above and the footer: no hard top rule, and the
+  footer's own background (above) starts see-through and shades into its
+  colour, so whatever is behind the page flows into it.
+*/
 
 /* ── Ambient Faded Light Yellow Corner Glows ── */
 .site-footer .footer-blob {
@@ -58,7 +52,8 @@ footer.site-footer::before {
 }
 
 .site-footer .footer-blob--right {
-    top: -15%;
+    /* Low enough that its blur never reaches the footer's top edge and gets clipped into a line. */
+    top: 22%;
     right: -15%;
     width: 580px;
     height: 580px;

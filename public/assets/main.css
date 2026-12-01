@@ -5,19 +5,6 @@
 
 
 
-@font-face {
-    font-family: 'PerfectGirl-SansSerif';
-    src: url('../fonts/PerfectGirl-SansSerif.woff2') format('woff2'),
-        url('../fonts/PerfectGirl-SansSerif.otf') format('opentype');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-.font-perfectgirl {
-    font-family: 'PerfectGirl-SansSerif', sans-serif !important;
-}
-
 @layer properties {
     @supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))) {
 

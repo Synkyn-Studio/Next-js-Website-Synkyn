@@ -1,0 +1,108 @@
+/*
+  Gold triangle flakes behind the site (components/layout/FlakesBackground.tsx).
+
+  Every flake drifts the same way (up and to the right) and turns the same
+  way; size sets depth, so larger flakes are nearer, faster and brighter. The
+  layer sits below the liquid-gold first sections, so it only shows where the
+  page is plain black.
+
+  Cheap by design: a capped count, ~30fps, paused while the tab is hidden,
+  and one still frame under prefers-reduced-motion.
+*/
+
+import type { Scope } from "@/lib/runtime/scope";
+
+type Flake = { x: number; y: number; s: number; v: number; a: number; rot: number; vr: number };
+
+const ANGLE = -0.6; // radians: up and to the right
+const DX = Math.cos(ANGLE);
+const DY = Math.sin(ANGLE);
+const COLOR = "#f2d400";
+
+export function flakesBackground(scope: Scope) {
+  const root = document.querySelector<HTMLElement>(".flakes-bg");
+  const canvas = root?.querySelector<HTMLCanvasElement>("canvas");
+  const ctx = canvas?.getContext("2d");
+  if (!root || !canvas || !ctx) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+  let W = 0;
+  let H = 0;
+  let flakes: Flake[] = [];
+
+  const make = () => {
+    const count = Math.min(64, Math.round((window.innerWidth * window.innerHeight) / 26000));
+    flakes = Array.from({ length: count }, () => {
+      const depth = Math.random(); // 0 far .. 1 near
+      return {
+        x: Math.random() * W,
+        y: Math.random() * H,
+        s: (1.4 + depth * 3.6) * dpr,
+        v: (0.6 + depth * 1.7) * dpr,
+        a: 0.12 + depth * 0.4,
+        rot: Math.random() * Math.PI * 2,
+        vr: 0.008 + depth * 0.018, // the same turning direction for every flake
+      };
+    });
+  };
+  const resize = () => {
+    W = Math.round(window.innerWidth * dpr);
+    H = Math.round(window.innerHeight * dpr);
+    canvas.width = W;
+    canvas.height = H;
+    make();
+  };
+
+  const draw = (advance: boolean) => {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = COLOR;
+    for (const f of flakes) {
+      if (advance) {
+        f.x += DX * f.v;
+        f.y += DY * f.v;
+        f.rot += f.vr;
+        // Wrap round to the opposite edge, so the flow never thins out.
+        if (f.x > W + 12) f.x = -12;
+        if (f.y < -12) f.y = H + 12;
+      }
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.rot);
+      ctx.globalAlpha = f.a;
+      ctx.beginPath();
+      ctx.moveTo(0, -f.s);
+      ctx.lineTo(f.s * 0.9, f.s * 0.6);
+      ctx.lineTo(-f.s * 0.9, f.s * 0.6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+  };
+
+  let running = false;
+  let last = 0;
+  const frame = (now: number) => {
+    if (!running) return;
+    if (now - last >= 33) { last = now; draw(true); }
+    scope.raf(frame);
+  };
+  const play = () => {
+    if (running || reduceMotion || document.hidden) return;
+    running = true;
+    scope.raf(frame);
+  };
+  const stop = () => { running = false; };
+
+  resize();
+  draw(false);
+  root.classList.add("is-live");
+  let rt: number | null = null;
+  scope.on(window, "resize", () => {
+    scope.clearTimeout(rt);
+    rt = scope.timeout(() => { resize(); draw(false); }, 200);
+  }, { passive: true });
+  scope.on(document, "visibilitychange", () => (document.hidden ? stop() : play()));
+  scope.add(() => { stop(); root.classList.remove("is-live"); });
+  play();
+}

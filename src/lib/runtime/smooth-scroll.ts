@@ -35,25 +35,11 @@ function profileOptions(profile: LenisProfile) {
   return { lerp: 0.12, duration: 0.9, wheelMultiplier: 1.0, smoothWheel: true };
 }
 
-let progressEnabled = true;
 let activeProfile: LenisProfile = "standard";
-
-/** Pages that commented the progress-bar hook out (About) disable it. */
-export function setProgressBarEnabled(enabled: boolean) {
-  progressEnabled = enabled;
-  const bar = document.getElementById("scroll-progress-bar");
-  if (!bar) return;
-  if (!enabled) bar.style.transform = "";
-  else updateChrome(window.lenis);
-}
 
 function updateChrome(e: { scroll?: number; limit?: number } | undefined) {
   try {
     const scrollY = (e && e.scroll) || window.scrollY || document.documentElement.scrollTop || 0;
-    const maxScroll = Math.max(1, (e && e.limit) || document.documentElement.scrollHeight - window.innerHeight);
-    const progress = Math.max(0, Math.min(1, scrollY / maxScroll));
-    const bar = document.getElementById("scroll-progress-bar");
-    if (bar && progressEnabled) bar.style.transform = `scaleX(${progress})`;
     const btn = document.getElementById("back-to-top-btn");
     if (btn) btn.classList.toggle("is-visible", scrollY > 450);
   } catch {

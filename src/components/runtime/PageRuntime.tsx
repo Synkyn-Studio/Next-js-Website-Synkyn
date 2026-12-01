@@ -10,18 +10,16 @@
 import { heroParallax } from "@/behaviors/hero-parallax";
 import { revealOnScroll } from "@/behaviors/reveal";
 import { useBehavior, useImmediateBehavior } from "@/lib/runtime/use-behavior";
-import { applyLenisProfile, type LenisProfile, setProgressBarEnabled } from "@/lib/runtime/smooth-scroll";
+import { applyLenisProfile, type LenisProfile } from "@/lib/runtime/smooth-scroll";
 
 export interface PageRuntimeProps {
   /** Lenis configuration the static page used. */
   profile?: LenisProfile;
-  /** About disabled the scroll progress bar hook. */
-  progressBar?: boolean;
   /** Pages that set the `synkyn_visited` session flag. */
   markVisited?: boolean;
 }
 
-export default function PageRuntime({ profile = "standard", progressBar = true, markVisited = true }: PageRuntimeProps) {
+export default function PageRuntime({ profile = "standard", markVisited = true }: PageRuntimeProps) {
   useImmediateBehavior("visited-flag", () => {
     if (!markVisited) return;
     try { sessionStorage.setItem("synkyn_visited", "true"); } catch { /* storage unavailable */ }
@@ -29,8 +27,7 @@ export default function PageRuntime({ profile = "standard", progressBar = true, 
 
   useBehavior("page-profile", () => {
     applyLenisProfile(profile);
-    setProgressBarEnabled(progressBar);
-  }, [profile, progressBar]);
+  }, [profile]);
 
   useBehavior("reveal", revealOnScroll);
   useBehavior("hero-parallax", heroParallax);

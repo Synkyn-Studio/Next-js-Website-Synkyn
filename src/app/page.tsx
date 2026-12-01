@@ -1,10 +1,9 @@
 import { preconnect, prefetchDNS } from "react-dom";
-import ActuallySection from "@/components/home/ActuallySection";
 import FinalTalkCtaSection from "@/components/home/FinalTalkCtaSection";
 import HeroSection from "@/components/home/HeroSection";
 import HomeEffects from "@/components/home/HomeEffects";
 import HomeLoader from "@/components/home/HomeLoader";
-import PipelineSection from "@/components/home/PipelineSection";
+import ServicesSection from "@/components/home/ServicesSection";
 import ResearchSponsorsSection from "@/components/home/ResearchSponsorsSection";
 import Footer from "@/components/layout/Footer";
 import PageStyle from "@/components/layout/PageStyle";
@@ -37,6 +36,7 @@ export default function HomePage() {
           "pages/home/loader-critical.css",
           "pages/home/home-theme.css",
           "pages/home/home.css",
+          "pages/home/services.css",
           "pages/home/logo-showcase.css",
           "pages/home/cursor-dot.css",
           "pages/home/offscreen-pause.css",
@@ -48,8 +48,7 @@ export default function HomePage() {
       <PageTransition>
         <main id="main-content" tabIndex={-1}>
           <HeroSection />
-          <ActuallySection />
-          <PipelineSection />
+          <ServicesSection />
           <ResearchSponsorsSection />
           <FinalTalkCtaSection />
           <Footer currentPath={ROUTES.home} />
