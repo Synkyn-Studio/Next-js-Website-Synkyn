@@ -1,9 +1,9 @@
-/* Leadership team shown in the About page chroma grid. */
+/* The team shown in the About page chroma grid. A card without `photo` shows the person's initials until a photo is added. */
 
 export interface TeamMember {
   name: string;
   role: string;
-  photo: string;
+  photo?: string;
   alt: string;
   accent: string;
   /** Profile links shown on the card, in order. */
@@ -37,5 +37,27 @@ export const TEAM: TeamMember[] = [
     alt: "Pruthvij Prabhu - Senior GenAI Artist at Synkyn Studios",
     accent: "#a855f7",
     profiles: [{ kind: "linkedin", href: "https://www.linkedin.com/in/pruthvij-v-prabhu-b58bb6299/" }],
+  },
+  // Photos and LinkedIn links for the next three come from the studio.
+  {
+    name: "Prithviraj",
+    role: "Gen AI Specialist",
+    alt: "Prithviraj - Gen AI Specialist at Synkyn Studios",
+    accent: "#14b8a6",
+    profiles: [],
+  },
+  {
+    name: "Rishi Kumar",
+    role: "Creative Generalist & Growth Strategist",
+    alt: "Rishi Kumar - Creative Generalist & Growth Strategist at Synkyn Studios",
+    accent: "#f59e0b",
+    profiles: [],
+  },
+  {
+    name: "Karthikeyan V",
+    role: "Gen AI Specialist & Video Editor",
+    alt: "Karthikeyan V - Gen AI Specialist & Video Editor at Synkyn Studios",
+    accent: "#ec4899",
+    profiles: [],
   },
 ];

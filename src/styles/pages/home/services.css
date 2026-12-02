@@ -39,6 +39,13 @@
     text-wrap: balance;
 }
 
+/* Desktop: a calmer size (laptop screens at 100% read it as zoomed in). */
+@media (min-width: 1024px) {
+    .svc-heading {
+        font-size: clamp(36px, 3.6vw, 54px);
+    }
+}
+
 @media (max-width: 767px) {
     .svc-head {
         padding-top: clamp(80px, 14vh, 140px);
@@ -73,9 +80,11 @@
 
 @media (min-width: 1024px) {
     .svc-inner {
+        /* narrower, centred row: smaller type and video, same layout */
+        max-width: 1160px;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: clamp(2rem, 4vw, 4.5rem);
-        padding: 0 clamp(1rem, 3vw, 3rem);
+        gap: clamp(2rem, 4vw, 4rem);
+        padding: 0 clamp(1rem, 2.5vw, 2.5rem);
     }
 }
 
@@ -141,9 +150,9 @@
     .svc-stage {
         aspect-ratio: auto;
         container-type: size;
-        min-height: min(32vw, 34rem);
+        min-height: min(28vw, 30rem);
         /* up to the panel's own edges (its padding), never past them: the panel clips */
-        margin-block: calc(-1 * clamp(32px, 6vh, 80px));
+        margin-block: calc(-1 * clamp(28px, 5vh, 64px));
         order: 0;
         /*
           Copy on the left is left-aligned, so its lines stop well short of
@@ -151,8 +160,8 @@
           the mirrored rows, so the fade still runs beneath the words.
         */
         /* also reaches outward, past the column, toward the page edge */
-        width: calc(100% + clamp(5rem, 14vw, 13rem) + clamp(1rem, 4.5vw, 6rem));
-        margin-left: calc(-1 * clamp(5rem, 14vw, 13rem));
+        width: calc(100% + clamp(4rem, 10vw, 10rem) + clamp(1rem, 4.5vw, 6rem));
+        margin-left: calc(-1 * clamp(4rem, 10vw, 10rem));
         margin-right: calc(-1 * clamp(1rem, 4.5vw, 6rem));
     }
 
@@ -163,9 +172,9 @@
     */
     .svc-panel:nth-of-type(even) .svc-stage {
         order: -1;
-        width: calc(100% + clamp(3rem, 7vw, 7rem) + clamp(1rem, 4.5vw, 6rem));
+        width: calc(100% + clamp(2.5rem, 5vw, 5.5rem) + clamp(1rem, 4.5vw, 6rem));
         margin-left: calc(-1 * clamp(1rem, 4.5vw, 6rem));
-        margin-right: calc(-1 * clamp(3rem, 7vw, 7rem));
+        margin-right: calc(-1 * clamp(2.5rem, 5vw, 5.5rem));
     }
 }
 
@@ -340,6 +349,33 @@
     content: "·";
     margin: 0 0.55em;
     color: #e8b34a;
+}
+
+/* Desktop: smaller type and spacing, so a row sits comfortably on a laptop screen at 100%. */
+@media (min-width: 1024px) {
+    .svc-panel {
+        padding-block: clamp(28px, 5vh, 64px);
+    }
+
+    .svc-title-line,
+    .svc-title-accent {
+        font-size: calc(clamp(1.8rem, 3.4vw, 3.6rem) * var(--svc-title-scale, 1));
+        font-size: calc(min(9cqi, 3.6rem) * var(--svc-title-scale, 1));
+    }
+
+    .svc-pill {
+        margin-bottom: clamp(1rem, 2.4vh, 1.5rem);
+        font-size: 0.85rem;
+    }
+
+    .svc-desc {
+        margin-top: clamp(1rem, 2.4vh, 1.5rem);
+        font-size: clamp(0.98rem, 1.08vw, 1.08rem);
+    }
+
+    .svc-deliver-list {
+        font-size: clamp(0.9rem, 1vw, 1rem);
+    }
 }
 
 /* ---------- Entrance (armed by servicesReel) ---------- */
