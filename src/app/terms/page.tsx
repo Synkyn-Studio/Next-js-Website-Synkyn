@@ -2,8 +2,8 @@ import Footer from "@/components/layout/Footer";
 import PageStyle from "@/components/layout/PageStyle";
 import PageRuntime from "@/components/runtime/PageRuntime";
 import JsonLd from "@/components/seo/JsonLd";
-import FloatingTocButton from "@/components/terms/FloatingTocButton";
-import TermsDocument from "@/components/terms/TermsDocument";
+import LegalSectionsSheet from "@/components/legal/LegalSectionsSheet";
+import TermsDocument, { TERMS_SECTIONS } from "@/components/terms/TermsDocument";
 import TermsEffects from "@/components/terms/TermsEffects";
 import TermsHero from "@/components/terms/TermsHero";
 import { STRUCTURED_DATA } from "@/data/structured-data";
@@ -28,7 +28,7 @@ export default function TermsPage() {
         ]}
       />
       {STRUCTURED_DATA.terms.map((data, i) => <JsonLd key={i} data={data} />)}
-      <FloatingTocButton />
+      <LegalSectionsSheet sections={TERMS_SECTIONS} />
       <PageTransition>
         <main id="main-content" tabIndex={-1}>
           <TermsHero />
