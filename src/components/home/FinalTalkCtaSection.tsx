@@ -2,9 +2,9 @@ export default function FinalTalkCtaSection() {
   return (
     <section className="py-16 sm:py-20 md:py-24 text-center" id="final-talk-cta" aria-labelledby="cta-heading-index">
       <div className="main-container max-w-[840px] mx-auto px-4 sm:px-6">
-        <span className="cta-eyebrow">Ready When You Are</span>
-        <h2 id="cta-heading-index" className="cta-heading">{"Have something in mind? Let's talk."}</h2>
-        <p className="cta-desc">{"One email is all it takes to start. We'll take it from there."}</p>
+        <span className="cta-eyebrow">AI Generated, Human Directed</span>
+        <h2 id="cta-heading-index" className="cta-heading">{"Have something in mind? Tell us in one email."}</h2>
+        <p className="cta-desc">{"Describe the film, the campaign or the single shot you need, and when you need it. We reply within one business day, and we work with clients in India and abroad."}</p>
         <div>
           <a href="mailto:contact@synkynstudios.com" className="synkyn-final-cta-btn js-email-cta" aria-label="Start the conversation via email">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

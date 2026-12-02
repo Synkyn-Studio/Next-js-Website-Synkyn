@@ -1,7 +1,7 @@
 /* ==========================================================================
    WHAT WE DO — one row per service (components/home/ServicesSection)
    --------------------------------------------------------------------------
-   A "The Pipeline / What do we do?" header, then one row per service in
+   A "The Pipeline / What we make, and what we hand over" header, then one row per service in
    normal flow: copy (bold line + light italic line, both Inter Tight) on one side, the video
    dissolving into the page on the other, swapping sides every row. Stacked,
    video first, below 1024px.
@@ -19,7 +19,7 @@
 
 .svc-eyebrow {
     margin: 0 0 22px;
-    color: #e8b34a;
+    color: #ffd84d; /* theme yellow, as the closing call's eyebrow */
     font-size: 11.5px;
     font-weight: 600;
     letter-spacing: 0.46em;
@@ -35,6 +35,8 @@
     font-size: clamp(34px, 5.4vw, 64px);
     line-height: 0.98;
     letter-spacing: -0.055em;
+    /* even line lengths when the heading wraps (no lone last word) */
+    text-wrap: balance;
 }
 
 @media (max-width: 767px) {
@@ -62,6 +64,7 @@
     position: relative;
     width: 100%;
     max-width: 1320px;
+    margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(1.5rem, 4vh, 2.5rem);
@@ -110,16 +113,47 @@
     mask-composite: intersect;
 }
 
-@media (min-width: 1024px) {
+/* Stacked (below 1024px): the video runs edge to edge of the panel, and taller than 16:9. */
+@media (max-width: 1023px) {
     .svc-stage {
+        --ar: 0.75; /* 4:3 */
+        aspect-ratio: 4 / 3;
+        width: calc(100% + 2.5rem);
+        margin: 0 -1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    /*
+      Side by side, the video is as tall as the copy beside it (plus a little
+      above and below, inside the fade), not a 16:9 strip next to a tall
+      column. The stage is a size container so the player can cover it
+      whatever its shape (see .svc-video below).
+    */
+    .svc-inner {
+        align-items: stretch;
+    }
+
+    .svc-content {
+        align-self: center;
+    }
+
+    .svc-stage {
+        aspect-ratio: auto;
+        container-type: size;
+        min-height: min(32vw, 34rem);
+        /* up to the panel's own edges (its padding), never past them: the panel clips */
+        margin-block: calc(-1 * clamp(32px, 6vh, 80px));
         order: 0;
         /*
           Copy on the left is left-aligned, so its lines stop well short of
           the column edge; the video reaches further under it here than on
           the mirrored rows, so the fade still runs beneath the words.
         */
-        width: calc(100% + clamp(5rem, 14vw, 13rem));
+        /* also reaches outward, past the column, toward the page edge */
+        width: calc(100% + clamp(5rem, 14vw, 13rem) + clamp(1rem, 4.5vw, 6rem));
         margin-left: calc(-1 * clamp(5rem, 14vw, 13rem));
+        margin-right: calc(-1 * clamp(1rem, 4.5vw, 6rem));
     }
 
     /*
@@ -129,8 +163,8 @@
     */
     .svc-panel:nth-of-type(even) .svc-stage {
         order: -1;
-        width: calc(100% + clamp(3rem, 7vw, 7rem));
-        margin-left: 0;
+        width: calc(100% + clamp(3rem, 7vw, 7rem) + clamp(1rem, 4.5vw, 6rem));
+        margin-left: calc(-1 * clamp(1rem, 4.5vw, 6rem));
         margin-right: calc(-1 * clamp(3rem, 7vw, 7rem));
     }
 }
@@ -163,6 +197,26 @@
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.9s ease;
+}
+
+@media (min-width: 1024px) {
+    /* Cover the stage: wide enough for its width, and for its height once the --pic letterbox is cropped. */
+    .svc-video {
+        width: max(100cqw, var(--pic) * 100cqh);
+        height: calc(max(100cqw, var(--pic) * 100cqh) * 0.5625);
+    }
+}
+
+/*
+  Our own loops (<video>): fill the same cover box the iframe uses, zoomed in
+  and re-centred per video (--zoom, --fx, --fy from ServicesSection) so the
+  creases baked into the footage land in the fade. Transform only: composited,
+  no cost per frame.
+*/
+.svc-video--file {
+    object-fit: cover;
+    display: block;
+    transform: translate(-50%, -50%) scale(var(--zoom, 1)) translate(var(--fx, 0%), var(--fy, 0%));
 }
 
 .svc-video.is-loaded {
@@ -218,8 +272,8 @@
 .svc-title-line {
     font-family: "Inter Tight", sans-serif;
     font-weight: 600;
-    font-size: clamp(2rem, 4.6vw, 5.4rem); /* fallback before container units (Safari < 16) */
-    font-size: min(11cqi, 5.4rem);
+    font-size: calc(clamp(2rem, 4.6vw, 5.4rem) * var(--svc-title-scale, 1)); /* fallback before container units (Safari < 16) */
+    font-size: calc(min(11cqi, 5.4rem) * var(--svc-title-scale, 1));
     white-space: nowrap;
     line-height: 0.98;
     letter-spacing: -0.055em;
@@ -229,8 +283,8 @@
     font-family: "Inter Tight", sans-serif;
     font-style: italic;
     font-weight: 300;
-    font-size: clamp(2rem, 4.6vw, 5.4rem); /* fallback before container units (Safari < 16) */
-    font-size: min(11cqi, 5.4rem);
+    font-size: calc(clamp(2rem, 4.6vw, 5.4rem) * var(--svc-title-scale, 1)); /* fallback before container units (Safari < 16) */
+    font-size: calc(min(11cqi, 5.4rem) * var(--svc-title-scale, 1));
     white-space: nowrap;
     line-height: 1.05;
     letter-spacing: -0.05em;
@@ -250,6 +304,44 @@
     letter-spacing: -0.01em;
 }
 
+/* "What we deliver": grey small-caps label, items in the description's type, separated by gold dots. */
+.svc-deliver {
+    max-width: min(560px, 100%);
+    margin: clamp(1.1rem, 2.6vh, 1.6rem) 0 0;
+    padding-top: clamp(0.9rem, 2vh, 1.2rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.svc-deliver-label {
+    margin: 0 0 0.6rem;
+    color: #827e7e;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+.svc-deliver-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+}
+
+/* One flowing line of text, items separated by gold dots; wraps like prose. */
+.svc-deliver-list li {
+    display: inline;
+}
+
+.svc-deliver-list li + li::before {
+    content: "·";
+    margin: 0 0.55em;
+    color: #e8b34a;
+}
+
 /* ---------- Entrance (armed by servicesReel) ---------- */
 .svc.is-armed .svc-content > * {
     opacity: 0;
@@ -264,6 +356,7 @@
 
 .svc.is-armed .svc-panel.is-in .svc-content > :nth-child(2) { transition-delay: 0.08s; }
 .svc.is-armed .svc-panel.is-in .svc-content > :nth-child(3) { transition-delay: 0.16s; }
+.svc.is-armed .svc-panel.is-in .svc-content > :nth-child(4) { transition-delay: 0.24s; }
 
 @media (prefers-reduced-motion: reduce) {
     .svc.is-armed .svc-content > * { opacity: 1; transform: none; transition: none; }

@@ -12,20 +12,37 @@ export function servicesReel(scope: Scope) {
   const panels = Array.from(section.querySelectorAll<HTMLElement>(".svc-panel"));
   if (!panels.length) return;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const frames = panels.map((p) => p.querySelector<HTMLIFrameElement>(".svc-video"));
+  // Vimeo iframes, or <video> loops of our own (public/videos).
+  const frames = panels.map((p) => p.querySelector<HTMLIFrameElement | HTMLVideoElement>(".svc-video"));
   // null until the first update, so every frame is told its state once.
   const playing: (boolean | null)[] = panels.map(() => null);
 
   const send = (i: number, method: "play" | "pause") => {
-    const win = frames[i]?.contentWindow;
-    if (win && frames[i]?.src) win.postMessage(JSON.stringify({ method }), "https://player.vimeo.com");
+    const f = frames[i];
+    if (f instanceof HTMLVideoElement) {
+      // Only once it has been asked to load (preload="none" until then).
+      if (f.preload === "none") return;
+      if (method === "play") f.play().catch(() => {});
+      else f.pause();
+      return;
+    }
+    const win = f?.contentWindow;
+    if (win && f?.src) win.postMessage(JSON.stringify({ method }), "https://player.vimeo.com");
   };
-  const show = (f: HTMLIFrameElement) => f.classList.add("is-loaded");
+  const show = (f: Element) => f.classList.add("is-loaded");
   // Loads queued by this run (per run, so a disposed earlier run never blocks one).
   const pendingLoad = new Set<number>();
   const load = (i: number) => {
     const f = frames[i];
     if (!f || f.classList.contains("is-loaded") || pendingLoad.has(i)) return;
+    if (f instanceof HTMLVideoElement) {
+      // Start buffering now; the poster shows straight away, the loop plays once on screen.
+      f.preload = "auto";
+      f.load();
+      show(f);
+      if (playing[i]) send(i, "play");
+      return;
+    }
     /*
       Already given its src by an earlier run of this behaviour (React runs
       effects twice in development, and the page can remount on navigation):

@@ -15,7 +15,7 @@ Nothing below has been published as a placeholder. Each item unblocks a specific
 
 ## 2. Print Album — spec vs commissioned
 
-The featured section is headed "Spec projects", but individual descriptions read like commissioned, physically produced work. For **each** print project (Zlade, Dot & Key, Porter, Visa, Comet, Volkswagen Taigun, Yonex, Skroman), confirm:
+The featured section is headed "Spec projects", but individual descriptions read like commissioned, physically produced work. For **each** print project (Zlade, Dot & Key, Porter, Visa, Comet, Volkswagen Taigun, Yonex), confirm:
 
 - Commissioned by the brand, or an independent concept?
 - Was anything physically manufactured? Specifically **Visa** ("die-cut, foil stamping, lenticular printing"): keep only if those finishes were actually produced; otherwise describe it as a concept visual.

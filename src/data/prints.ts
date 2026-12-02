@@ -103,23 +103,5 @@ export const PRINT_PROJECTS: PrintProject[] = [
     "images": [
       "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Yonex/yonext.png?updatedAt=1784389326671"
     ]
-  },
-  {
-    "id": "project-2",
-    "title": "Skroman",
-    "category": "Smart Home",
-    "description": "Magnific: A premium vertical product catalogue designed for Skroman Smart Home systems, presenting next-generation automation panels and switches in an elegant print layout.",
-    "aspectRatio": 0.8,
-    "images": [
-      "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Skroman/el02.png?updatedAt=1783594290438",
-      "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Skroman/el01.png?updatedAt=1783594290985",
-      "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Skroman/magnific_a-premium-product-catalog_kLI2XdZ16B.png?updatedAt=1783594309942",
-      "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Skroman/el03.png?updatedAt=1783594290771",
-      "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Skroman/magnific_a-premium-product-catalog_74Hp49HJAL.png?updatedAt=1783594310051",
-      "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Skroman/magnific__a-premium-product-catalogue-post-vertical-45-compo__26798.png?updatedAt=1783594319873",
-      "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Skroman/magnific_a-premium-product-catalog_fFTyRWjCDY.png?updatedAt=1783594310078",
-      "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Skroman/magnific_a-premium-product-catalog_1stz7qhr4r.png?updatedAt=1783594310336",
-      "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Skroman/k12pro.png?updatedAt=1783594290518"
-    ]
   }
 ];

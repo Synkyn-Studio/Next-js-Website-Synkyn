@@ -1,3 +1,6 @@
+/** Shown one at a time, in this order, top right of the hero. */
+const HERO_SERVICES = ["Films", "Brand Advertising", "Print and Digital Campaigns", "AI VFX"];
+
 export default function HeroSection() {
   return (
     <section aria-label="Hero" className="flex flex-col flex-none place-content-center items-center w-full overflow-hidden relative" id="hero" style={{ padding: "0" }}>
@@ -23,20 +26,28 @@ export default function HeroSection() {
                   </div>
                 </div>
                 <div className="hero-services-list flex flex-col gap-1 sm:gap-2 lg:gap-3 shrink-0 pt-1 sm:pt-3 lg:pt-6 justify-end items-end text-right">
-                  <span className="font-semibold tracking-[-0.04em] text-white hero-services reveal-text hover-text-effect delay-100">Films</span>
-                  <span className="font-semibold tracking-[-0.04em] text-white hero-services reveal-text hover-text-effect delay-200">Brand Advertising</span>
-                  <span className="font-semibold tracking-[-0.04em] text-white hero-services reveal-text hover-text-effect delay-300">Print and Digital Campaigns</span>
-                  <span className="font-semibold tracking-[-0.04em] text-white hero-services reveal-text hover-text-effect delay-400">Film Previz</span>
-                  <span className="font-semibold tracking-[-0.04em] text-white hero-services reveal-text hover-text-effect delay-400">AI VFX</span>
+                  {/*
+                    One service at a time: the labels share one slot and scroll
+                    up, ticker-style, every 1.3s (heroServiceRotator in
+                    behaviors/home/hero.ts). The slot itself is the one
+                    `.hero-services` element the intro reveals. Screen readers
+                    get the whole list once, from the sr-only line.
+                  */}
+                  <span className="font-semibold tracking-[-0.04em] text-white hero-services hero-rotator reveal-text hover-text-effect delay-100">
+                    <span className="sr-only">{HERO_SERVICES.join(", ")}</span>
+                    {HERO_SERVICES.map((name, i) => (
+                      <span key={name} className={i === 0 ? "hero-rotator__item is-active" : "hero-rotator__item"} aria-hidden="true">{name}</span>
+                    ))}
+                  </span>
                 </div>
               </div>
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 sm:gap-6 lg:gap-8 mt-auto hero-bottom-content mb-1 sm:mb-2 md:mb-2 pb-0">
                 <div id="hero-tagline-block" className="flex flex-col gap-1.5 flex-1 max-w-2xl lg:max-w-3xl xl:max-w-4xl min-w-0 self-end items-start text-left">
                   <h1 className="text-left text-[13px] sm:text-base md:text-lg lg:text-[19px] xl:text-[20px] tracking-[-0.02em] leading-[1.32] text-white hero-tagline reveal-wipe hover-text-effect delay-500">
-                    {"Synkyn Studios is an AI film studio and creative production studio in Bengaluru creating "}
-                    <span className="text-white/70">commercials, product films, CGI visuals, and social content</span>
+                    {"Synkyn Studios is a film and creative production studio in Bengaluru. "}
+                    <span className="text-white/70">We make commercials, film sequences, campaign imagery and visual effects with generative tools,</span>
                     {" "}
-                    <span>with cinematic quality for modern brands.</span>
+                    <span>and we direct every frame as a film crew would.</span>
                   </h1>
                   <p className="font-medium tracking-[-0.04em] text-white/60 hero-copyright reveal-text delay-700 hidden md:block text-xs sm:text-sm mt-0.5">
                     © 2026 Synkyn Studios

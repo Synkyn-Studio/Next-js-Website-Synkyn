@@ -38,7 +38,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "no-store, max-age=0" }],
       },
       { source: "/:path*\\.(jpg|jpeg|png|gif|webp|avif|svg|ico|woff|woff2)", headers: revalidating },
-      { source: "/:dir(vendor|assets|fonts|images|og)/:path*", headers: revalidating },
+      { source: "/:dir(vendor|assets|fonts|images|og|videos)/:path*", headers: revalidating },
     ];
   },
 
