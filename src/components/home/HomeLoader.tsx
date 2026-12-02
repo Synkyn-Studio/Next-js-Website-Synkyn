@@ -105,7 +105,7 @@ export default function HomeLoader() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/logo.webp" width={680} height={222} alt="Synkyn Studios" fetchPriority="high" />
           </div>
-          <div className="loader-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={1} suppressHydrationWarning>
+          <div className="loader-bar" role="progressbar" aria-label="Loading" aria-valuemin={0} aria-valuemax={100} aria-valuenow={1} suppressHydrationWarning>
             <i />
           </div>
           <div className="loader-pct" suppressHydrationWarning>01%</div>
