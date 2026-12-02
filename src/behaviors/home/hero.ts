@@ -458,3 +458,121 @@ export function showreelModal(scope: Scope) {
     if (e.key === "Escape" && !videoModal.classList.contains("hidden")) closeVideoModal();
   });
 }
+
+/*
+  Hero services: one label at a time, scrolling up every 1.3s (styles: the
+  "Hero services" block at the end of pages/home/home.css). The scroll itself
+  is a CSS transform transition; this only moves the classes. It only runs
+  while the hero is on screen and the tab is visible, and starts once the
+  loader opens so the first labels aren't spent behind it.
+*/
+const SERVICE_SWAP_MS = 1300;
+
+export function heroServiceRotator(scope: Scope) {
+  const items = Array.from(document.querySelectorAll<HTMLElement>("#hero .hero-rotator__item"));
+  const hero = document.getElementById("hero");
+  if (items.length < 2 || !hero) return;
+
+  /*
+    Mirrors the "Less Syn / More Kyn" heading on its left: same band, same
+    line spacing, same font size (home.css reads these variables).
+    - --hero-brand-fs: the heading's font size (labels use it as is)
+    - --hero-label-lh: the heading's line pitch, so a two-line label's lines
+      sit level with "Less Syn" and "More Kyn"
+    - --hero-slot-h / --hero-slot-offset: a window two lines tall, centred on
+      the heading, so one-line labels sit centred between its two lines
+    - --hero-rotator-scale: 1, lowered only if a label would otherwise need
+      more than two lines (very narrow phones)
+    Measured from layout boxes (offsetTop, and elements the intro does not
+    transform), so the intro and scroll-out animations don't skew it.
+  */
+  const brand = hero.querySelector<HTMLElement>(".hero-brand");
+  const lines = brand ? Array.from(brand.querySelectorAll<HTMLElement>(":scope > span")) : [];
+  const slot = hero.querySelector<HTMLElement>(".hero-rotator");
+  const list = hero.querySelector<HTMLElement>(".hero-services-list");
+  if (brand && slot && list && lines.length >= 2) {
+    const lineCount = (el: HTMLElement) => {
+      const text = el.firstChild;
+      if (!text) return 1;
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const tops = new Set(Array.from(range.getClientRects()).map((r) => Math.round(r.top)));
+      return tops.size || 1;
+    };
+    const measure = () => {
+      const fs = parseFloat(getComputedStyle(brand).fontSize);
+      const pitch = lines[1].offsetTop - lines[0].offsetTop || fs * 1.1;
+      const bs = getComputedStyle(brand);
+      hero.style.setProperty("--hero-brand-fs", `${fs}px`);
+      // Same weight and tracking as the heading, whatever the stylesheets resolve them to.
+      hero.style.setProperty("--hero-brand-fw", bs.fontWeight);
+      hero.style.setProperty("--hero-brand-ls", `${parseFloat(bs.letterSpacing) / fs || -0.04}em`);
+      hero.style.setProperty("--hero-label-lh", `${pitch}px`);
+      hero.style.setProperty("--hero-slot-h", `${pitch * 2}px`);
+      let scale = 1;
+      hero.style.setProperty("--hero-rotator-scale", String(scale));
+      while (scale > 0.6 && items.some((el) => lineCount(el) > 2)) {
+        scale = +(scale - 0.03).toFixed(2);
+        hero.style.setProperty("--hero-rotator-scale", String(scale));
+      }
+      const b = brand.getBoundingClientRect();
+      const l = list.getBoundingClientRect();
+      const center = b.top + b.height / 2 - l.top;
+      hero.style.setProperty("--hero-slot-offset", `${center - pitch}px`);
+    };
+    let queued = false;
+    const queue = () => { if (!queued) { queued = true; scope.raf(() => { queued = false; measure(); }); } };
+    measure();
+    if ("ResizeObserver" in window) scope.observe(new ResizeObserver(queue)).observe(brand);
+    scope.on(window, "resize", queue, { passive: true });
+    if (document.fonts) document.fonts.ready.then(queue, () => undefined);
+    scope.on(document, "synkyn:loaderdone", queue);
+    scope.add(() => ["--hero-brand-fs", "--hero-brand-fw", "--hero-brand-ls", "--hero-label-lh", "--hero-slot-h", "--hero-slot-offset", "--hero-rotator-scale"].forEach((v) => hero.style.removeProperty(v)));
+  }
+
+  let index = Math.max(0, items.findIndex((el) => el.classList.contains("is-active")));
+  let timer = 0;
+  let inView = true;
+  let ready = !document.documentElement.classList.contains("show-loader");
+
+  // Puts a label just under the window instantly (no transition), so it can
+  // only ever travel upward through the window.
+  const park = (el: HTMLElement) => {
+    el.classList.add("is-resetting");
+    el.classList.remove("is-leaving", "is-active");
+    void el.offsetHeight;
+    el.classList.remove("is-resetting");
+  };
+  const swap = () => {
+    const prev = items[index];
+    index = (index + 1) % items.length;
+    const next = items[index];
+    if (next.classList.contains("is-leaving")) park(next);
+    prev.classList.remove("is-active");
+    prev.classList.add("is-leaving");
+    next.classList.add("is-active");
+    // Once it has scrolled out the top, park it back under the window without
+    // animating, ready for its next turn.
+    scope.timeout(() => { if (!prev.classList.contains("is-active")) park(prev); }, 650);
+  };
+  const stop = () => { if (timer) { window.clearInterval(timer); timer = 0; } };
+  const sync = () => {
+    const run = ready && inView && !document.hidden;
+    if (run && !timer) timer = scope.interval(swap, SERVICE_SWAP_MS);
+    else if (!run) stop();
+  };
+  scope.add(stop);
+
+  if (!ready) {
+    const begin = () => { ready = true; sync(); };
+    if (document.documentElement.classList.contains("loader-open")) begin();
+    scope.on(document, "synkyn:loaderopen", begin);
+    scope.on(document, "synkyn:loaderdone", begin);
+    scope.timeout(begin, 4500); // a loader that never reports must not freeze the labels
+  }
+  if ("IntersectionObserver" in window) {
+    scope.observe(new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); })).observe(hero);
+  }
+  scope.on(document, "visibilitychange", sync);
+  sync();
+}

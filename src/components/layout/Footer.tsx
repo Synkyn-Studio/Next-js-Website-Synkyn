@@ -33,7 +33,7 @@ export default function Footer({
   currentPath,
   active,
   logoAlt = "Synkyn Studios Logo - AI Film Studio Bengaluru",
-  motto = "- Turn Your Idea Into a High-End AI Film.",
+  motto = "Less Syn, More Kyn.",
 }: FooterProps) {
   return (
     <footer className="site-footer">
@@ -49,7 +49,7 @@ export default function Footer({
             <SafeImg src="/images/logo.webp" width={680} height={222} alt={logoAlt} className="footer-logo" />
             <p className="footer-brand-title">About the studio</p>
             <p className="footer-tagline">
-              Synkyn creates AI-powered commercials, product films, CGI visuals, and social media content for brands that want to look premium without slow production delays.
+              Synkyn Studios is a film and creative production studio in Bengaluru. We make commercials, film sequences, campaign imagery and visual effects with generative tools, directed shot by shot.
             </p>
             <p className="footer-tagline footer-tagline--motto">{motto}</p>
             <ul className="footer-social-list" role="list">

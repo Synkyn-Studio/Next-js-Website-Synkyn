@@ -721,13 +721,15 @@ html {
     line-height: 1.15;
     margin: 0 auto 1rem;
     max-width: 760px;
+    /* even line lengths when the heading wraps */
+    text-wrap: balance;
 }
 
 #final-talk-cta .cta-desc {
     color: rgba(255, 255, 255, 0.68);
     font-size: clamp(1rem, 1.6vw, 1.18rem);
     line-height: 1.65;
-    max-width: 520px;
+    max-width: 600px;
     margin: 0 auto 2.25rem;
 }
 
@@ -1344,4 +1346,93 @@ html.show-loader .back-to-top-btn {
     .hero-showreel-pill__play::after {
         animation: none;
     }
+}
+
+/* ==========================================================================
+   Hero services: one label at a time, rising up like a ticker with a
+   fade-and-blur on the way in and on the way out
+   (HeroSection HERO_SERVICES, heroServiceRotator in behaviors/home/hero.ts).
+   All labels share one clipped grid cell sized by the longest label, so
+   nothing around it moves. Every label is stretched to the cell's height, so
+   "100%" below means one full window: a waiting label sits just under the
+   window, the active one in it, the outgoing one just above it.
+   Same type and size as the "Less Syn / More Kyn" heading.
+   ========================================================================== */
+/* The window's position and height come from heroServiceRotator (lined up with the heading). */
+#hero .hero-top-layout .hero-services-list {
+    padding-top: 0 !important;
+    /* main.css fixes this column at 220-280px for the old stacked list; the
+       label's own max-width (below) now keeps it clear of the heading. */
+    flex: 0 0 auto;
+    max-width: none;
+}
+
+#hero .hero-rotator {
+    display: grid !important;
+    justify-items: end;
+    align-items: stretch;
+    overflow: hidden;
+    height: var(--hero-slot-h, auto);
+    margin-top: var(--hero-slot-offset, 0px);
+}
+
+.hero-rotator__item {
+    grid-area: 1 / 1;
+    /*
+      Same size as "Less Syn / More Kyn": --hero-brand-fs is that heading's
+      live font size (set by heroServiceRotator), so the two sides stay
+      symmetric at every breakpoint. Long labels wrap to two lines like
+      the heading; the width cap keeps the heading room on phones.
+    */
+    font-size: calc(var(--hero-brand-fs, 1.92em) * var(--hero-rotator-scale, 1));
+    line-height: var(--hero-label-lh, 1.02);
+    /* same type as the heading: weight, tracking (copied from it by the script), colour */
+    font-weight: var(--hero-brand-fw, 700);
+    letter-spacing: var(--hero-brand-ls, -0.04em);
+    color: rgba(255, 255, 255, .8);
+    max-width: min(9em, 46vw);
+    text-align: right;
+    /* centred in the window: two-line labels fill it, one-line labels sit between the heading's lines */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    /* waiting under the window: invisible and soft */
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate3d(0, 100%, 0);
+    transition:
+        transform .6s cubic-bezier(.65, 0, .35, 1),
+        opacity .6s cubic-bezier(.4, 0, .2, 1),
+        filter .6s cubic-bezier(.4, 0, .2, 1);
+    pointer-events: none;
+}
+
+/* rises in from below, fading in and sharpening */
+.hero-rotator__item.is-active {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+}
+
+/* rises out the top, fading out and blurring */
+.hero-rotator__item.is-leaving {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate3d(0, -100%, 0);
+}
+
+/* Moving a label from above the window back under it, out of sight. */
+.hero-rotator__item.is-resetting { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-rotator__item,
+    .hero-rotator__item.is-leaving {
+        transform: none;
+        filter: none;
+        opacity: 0;
+        transition: opacity .3s linear;
+    }
+
+    .hero-rotator__item.is-active { opacity: 1; }
 }

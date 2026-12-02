@@ -62,11 +62,11 @@ export default function ResearchSponsorsSection() {
             Trusted Collaborations
           </div>
           <h2 id="showcase-heading" className="showcase-title" data-sp-in="">
-            {"Trusted by "}
-            <span className="showcase-title-gold">Visionary Brands</span>
-            {" & Studios"}
+            {"The "}
+            <span className="showcase-title-gold">brands, agencies and production houses</span>
+            {" we have worked with"}
           </h2>
-          <p className="showcase-subtitle" data-sp-in="">Collaborating with forward-thinking enterprises, iconic brands, and creative powerhouses worldwide.</p>
+          <p className="showcase-subtitle" data-sp-in="">We have made work for TATA, RedBus, Skroman and Dharmayana, and with agencies and production houses including Leo Burnett, Ogilvy, Minikin, Vriddhi and Mythri Movie Makers. Much of it can be seen in the Library and the Print Album.</p>
         </div>
         {/* Entrance and loop motion: SponsorEffects (behaviors/home/sections.ts). */}
         <div className="mx-auto flex w-full min-w-0 max-w-full flex-col items-center gap-6 sm:gap-8 md:gap-10">
