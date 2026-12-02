@@ -10,6 +10,7 @@
   and one still frame under prefers-reduced-motion.
 */
 
+import { isLiteDevice } from "@/lib/runtime/device";
 import type { Scope } from "@/lib/runtime/scope";
 
 type Flake = { x: number; y: number; s: number; v: number; a: number; rot: number; vr: number };
@@ -26,6 +27,7 @@ export function flakesBackground(scope: Scope) {
   if (!root || !canvas || !ctx) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lite = isLiteDevice(); // weaker device: half the flakes, ~20fps
   // 1x: the flakes are tiny and soft-edged, so extra density buys nothing but fill cost.
   const dpr = 1;
   let W = 0;
@@ -33,7 +35,7 @@ export function flakesBackground(scope: Scope) {
   let flakes: Flake[] = [];
 
   const make = () => {
-    const count = Math.min(46, Math.round((window.innerWidth * window.innerHeight) / 30000));
+    const count = Math.round(Math.min(46, (window.innerWidth * window.innerHeight) / 30000) * (lite ? 0.5 : 1));
     flakes = Array.from({ length: count }, () => {
       const depth = Math.random(); // 0 far .. 1 near
       return {
@@ -84,7 +86,7 @@ export function flakesBackground(scope: Scope) {
   let last = 0;
   const frame = (now: number) => {
     if (!running) return;
-    if (now - last >= 33) { last = now; draw(true); }
+    if (now - last >= (lite ? 50 : 33)) { last = now; draw(true); }
     scope.raf(frame);
   };
   const play = () => {

@@ -42,7 +42,7 @@ export default function HeroSection() {
                     © 2026 Synkyn Studios
                   </p>
                 </div>
-                <div id="hero-showreel-wrap" className="shrink-0 hidden md:flex justify-center md:justify-end w-full md:w-auto my-2 md:my-0">
+                <div id="hero-showreel-wrap" className="shrink-0 flex justify-center md:justify-end w-full md:w-auto my-2 md:my-0">
                   <button aria-label="Watch SHOWREEL 2026" className="relative block overflow-hidden group active:scale-[0.97] transition-transform bg-black border-4 sm:border-6 border-accent dark:border-secondary rounded-2xl cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-secondary/50 dark:focus-visible:ring-accent/30 mx-auto md:mx-0" id="hero-how-it-works-btn" type="button" style={{ aspectRatio: "16 / 9" }}>
                     <img className="absolute inset-0 w-full h-full object-cover pointer-events-none" src="/images/showreel-poster.webp" alt="" aria-hidden="true" width={640} height={360} decoding="async" />
                     <iframe suppressHydrationWarning className="absolute inset-0 w-full h-full object-cover pointer-events-none transition-all duration-500 group-hover:blur-sm" id="hero-thumbnail-video" fetchPriority="low" data-src="https://player.vimeo.com/video/1210886734?background=1&autoplay=1&autopause=0&loop=1&muted=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1&quality=360p" title="Synkyn Studios SHOWREEL 2026 preview" tabIndex={-1} frameBorder="0" allow="autoplay; fullscreen; picture-in-picture" />
@@ -61,10 +61,10 @@ export default function HeroSection() {
                   stream a second video). It opens the same showreel player;
                   showreelModal starts loading the player on first touch.
                 */}
-                <div id="hero-showreel-mobile-wrap" className="flex md:hidden justify-center w-full mt-3 mb-1">
+                <div id="hero-showreel-mobile-wrap" className="flex md:hidden justify-end w-full mt-3 mb-1">
                   <button type="button" id="hero-showreel-mobile" className="hero-showreel-pill" aria-label="Watch Showreel 2026">
                     <span className="hero-showreel-pill__play" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.5v13L19 12z" /></svg>
                     </span>
                     <span className="hero-showreel-pill__label">Watch Showreel</span>
                     <span className="hero-showreel-pill__year">2026</span>

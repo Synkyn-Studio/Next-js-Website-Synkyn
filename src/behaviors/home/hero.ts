@@ -15,13 +15,11 @@ export function heroBackgroundVideo(scope: Scope) {
   const frame = wrap.querySelector<HTMLIFrameElement>(".hero-bg-iframe");
   if (!frame) return;
 
-  const WARM_KEY = "synkyn_vimeo_warm";
   let revealed = false;
   const reveal = () => {
     if (revealed) return;
     revealed = true;
     wrap.classList.add("is-playing");
-    try { sessionStorage.setItem(WARM_KEY, "true"); } catch { /* noop */ }
     try { document.dispatchEvent(new CustomEvent("synkyn:vimeoready")); } catch { /* noop */ }
   };
 
