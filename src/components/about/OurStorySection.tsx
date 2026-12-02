@@ -17,9 +17,6 @@ export default function OurStorySection() {
               Three kinds of client come to us. Brand marketing teams come for films and campaigns they can release quickly and in many versions. Agency creatives and producers come when an idea is larger than its budget or its deadline, or when a concept has to be seen as a film before it can be sold. Directors, film producers and production houses come for sequences, previs and effects that would be impractical or too slow to achieve on set.
             </p>
             <p className="sk3d-core-lead">
-              Whoever the client is, the work is handled in the same manner. A film is planned before it is generated: blocking, lensing and tone are settled on boards, and characters, wardrobe and palette are locked so that they hold from the first shot to the last. Because nothing has to be built or shipped, we can also work quickly. A 30-second spec ad takes about 48 hours from brief to finished film, and that speed leaves room for more versions and more refinement before release.
-            </p>
-            <p className="sk3d-core-lead">
               The problem we set out to solve is that ambitious film has always been limited by what a budget and a calendar would allow, and many good ideas are made smaller to fit. Our aim is to remove that limit without lowering the standard, so that a brand, an agency or a filmmaker can have the film they had in mind, at the quality of cinema, in the time they actually have.
             </p>
           </div>

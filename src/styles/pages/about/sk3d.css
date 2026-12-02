@@ -6,7 +6,9 @@
 
         .sk3d-core-section {
             position: relative;
+            /* clip, not hidden: hidden would make this a scroll container and stop the emblem sticking */
             overflow: hidden;
+            overflow: clip;
             padding: clamp(4rem, 9vw, 7.5rem) 0;
         }
 
@@ -47,13 +49,37 @@
             color: rgba(255, 255, 255, 0.7);
             font-size: clamp(1.1rem, 1.8vw, 1.3rem);
             line-height: 1.8;
-            max-width: 58ch;
+            max-width: 40rem;
             margin: 0 0 1.25rem;
         }
 
         .sk3d-core-lead:last-child {
             margin-bottom: 0;
         }
+
+        /*
+          Reading rhythm: the first paragraph is the lead (larger, brighter);
+          the rest are quieter body copy with a touch more air between them.
+        */
+        .sk3d-core-title + .sk3d-core-lead {
+            color: rgba(255, 255, 255, 0.84);
+            font-size: clamp(1.12rem, 1.55vw, 1.32rem);
+            line-height: 1.7;
+            letter-spacing: -0.005em;
+            margin-bottom: 1.75rem;
+        }
+
+        .sk3d-core-lead + .sk3d-core-lead {
+            color: rgba(255, 255, 255, 0.62);
+            font-size: clamp(1rem, 1.2vw, 1.08rem);
+            line-height: 1.8;
+            margin-bottom: 1.4rem;
+        }
+
+        .sk3d-core-lead + .sk3d-core-lead:last-child {
+            margin-bottom: 0;
+        }
+
 
         .sk3d-core-lead strong {
             color: #fff;
@@ -154,6 +180,18 @@
             letter-spacing: 0.16em;
             text-transform: uppercase;
             color: rgba(255, 255, 255, 0.32);
+        }
+
+        /* Side by side: the emblem stays beside the copy while it is read. */
+        @media (min-width: 901px) {
+            .sk3d-core-grid {
+                align-items: start;
+            }
+
+            .sk3d-stage {
+                position: sticky;
+                top: max(6rem, calc(50vh - clamp(168px, 21vw, 252px)));
+            }
         }
 
         @media (max-width: 900px) {
