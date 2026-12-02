@@ -4,11 +4,11 @@ import JsonLd from "@/components/seo/JsonLd";
 const FAQS = [
   {
     q: "Why is there no contact form?",
-    a: "Forms add friction and delay. A direct email opens a real conversation instantly — pre-filled and ready — so nothing gets lost in a queue.",
+    a: "Forms add friction and delay. A direct email opens a real conversation instantly - pre-filled and ready - so nothing gets lost in a queue.",
   },
   {
     q: "What kind of projects do you take on?",
-    a: "Brand films, ad campaigns, generative image and video, key art, motion posters and more — cinematic, AI-first creative directed with a filmmaker's eye.",
+    a: "Brand films, ad campaigns, generative image and video, key art, motion posters and more - cinematic, AI-first creative directed with a filmmaker's eye.",
   },
   {
     q: "How quickly will I hear back?",
