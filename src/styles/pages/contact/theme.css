@@ -61,6 +61,11 @@
     border-color: #000 !important;
 }
 
+.btn-primary:hover svg,
+.btn-primary-v2:hover svg {
+    color: #fff !important;
+}
+
 html {
     background-color: #080808;
 }

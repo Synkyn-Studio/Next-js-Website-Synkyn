@@ -33,7 +33,7 @@ export default function Footer({
   currentPath,
   active,
   logoAlt = "Synkyn Studios Logo - AI Film Studio Bengaluru",
-  motto = "—Turn Your Idea Into a High-End AI Film.",
+  motto = "- Turn Your Idea Into a High-End AI Film.",
 }: FooterProps) {
   return (
     <footer className="site-footer">

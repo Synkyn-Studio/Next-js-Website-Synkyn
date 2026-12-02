@@ -11,7 +11,7 @@ export default function ContactHero() {
           <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(to right, #ffffff, #f2c200)" }}>Extraordinary.</span>
         </h1>
         <p className="text-accent/60 pointer-events-auto w-fit text-sm sm:text-base md:max-w-[620px] max-w-full mx-auto md:text-xl leading-relaxed mb-10" data-delay="0.3" data-ns-animate="">
-          One click — your email client opens, pre-filled and ready. No forms. No waiting. Just a direct conversation.
+          One click - your email client opens, pre-filled and ready. No forms. No waiting. Just a direct conversation.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 pointer-events-auto" data-delay="0.4" data-ns-animate="">
           <a href="mailto:contact@synkynstudios.com" className="js-email-cta btn btn-primary btn-xl rounded-full px-8 flex items-center gap-3 bg-[#f2c200] text-black hover:bg-white transition-colors duration-300">
@@ -19,7 +19,7 @@ export default function ContactHero() {
               <rect x="2" y="4" width="20" height="16" rx="2" />
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
             </svg>
-            <span className="font-semibold text-base sm:text-lg">Email us — one click</span>
+            <span className="font-semibold text-base sm:text-lg">Email us - one click</span>
           </a>
           <a href="https://www.instagram.com/synkyn_studios/" target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-xl rounded-full px-8 flex items-center gap-3 border border-white/20 bg-white/5 hover:bg-white/10 text-white transition-colors duration-300">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">

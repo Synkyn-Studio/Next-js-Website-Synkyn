@@ -34,7 +34,7 @@ export default function NotFound() {
           <NotFoundEffects />
         </main>
       </PageTransition>
-      <Footer currentPath="" motto="— Turn Your Idea Into a High-End AI Film." />
+      <Footer currentPath="" motto="- Turn Your Idea Into a High-End AI Film." />
       <PageRuntime profile="standard" />
     </>
   );
