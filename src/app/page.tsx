@@ -55,7 +55,7 @@ export default function HomePage() {
         </main>
       </PageTransition>
       <HomeEffects />
-      <PageRuntime profile="apple" markVisited={false} />
+      <PageRuntime profile="apple" />
     </>
   );
 }

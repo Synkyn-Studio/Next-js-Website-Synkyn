@@ -19,18 +19,23 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  /*
+    Nothing the site serves is kept in browser or proxy caches: pages, CSS,
+    scripts, images, fonts and video are all sent with no-store, so a visitor
+    always gets the current files. The one exception is Next's own build
+    output under /_next/static, whose file names carry a hash of their
+    contents (a new build means new names), so it can never go stale and Next
+    keeps it cacheable.
+  */
   async headers() {
     return [
       {
-        source: "/:path*\\.(jpg|jpeg|png|gif|webp|avif|svg|ico|mp4|webm|woff|woff2|ttf|otf|eot)",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
-      {
-        source: "/:dir(vendor|assets)/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+        source: "/((?!_next/static/).*)",
+        headers: [{ key: "Cache-Control", value: "no-store, max-age=0" }],
       },
     ];
   },
+
 };
 
 export default nextConfig;

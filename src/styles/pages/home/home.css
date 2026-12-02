@@ -39,9 +39,11 @@
         display: none !important;
     }
 
+    /* Right-aligned with the service list above it. */
     #hero-showreel-mobile-wrap {
         order: 1 !important;
-        margin: clamp(1.25rem, 3.5vh, 2rem) auto clamp(1rem, 2.5vh, 1.5rem) auto !important;
+        justify-content: flex-end !important;
+        margin: clamp(1.25rem, 3.5vh, 2rem) 0 clamp(1rem, 2.5vh, 1.5rem) auto !important;
     }
 
     #hero-tagline-block {
@@ -1307,9 +1309,10 @@ html.show-loader .back-to-top-btn {
 }
 
 .hero-showreel-pill__play svg {
+    /* Sits on the triangle's visual centre (its path is offset for that), not its box. */
+    display: block;
     width: 18px;
     height: 18px;
-    margin-left: 2px;
 }
 
 /* A slow ring pulsing out of the play disc. */

@@ -15,16 +15,9 @@ import { applyLenisProfile, type LenisProfile } from "@/lib/runtime/smooth-scrol
 export interface PageRuntimeProps {
   /** Lenis configuration the static page used. */
   profile?: LenisProfile;
-  /** Pages that set the `synkyn_visited` session flag. */
-  markVisited?: boolean;
 }
 
-export default function PageRuntime({ profile = "standard", markVisited = true }: PageRuntimeProps) {
-  useImmediateBehavior("visited-flag", () => {
-    if (!markVisited) return;
-    try { sessionStorage.setItem("synkyn_visited", "true"); } catch { /* storage unavailable */ }
-  }, [markVisited]);
-
+export default function PageRuntime({ profile = "standard" }: PageRuntimeProps) {
   useBehavior("page-profile", () => {
     applyLenisProfile(profile);
   }, [profile]);

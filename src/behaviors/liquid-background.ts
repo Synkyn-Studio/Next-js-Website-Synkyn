@@ -16,6 +16,7 @@
   frame. No WebGL: the CSS gradient fallback on .liquid-bg stays.
 */
 
+import { isLiteDevice } from "@/lib/runtime/device";
 import type { Scope } from "@/lib/runtime/scope";
 
 const VERT = `
@@ -108,7 +109,12 @@ export function liquidBackground(scope: Scope) {
     scope.add(() => root.classList.remove("is-off"));
     return;
   }
-  const gl = canvas.getContext("webgl", { antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: "low-power" });
+  /*
+    Weak device (lite mode) or no WebGL: no shader at all. The layer keeps its
+    static gold gradient (liquid.css), so the first section still has its look.
+  */
+  const lite = isLiteDevice();
+  const gl = lite ? null : canvas.getContext("webgl", { antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: "low-power" });
   if (!gl) return;
 
   const compile = (type: number, src: string) => {
@@ -242,8 +248,23 @@ export function liquidBackground(scope: Scope) {
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (!shown) { shown = true; root.classList.add("is-live"); }
   };
+  /*
+    Self-check: if, over the first ~1.2s of drawing, frames are arriving well
+    below the target rate, this GPU is struggling; stop the shader and fall
+    back to the static gradient rather than drag the whole page down.
+  */
+  let probeStart = 0, probeFrames = 0, probing = true;
+  const fallBack = () => { stop(); root.classList.remove("is-live"); };
   const frame = (now: number) => {
     if (!running) return;
+    if (probing && !document.hidden) {
+      if (!probeStart) probeStart = now;
+      probeFrames++;
+      if (now - probeStart > 1200) {
+        probing = false;
+        if (probeFrames / ((now - probeStart) / 1000) < 24) { fallBack(); return; }
+      }
+    }
     if (now - last >= 40 && now > scrollingUntil) { last = now; draw(now); } // ~25fps is plenty for a slow flow
     scope.raf(frame);
   };

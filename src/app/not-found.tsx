@@ -35,7 +35,7 @@ export default function NotFound() {
         </main>
       </PageTransition>
       <Footer currentPath="" motto="— Turn Your Idea Into a High-End AI Film." />
-      <PageRuntime profile="standard" markVisited={false} />
+      <PageRuntime profile="standard" />
     </>
   );
 }
