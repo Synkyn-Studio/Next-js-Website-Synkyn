@@ -14,14 +14,14 @@ export default function AboutHeroSection() {
               <span className="inline-block badge badge-gradient-helix pointer-events-auto" data-delay="0.1" data-ns-animate="" data-orion-obstacle="">About Us</span>
               <div className="md:space-y-5 space-y-4 max-w-[90vw] md:max-w-[800px] mx-auto pointer-events-none">
                 <h1 className="text-accent pointer-events-auto w-fit max-w-full mx-auto text-[32px] leading-[1.2] sm:text-[40px] md:text-[56px] md:leading-[1.1] lg:text-[64px]" data-delay="0.2" data-ns-animate="" data-orion-obstacle="">
-                  {"Technology designed for "}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-b from-gray-900 to-gray-300">Imagination.</span>
+                  {"A studio of "}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-b from-gray-900 to-gray-300">filmmakers,</span>
                   <br />
-                  {"Destined for "}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-helix-blue">Brands</span>
+                  {"working with "}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-helix-blue">generative tools</span>
                 </h1>
-                <p className="text-accent/60 pointer-events-auto w-fit text-sm sm:text-base md:w-[700px] max-w-full mx-auto md:text-xl leading-relaxed" data-delay="0.3" data-ns-animate="" data-orion-obstacle="">
-                  {"Meet Synkyn Studios, a cinematic, AI-first creative studio from Bengaluru. Discover our story, our founding team, and the brands we've helped grow."}
+                <p className="text-accent/60 pointer-events-auto w-fit text-sm sm:text-base md:w-[700px] max-w-full mx-auto md:text-xl leading-relaxed" style={{ textWrap: "balance" }} data-delay="0.3" data-ns-animate="" data-orion-obstacle="">
+                  {"Synkyn Studios is a film and creative production studio in Bengaluru, founded on one conviction: generative tools produce cinema only when someone directs them."}
                 </p>
               </div>
             </div>

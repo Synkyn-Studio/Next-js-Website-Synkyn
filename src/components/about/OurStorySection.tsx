@@ -5,29 +5,22 @@ export default function OurStorySection() {
         <div className="sk3d-core-grid">
           <div className="sk3d-core-copy">
             <span className="sk3d-eyebrow">Our Story</span>
-            <h2 className="sk3d-core-title" id="sk3d-core-heading">Synkyn Studios</h2>
+            <h2 className="sk3d-core-title" id="sk3d-core-heading" style={{ textWrap: "balance" }}>What we make, who we make it for, and why</h2>
             <p className="sk3d-core-lead">
               <strong>Synkyn Studios</strong>
-              {" is a "}
-              <span className="sk3d-accent">cinematic, AI-first creative studio</span>
-              {" based in Bengaluru, India, designed for brands that want to look premium without the constraints of traditional production."}
+              {" makes film and advertising with generative image and video tools, for brands, agencies and filmmakers who need the result to stand beside traditionally produced work. Conventional production is slow and costly for sound reasons: sets are built, crews travel and light is waited for. Generative tools remove much of that time and cost. They do not remove the need for direction, and direction is where this studio puts its effort."}
             </p>
             <p className="sk3d-core-lead">
-              {"Where old-school filmmaking is slow, costly, and hard to scale, Synkyn directs generative image and video with a "}
-              <em>{"filmmaker's eye"}</em>
-              {" producing commercials, product films, CGI visuals, and social content at a speed that simply wasn't possible before. "}
-              <strong>The promise is simple: turn an idea into a high-end AI film, fast, with nothing compromised.</strong>
+              What we create falls into five kinds of work. For cinema, we build complete sequences, set extensions and period worlds for feature films and trailers. For brands, we make product films and commercials, with the shorter cuts each platform requires. For campaigns, we produce key art, posters, catalogues and motion posters that hold together from screen to print. Before a shoot, we prepare storyboards and animatics. And for live-action productions we supply visual effects: generated plates, crowd and environment extension, and cleanup.
             </p>
             <p className="sk3d-core-lead">
-              The work spans the full creative range, from single campaigns to complete brand identities, each project treated as a piece of craft rather than an output.
+              Three kinds of client come to us. Brand marketing teams come for films and campaigns they can release quickly and in many versions. Agency creatives and producers come when an idea is larger than its budget or its deadline, or when a concept has to be seen as a film before it can be sold. Directors, film producers and production houses come for sequences, previs and effects that would be impractical or too slow to achieve on set.
             </p>
             <p className="sk3d-core-lead">
-              {"That blend of artistic vision and commercial momentum has earned the trust of brands like "}
-              <strong>TATA, RedBus, and Skroman</strong>
-              {", alongside agencies and production houses such as "}
-              <em>Leo, Minikin, Mytri, Ogilvy, and Vriddhi</em>
-              {" which is a proof that "}
-              <strong>cinematic quality and AI speed can live in the same frame.</strong>
+              Whoever the client is, the work is handled in the same manner. A film is planned before it is generated: blocking, lensing and tone are settled on boards, and characters, wardrobe and palette are locked so that they hold from the first shot to the last. Because nothing has to be built or shipped, we can also work quickly. A 30-second spec ad takes about 48 hours from brief to finished film, and that speed leaves room for more versions and more refinement before release.
+            </p>
+            <p className="sk3d-core-lead">
+              The problem we set out to solve is that ambitious film has always been limited by what a budget and a calendar would allow, and many good ideas are made smaller to fit. Our aim is to remove that limit without lowering the standard, so that a brand, an agency or a filmmaker can have the film they had in mind, at the quality of cinema, in the time they actually have.
             </p>
           </div>
           <div className="sk3d-stage">

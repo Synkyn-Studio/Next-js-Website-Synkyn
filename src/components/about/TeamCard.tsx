@@ -13,13 +13,22 @@ export default function TeamCard({ member }: { member: TeamMember }) {
     >
       <div className="chroma-img-wrapper relative z-[1] box-border shrink-0 bg-transparent p-2 sm:p-[10px]">
         <div className="chroma-photo relative h-[230px] w-full overflow-hidden rounded-[10px] sm:h-[270px] max-md:h-[300px] md:h-[200px] lg:h-[180px]">
-          <Image
-            alt={alt}
-            className="absolute inset-0 h-full w-full object-cover object-top"
-            src={photo}
-            fill
-            sizes="(min-width: 768px) 33vw, 400px"
-          />
+          {photo ? (
+            <Image
+              alt={alt}
+              className="absolute inset-0 h-full w-full object-cover object-top"
+              src={photo}
+              fill
+              sizes="(min-width: 768px) 33vw, 400px"
+            />
+          ) : (
+            // No photo yet: the person's initials, in the frame the photo will fill.
+            <div role="img" aria-label={alt} className="absolute inset-0 flex items-center justify-center" style={{ background: `radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, ${accent} 35%, #141414) 0%, #0d0d0d 75%)` }}>
+              <span aria-hidden="true" style={{ fontFamily: '"Inter Tight", sans-serif', fontWeight: 600, fontSize: "56px", letterSpacing: "-0.04em", color: "rgba(255,255,255,0.85)" }}>
+                {name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
+              </span>
+            </div>
+          )}
         </div>
       </div>
       <footer className="chroma-info z-[1] grid min-h-0 flex-1 grid-cols-1 content-start items-start gap-x-3 gap-y-1 p-3 text-white min-[480px]:grid-cols-[1fr_auto]">
