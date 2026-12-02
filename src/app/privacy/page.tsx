@@ -1,7 +1,8 @@
 import Footer from "@/components/layout/Footer";
 import PageStyle from "@/components/layout/PageStyle";
 import PageTransition from "@/components/layout/PageTransition";
-import PrivacyDocument, { PrivacyHero } from "@/components/privacy/PrivacyDocument";
+import LegalSectionsSheet from "@/components/legal/LegalSectionsSheet";
+import PrivacyDocument, { PRIVACY_SECTIONS, PrivacyHero } from "@/components/privacy/PrivacyDocument";
 import PageRuntime from "@/components/runtime/PageRuntime";
 import JsonLd from "@/components/seo/JsonLd";
 import TermsEffects from "@/components/terms/TermsEffects";
@@ -27,6 +28,7 @@ export default function PrivacyPage() {
         ]}
       />
       {STRUCTURED_DATA.privacy.map((data, i) => <JsonLd key={i} data={data} />)}
+      <LegalSectionsSheet sections={PRIVACY_SECTIONS} />
       <PageTransition>
         <main id="main-content" tabIndex={-1}>
           <PrivacyHero />

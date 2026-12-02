@@ -18,17 +18,18 @@ const COLUMN_TITLE = "text-tagline-2 text-secondary/60 dark:text-accent/60 px-2 
 const ARROW_SRC =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E";
 
-function MegaMenuItem({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+function MegaMenuItem({ id, label, href, children }: { id: string; label: string; href: string; children: ReactNode }) {
   return (
     <li className="nav-item relative cursor-pointer py-2.5" data-menu={id}>
-      <a className={NAV_LINK} href="#" data-noop-link="">
+      {/* Hover opens the menu; a click goes to the section's main page. */}
+      <Link className={NAV_LINK} href={href}>
         <span>{label}</span>
         <span className="nav-arrow block origin-center translate-y-px transition-all duration-300">
           <svg className="stroke-accent/60 group-hover:stroke-accent size-4" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="m19.5 8.25-7.5 7.5-7.5-7.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
-      </a>
+      </Link>
       <div>
         <div className={MENU_BRIDGE} />
         <div className={MENU_PANEL} id={id}>
@@ -126,7 +127,7 @@ export default function DesktopNav() {
           </Link>
         </li>
 
-        <MegaMenuItem id="works-mega-menu" label="Work">
+        <MegaMenuItem id="works-mega-menu" label="Work" href="/library">
           <div className="w-[320px] shrink-0 flex flex-col">
             <p className={COLUMN_TITLE}>Explore</p>
             <ul className="space-y-3 flex-1">
@@ -167,7 +168,7 @@ export default function DesktopNav() {
           />
         </MegaMenuItem>
 
-        <MegaMenuItem id="company-mega-menu-v2" label="Company">
+        <MegaMenuItem id="company-mega-menu-v2" label="Company" href="/about-us">
           <div className="flex-1 flex flex-col">
             <p className={COLUMN_TITLE}>Company</p>
             <ul className="space-y-2">
