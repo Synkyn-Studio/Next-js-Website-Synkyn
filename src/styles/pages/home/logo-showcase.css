@@ -176,6 +176,10 @@
     position: relative;
     overflow: hidden;
     width: 100%;
+    /* Wide or zoomed-out desktops: the rows stay a centred band, fading out at
+       both ends, instead of running to the screen edges. */
+    max-width: 1600px;
+    margin-inline: auto;
     padding: 6px 0;
 }
 
@@ -326,6 +330,9 @@
 
 /* Edge Fade Gradients — Expansive on desktop, sleek & thin on mobile */
 #research-sponsors .logo-carousel-fade {
+    /* The track's own mask already fades the ends to transparent; these
+       near-black overlays showed as grey slabs over the true-black page. */
+    display: none;
     pointer-events: none;
     z-index: 2;
     width: var(--fade-width);
