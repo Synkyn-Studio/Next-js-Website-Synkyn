@@ -30,6 +30,7 @@ export function generateStaticParams() {
 const bySlug = (slug: string) => PROJECT_WORKS.find((w) => w.slug === slug);
 const plain = (html: string) => html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" })[e as string] ?? "").replace(/\s+/g, " ").trim();
 const summary = (w: Work) => {
+  if (w.seo) return w.seo.description;
   let text = plain(w.description);
   // A one-line credit is too thin for search snippets: say what and who, nothing invented.
   if (text.length < 80) text = `${text} · ${w.spec ? "Independent concept" : w.category} by ${SITE_NAME}.`;
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const w = bySlug(slug);
   if (!w) return {};
-  const title = `${w.title} — ${w.category} | ${SITE_NAME}`;
+  const title = w.seo?.title ?? `${w.title} — ${w.category} | ${SITE_NAME}`;
   const description = summary(w);
   const image = { url: ikOgImage(w.thumbnail || ""), width: 1200, height: 630, alt: `${w.title} — ${SITE_NAME}` };
   return {

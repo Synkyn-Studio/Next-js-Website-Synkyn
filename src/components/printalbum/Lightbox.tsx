@@ -60,13 +60,13 @@ export default function Lightbox() {
               </svg>
               <span className="lbl">
                 <small>Previous</small>
-                <span id="pf-lb-prevproj-name">—</span>
+                <span id="pf-lb-prevproj-name" />
               </span>
             </button>
             <button type="button" className="pf-lb__projbtn next" id="pf-lb-nextproj">
               <span className="lbl">
                 <small>Next</small>
-                <span id="pf-lb-nextproj-name">—</span>
+                <span id="pf-lb-nextproj-name" />
               </span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 18l6-6-6-6" />

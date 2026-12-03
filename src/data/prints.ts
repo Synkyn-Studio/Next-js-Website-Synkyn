@@ -16,7 +16,7 @@ export const PRINT_PROJECTS: PrintProject[] = [
     "id": "project-1",
     "title": "Zlade",
     "category": "Grooming",
-    "description": "A bold print campaign for Zlade – a men’s grooming brand that blends sharp design with clean formulas. Through striking visuals and a confident tone, we capture the essence of precision, performance, and modern self-care.",
+    "description": "Five campaign images for Zlade grooming products, in two treatments. A light set places the devices among poolside and travel props in soft daylight. A dark set stages the bottles and a trimmer on black sand and under water droplets, lit to bring out their surface and form.",
     "featured": true,
     "aspectRatio": 2.33,
     "images": [
@@ -31,7 +31,7 @@ export const PRINT_PROJECTS: PrintProject[] = [
     "id": "project-8",
     "title": "Dot & Key",
     "category": "Skincare",
-    "description": "A curated selection of print materials for Dot & Key, where every layout tells a story of radiance and care.",
+    "description": "Three campaign images for Dot & Key sun care. One is a still life of the range in a straw beach bag on sand. Two are portraits, in which a model holds the product to the camera against warm studio colour and open sky.",
     "featured": true,
     "aspectRatio": 0.8,
     "images": [
@@ -44,7 +44,7 @@ export const PRINT_PROJECTS: PrintProject[] = [
     "id": "project-3",
     "title": "Porter",
     "category": "Delivery",
-    "description": "A high-end product catalogue for Porter, India’s leading on-demand logistics platform. Designed to communicate speed, reliability, and efficiency through bold layouts and precision-driven graphics.",
+    "description": "Three campaign images for Porter that show the service through the people who carry it out. A parcel is sealed with Porter tape, a uniform and work gloves carry the mark, and a courier balances a leaning stack of Porter boxes. The uniform, tape, labels and boxes hold the brand's blue in every frame.",
     "featured": true,
     "aspectRatio": 0.8,
     "images": [
@@ -57,7 +57,7 @@ export const PRINT_PROJECTS: PrintProject[] = [
     "id": "project-4",
     "title": "Visa",
     "category": "Cards",
-    "description": "Premium metallic Visa credit cards with custom die-cut, foil stamping, and lenticular printing, designed for luxury banking clients.",
+    "description": "Five campaign images for Visa cards. A football stadium's pitch becomes a card at full scale, and a supporter holds a club card beside his shirt. A Gold card lies on tiger stripe. A Platinum card rests on a car's centre console and is held to the camera by a man in a black suit.",
     "featured": true,
     "aspectRatio": 2.33,
     "images": [
@@ -72,7 +72,7 @@ export const PRINT_PROJECTS: PrintProject[] = [
     "id": "project-5",
     "title": "Comet",
     "category": "Shoes",
-    "description": "A premium print catalogue for Comet, featuring bold, editorial layouts and dynamic product spreads that bring the brand’s energetic identity to life.",
+    "description": "Four campaign images for Comet sneakers. Two show a brown pair worn by a figure seated in an office chair against a plain studio wall. One sets a white and yellow pair on a gingham picnic cloth, and one is an overhead view of two colourways side by side.",
     "featured": true,
     "aspectRatio": 2.33,
     "images": [
@@ -86,7 +86,7 @@ export const PRINT_PROJECTS: PrintProject[] = [
     "id": "project-6",
     "title": "Volkswagen Taigun",
     "category": "Car",
-    "description": "The Taigun Print Catalogue: where bold typography meets automotive excellence. Every page is designed to reflect the car’s dynamic performance and sophisticated design.",
+    "description": "Three detail studies of the Volkswagen Taigun in olive green: the badge and grille and an alloy wheel under studio light, and the line of the bonnet in daylight. Each frame keeps to a single part of the car, so that paint, metal and reflection carry the image.",
     "aspectRatio": 2.33,
     "images": [
       "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Volkswagon%20Taigun/hf_20260711_180154_abe9bd6c-02f9-4458-83ad-d405b29509e1.png?updatedAt=1784389999938",
@@ -98,7 +98,7 @@ export const PRINT_PROJECTS: PrintProject[] = [
     "id": "project-7",
     "title": "Yonex",
     "category": "Sports",
-    "description": "The Yonex Print Catalogue: A dynamic blend of high-octane visuals and precision typography, designed to reflect the precision and energy of the sport.",
+    "description": "A key visual for a Yonex racquet bag. The white bag is set on white geometric plinths under hard directional light, so that shadow does the work of colour, and the frame carries the line \"The ultimate performance. Precisely defined.\"",
     "aspectRatio": 0.8,
     "images": [
       "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Yonex/yonext.png?updatedAt=1784389326671"

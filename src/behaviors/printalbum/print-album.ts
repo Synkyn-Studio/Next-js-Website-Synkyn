@@ -313,8 +313,8 @@ export function printAlbum(scope: Scope) {
     const next = idx > -1 && idx < list.length - 1 ? list[idx + 1] : null;
     prevProjBtn.disabled = !prev;
     nextProjBtn.disabled = !next;
-    prevProjName.textContent = prev ? prev.title : "—";
-    nextProjName.textContent = next ? next.title : "—";
+    prevProjName.textContent = prev ? prev.title : "";
+    nextProjName.textContent = next ? next.title : "";
   };
   const loadProject = (p: PrintProject, index: number) => {
     curProject = p;
