@@ -141,6 +141,137 @@
   }
 }
 
+/* ── Tall lead: a 9:16 film as a column three rows deep, beside the big tile
+   and the two small ones under it. Three 16:9 rows plus gaps come within a few
+   pixels of 9:16, so the vertical film is barely cropped. ── */
+.lib-band--tall .lib-tile--big {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+.lib-band--tall .lib-tile--small {
+  grid-row: 2;
+}
+
+.bento-item.lib-tile.lib-tile--portrait {
+  aspect-ratio: 9 / 16;
+}
+
+.lib-band--tall .bento-item.lib-tile--portrait {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+.lib-band--tall.lib-band--right .lib-tile--big {
+  grid-column: 2 / 4;
+}
+
+.lib-band--tall.lib-band--right .lib-tile--portrait {
+  grid-column: 1;
+}
+
+.lib-band--tall.lib-band--right .lib-tile--small {
+  grid-column: auto;
+}
+
+.lib-band--tall.lib-band--right .lib-tile--small:nth-child(3) {
+  grid-column: 2;
+}
+
+.lib-band--tall.lib-band--right .lib-tile--small:nth-child(4) {
+  grid-column: 3;
+}
+
+/* A lone wide film with a vertical one beside it: the column widths (16/9 to
+   9/16, about 3.16 to 1) give both the same height. */
+.lib-band--solo.lib-band--tall {
+  grid-template-columns: minmax(0, 3.16fr) minmax(0, 1fr);
+  max-width: 1120px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.lib-band--solo.lib-band--tall .lib-tile--full {
+  max-height: none;
+}
+
+.lib-band--solo.lib-band--tall .bento-item.lib-tile--portrait {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: stretch;
+  width: auto;
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+/* Left-over vertical films: a centred row. */
+.lib-band--reel .lib-tile--portrait {
+  width: min(360px, calc((100% - 3 * var(--lib-gap)) / 4));
+}
+
+@media (max-width: 1023.98px) {
+  .lib-band--tall .lib-tile--big,
+  .lib-band--tall.lib-band--right .lib-tile--big {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .lib-band--tall .lib-tile--small,
+  .lib-band--tall.lib-band--right .lib-tile--small:nth-child(n) {
+    grid-column: auto;
+    grid-row: 2;
+  }
+
+  /* The vertical film gets a centred row of its own under the pair. */
+  .lib-band--tall .bento-item.lib-tile--portrait,
+  .lib-band--tall.lib-band--right .bento-item.lib-tile--portrait {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: center;
+    width: min(340px, calc((100% - var(--lib-gap)) / 2));
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+
+  .lib-band--reel .lib-tile--portrait {
+    width: min(340px, calc((100% - var(--lib-gap)) / 2));
+  }
+}
+
+@media (max-width: 640px) {
+  .lib-band--solo.lib-band--tall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lib-band--solo.lib-band--tall .bento-item.lib-tile--portrait {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: center;
+    width: min(100%, 360px);
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+
+  .lib-band--tall .lib-tile--small,
+  .lib-band--tall.lib-band--right .lib-tile--small:nth-child(n) {
+    grid-row: auto;
+  }
+
+  .lib-band--tall .bento-item.lib-tile--portrait,
+  .lib-band--tall.lib-band--right .bento-item.lib-tile--portrait {
+    grid-row: auto;
+    width: min(100%, 360px);
+  }
+
+  .lib-band--reel .lib-tile--portrait {
+    width: min(100%, 360px);
+  }
+}
+
 /* ── Header and filters ── */
 .lib-head {
   display: flex;

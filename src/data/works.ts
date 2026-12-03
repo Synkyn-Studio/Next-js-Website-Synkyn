@@ -163,6 +163,20 @@ export const WORKS: Work[] = [
     description: "<strong>HEAD – Master Cut</strong><br><br><strong>Brand:</strong> HEAD",
     sources: [{ type: "vimeo", src: "https://player.vimeo.com/video/1252030513" }],
   },
+  // Vertical (9:16) films appear in the Library's "Social media" section.
+  {
+    id: "work-dharmayana",
+    slug: "dharmayana",
+    spec: true,
+    published: { uploadDate: "2026-12-03T04:54:44", seconds: 30 },
+    title: "Dharmāyana",
+    category: "Social Media",
+    tag: "Reel",
+    ratio: "9:16",
+    thumbnail: "/images/works/dharmayana.webp",
+    description: "<strong>Dharmāyana – Spec social film</strong><br><br><strong>Format:</strong> Vertical 9:16, 30 seconds<br><strong>Made as:</strong> An independent concept, not commissioned by the brand.",
+    sources: [{ type: "vimeo", src: "https://player.vimeo.com/video/1252316968" }],
+  },
 ];
 
 /** A work is only shown once it has a title and at least one real source (no empty placeholder cards). */
