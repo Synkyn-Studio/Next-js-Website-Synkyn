@@ -12,7 +12,7 @@ export default function PrintHero() {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-helix-blue">by Synkyn Studios</span>
             </h1>
             <p className="text-accent/60 pointer-events-auto w-fit text-base md:w-[700px] max-w-full mx-auto md:text-lg pf-reveal" data-delay="0.3" data-ns-animate="" data-orion-obstacle="">
-              {"The Print Album holds our still work: campaign images, key visuals and product catalogues, made with generative tools and composed for print and digital campaigns. It opens with five spec projects and continues with the full collection. Select any project to see every image in its set."}
+              {"The Print Album holds our still work: campaign images, key visuals and product catalogues, made with generative tools and composed for print and digital campaigns. It opens with four spec projects and continues with the full collection. Select any project to see every image in its set."}
             </p>
           </div>
         </div>

@@ -433,6 +433,21 @@
     height: auto;
 }
 
+/* Four featured: two mirrored rows of a wide tile (7 of 10 columns) and a
+   tall one (3 of 10). The wide tile sets a compact row height at 2.6:1;
+   being wider than its 2.33:1 cover it trims top and bottom, never the
+   sides, so the logos at its edges stay whole. The tall tile stretches to
+   the same height. */
+.pf-feat-card.s-pair-land {
+    grid-column: span 7;
+    aspect-ratio: 13 / 5;
+    height: auto;
+}
+
+.pf-feat-card.s-pair-port {
+    grid-column: span 3;
+}
+
 .pf-feat-card:hover {
     transform: none;
     border: 1px solid #000000 !important;
@@ -1381,6 +1396,19 @@
         aspect-ratio: 21 / 9;
         height: auto;
     }
+
+    /* Four featured: wide tiles across the row, the two tall ones side by side. */
+    .pf-feat-card.s-pair-land {
+        grid-column: span 2;
+        aspect-ratio: 21 / 9;
+        height: auto;
+    }
+
+    .pf-feat-card.s-pair-port {
+        grid-column: span 1;
+        aspect-ratio: 4 / 5;
+        height: auto;
+    }
 }
 
 @media (max-width: 600px) {
@@ -1392,18 +1420,22 @@
 
     .pf-feat-card.s-row1-land,
     .pf-feat-card.s-row1-port,
-    .pf-feat-card.s-row2-land {
+    .pf-feat-card.s-row2-land,
+    .pf-feat-card.s-pair-land,
+    .pf-feat-card.s-pair-port {
         grid-column: span 1;
         grid-row: span 1;
     }
 
     .pf-feat-card.s-row1-land,
-    .pf-feat-card.s-row2-land {
+    .pf-feat-card.s-row2-land,
+    .pf-feat-card.s-pair-land {
         aspect-ratio: 21 / 9;
         min-height: 140px;
     }
 
-    .pf-feat-card.s-row1-port {
+    .pf-feat-card.s-row1-port,
+    .pf-feat-card.s-pair-port {
         aspect-ratio: 4 / 5;
         min-height: 280px;
     }
@@ -1845,4 +1877,35 @@
 #pf-work,
 #pf-gallery {
     background-color: transparent;
+}
+
+/* The featured section, compact: a smaller heading and note, less space
+   around it. Scoped to #pf-featured so the gallery heading is unchanged. */
+#pf-featured {
+    padding-top: clamp(40px, 5vw, 72px);
+    padding-bottom: clamp(24px, 3vw, 44px);
+}
+
+#pf-featured .pf-head {
+    gap: 12px 32px;
+    margin-bottom: clamp(16px, 2vw, 26px);
+}
+
+#pf-featured .pf-head__eyebrow {
+    margin-bottom: 8px;
+    font-size: 11px;
+}
+
+#pf-featured .pf-head__title {
+    font-size: clamp(24px, 2.8vw, 36px);
+}
+
+#pf-featured .pf-head__note {
+    max-width: 440px;
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+#pf-featured .pf-feat {
+    gap: clamp(10px, 1.1vw, 16px);
 }
