@@ -10,8 +10,9 @@
   biased so most of the screen stays dark and the colour runs in veins.
 
   Kept cheap: it renders at a fraction of screen resolution (the image is
-  soft, so upscaling is invisible), at ~30fps, and stops while the tab is
-  hidden. The pointer gently pushes the flow; scrolling drifts the field, so
+  soft, so upscaling is invisible), at a steady 30fps, and stops while the tab
+  is hidden. It keeps flowing while the page scrolls (holding the frame and
+  then catching up read as a freeze and a jump). The pointer gently pushes the flow; scrolling drifts the field, so
   it moves with the page like a far-off layer. Reduced motion: one still
   frame. No WebGL: the CSS gradient fallback on .liquid-bg stays.
 */
@@ -143,9 +144,11 @@ export function liquidBackground(scope: Scope) {
   const uScroll = gl.getUniformLocation(prog, "uScroll");
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Lowered once if this GPU turns out to struggle (see the self-check below).
+  let quality = 1;
   const resize = () => {
     // Well under CSS resolution: the image is all soft gradients, so it upscales invisibly.
-    const scale = window.innerWidth < 768 ? 0.28 : 0.4;
+    const scale = (window.innerWidth < 768 ? 0.28 : 0.4) * quality;
     const w = Math.max(2, Math.round(window.innerWidth * scale));
     const h = Math.max(2, Math.round(window.innerHeight * scale));
     if (canvas.width !== w || canvas.height !== h) {
@@ -164,16 +167,8 @@ export function liquidBackground(scope: Scope) {
     mouse.tx = e.clientX / window.innerWidth;
     mouse.ty = 1 - e.clientY / window.innerHeight;
   }, { passive: true });
-  /*
-    While the page is actively scrolling the flow holds its last frame: the
-    GPU goes to scrolling, which is where a dropped frame is felt. It resumes
-    ~180ms after the last scroll event; a slow flow pausing that briefly is
-    not noticeable. (The section cut-off still tracks scroll: that is CSS.)
-  */
-  let scrollingUntil = 0;
   const readScroll = () => {
     scrollTarget = (window.scrollY / Math.max(1, window.innerHeight)) * 0.22;
-    scrollingUntil = performance.now() + 180;
   };
   scope.on(window, "scroll", readScroll, { passive: true });
   readScroll();
@@ -249,23 +244,31 @@ export function liquidBackground(scope: Scope) {
     if (!shown) { shown = true; root.classList.add("is-live"); }
   };
   /*
-    Self-check: if, over the first ~1.2s of drawing, frames are arriving well
-    below the target rate, this GPU is struggling; stop the shader and fall
-    back to the static gradient rather than drag the whole page down.
+    Self-check, once the page has loaded and settled (load-time script work
+    slows every frame and says nothing about the GPU): if frames arrive well
+    below the display rate for ~2s, first halve the shader's resolution and
+    measure again; only if it still struggles fall back to the static gradient.
   */
-  let probeStart = 0, probeFrames = 0, probing = true;
+  let probeStart = 0, probeFrames = 0, probing = false;
+  const startProbe = () => { probeStart = 0; probeFrames = 0; probing = true; };
+  if (document.readyState === "complete") scope.timeout(startProbe, 1500);
+  else scope.on(window, "load", () => scope.timeout(startProbe, 1500), { once: true });
   const fallBack = () => { stop(); root.classList.remove("is-live"); };
   const frame = (now: number) => {
     if (!running) return;
     if (probing && !document.hidden) {
       if (!probeStart) probeStart = now;
       probeFrames++;
-      if (now - probeStart > 1200) {
+      if (now - probeStart > 2000) {
         probing = false;
-        if (probeFrames / ((now - probeStart) / 1000) < 24) { fallBack(); return; }
+        if (probeFrames / ((now - probeStart) / 1000) < 28) {
+          if (quality === 1) { quality = 0.6; resize(); startProbe(); }
+          else { fallBack(); return; }
+        }
       }
     }
-    if (now - last >= 40 && now > scrollingUntil) { last = now; draw(now); } // ~25fps is plenty for a slow flow
+    // A steady 30fps: every 2nd frame at 60Hz, every 4th at 120Hz (a 40ms gate gave an uneven ~20fps).
+    if (now - last >= 29) { last = now; draw(now); }
     scope.raf(frame);
   };
   function play() {

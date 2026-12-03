@@ -6,8 +6,9 @@
   layer sits below the liquid-gold first sections, so it only shows where the
   page is plain black.
 
-  Cheap by design: a capped count, ~30fps, paused while the tab is hidden,
-  and one still frame under prefers-reduced-motion.
+  Cheap by design: a capped count, paused while the tab is hidden, and one
+  still frame under prefers-reduced-motion. Motion is time-based, so a late
+  frame never makes the drift stutter or slow down.
 */
 
 import { isLiteDevice } from "@/lib/runtime/device";
@@ -57,15 +58,16 @@ export function flakesBackground(scope: Scope) {
     make();
   };
 
-  const draw = (advance: boolean) => {
+  // step: how far to move, in 30fps frames (1 = 33ms, the pace the speeds were tuned at).
+  const draw = (step: number) => {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = COLOR;
     for (const f of flakes) {
-      if (advance) {
-        f.x += DX * f.v;
-        f.y += DY * f.v;
-        f.rot += f.vr;
+      if (step) {
+        f.x += DX * f.v * step;
+        f.y += DY * f.v * step;
+        f.rot += f.vr * step;
         // Wrap round to the opposite edge, so the flow never thins out.
         if (f.x > W + 12) f.x = -12;
         if (f.y < -12) f.y = H + 12;
@@ -84,25 +86,29 @@ export function flakesBackground(scope: Scope) {
 
   let running = false;
   let last = 0;
+  // Up to 60fps (30 on lite devices); a long gap (tab switch, jank) is clamped so flakes never leap.
+  const gap = lite ? 31 : 15;
   const frame = (now: number) => {
     if (!running) return;
-    if (now - last >= (lite ? 50 : 33)) { last = now; draw(true); }
+    if (!last) last = now;
+    if (now - last >= gap) { draw(Math.min(now - last, 100) / (1000 / 30)); last = now; }
     scope.raf(frame);
   };
   const play = () => {
     if (running || reduceMotion || document.hidden) return;
     running = true;
+    last = 0;
     scope.raf(frame);
   };
   const stop = () => { running = false; };
 
   resize();
-  draw(false);
+  draw(0);
   root.classList.add("is-live");
   let rt: number | null = null;
   scope.on(window, "resize", () => {
     scope.clearTimeout(rt);
-    rt = scope.timeout(() => { resize(); draw(false); }, 200);
+    rt = scope.timeout(() => { resize(); draw(0); }, 200);
   }, { passive: true });
   scope.on(document, "visibilitychange", () => (document.hidden ? stop() : play()));
   scope.add(() => { stop(); root.classList.remove("is-live"); });
