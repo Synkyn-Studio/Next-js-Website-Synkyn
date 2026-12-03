@@ -51,13 +51,13 @@ export const TEAM: TeamMember[] = [
     role: "Creative Generalist & Growth Strategist",
     alt: "Rishi Kumar - Creative Generalist & Growth Strategist at Synkyn Studios",
     accent: "#f59e0b",
-    profiles: [],
+    profiles: [{ kind: "linkedin", href: "https://www.linkedin.com/in/rishi-kumar-9970a8322/" }],
   },
   {
     name: "Karthikeyan V",
     role: "Gen AI Specialist & Video Editor",
     alt: "Karthikeyan V - Gen AI Specialist & Video Editor at Synkyn Studios",
     accent: "#ec4899",
-    profiles: [],
+    profiles: [{ kind: "linkedin", href: "https://www.linkedin.com/in/karthikeyanv2105/" }],
   },
 ];
