@@ -2,8 +2,8 @@ import type { CSSProperties } from "react";
 
 /*
   What we do: one row per service, one after another. Copy on one side, its
-  own looping video on the other, fading out in an oval; the sides swap on
-  every row (stacked, video first, on phones). Styles in
+  own looping video on the other in a soft-edged 16:9 frame over a blurred
+  glow of itself; the sides swap on every row (stacked, video first, on phones). Styles in
   styles/pages/home/services.css. Cards 01-03 play their own loops
   (public/videos), AI VFX a Vimeo cut. Videos load as
   their panel approaches and only the panel on screen plays (servicesReel in
@@ -45,8 +45,8 @@ const SERVICES: Service[] = [
     name: "Films",
     line: "Sequences for cinema,",
     accent: "built shot by shot",
-    desc: "For feature films and trailers we build complete sequences, extend sets beyond what was physically constructed, and create period worlds that would be impractical to stage. A period world is held accurate to its time in its architecture, its costume and the quality of its light. The work is organised by shot, because that is where continuity is decided: a costume, a face or the direction of the light has to survive every cut around it. We carry each shot from previsualisation to final pixel, so that what was agreed on the boards is what arrives in the edit.",
-    video: { file: "01-films", ratio: 1.78, crop: { zoom: 1.6, x: 0.48, y: 0.486 } },
+    desc: "For feature films and trailers we build complete sequences, extend sets beyond what was physically constructed, and create period worlds that would be impractical to stage. The work is organised shot by shot, so that costume, faces and light hold across every cut, and each shot is carried from previs to final pixel.",
+    video: { file: "01-films", ratio: 1.78, crop: { zoom: 1.9, x: 0.48, y: 0.486 } },
     deliver: [
       "Complete sequences and trailers",
       "Set extensions",
@@ -59,7 +59,7 @@ const SERVICES: Service[] = [
     name: "Brand & Advertising",
     line: "Brand films and commercials,",
     accent: "delivered in days",
-    desc: "We make product films, automotive and FMCG commercials, and the shorter cuts each platform requires. A product film is built around the product itself: its texture, its material and the way light falls across it. Nothing has to be built, shipped or lit on a stage, so the calendar shortens considerably: a 30-second spec ad takes us about 48 hours, from brief to finished film. That time can go back into the work as more versions, more markets and more rounds of refinement before release, and every film is finished to the standard an agency would expect to present.",
+    desc: "We make product films, automotive and FMCG commercials, and the shorter cuts each platform requires. Nothing has to be built, shipped or lit on a stage, so a 30-second spec ad takes us about 48 hours, from brief to finished film. That time goes back into versions and refinement.",
     video: { file: "02-brand", ratio: 1.78, crop: { zoom: 1.55, x: 0.492, y: 0.514 } },
     deliver: ["Product films", "Automotive and FMCG commercials", "Spec ads", "Platform-native cutdowns"],
   },
@@ -68,8 +68,8 @@ const SERVICES: Service[] = [
     name: "Digital & Print Campaigns",
     line: "Campaigns that hold",
     accent: "on every surface",
-    desc: "A campaign rarely lives in one format. The same idea has to work as a vertical cut of a few seconds, a feed post, a poster and a printed catalogue, and it has to be recognisably one campaign in all of them. We produce the full set from a single locked palette and a single body of visual reference, so that colour, product and typography stay consistent from screen to print. Posters, one-sheets and catalogues are prepared print-ready, and each social cut is composed for the platform it will run on, not cropped from a master.",
-    video: { file: "03-campaigns", ratio: 1.78, crop: { zoom: 1.3, x: 0.5, y: 0.458 } },
+    desc: "A campaign has to work as a vertical cut, a feed post, a poster and a printed catalogue, and remain recognisably one campaign in all of them. We produce the full set from a single locked palette, with print pieces prepared print-ready and each social cut composed for its platform.",
+    video: { file: "03-campaigns", ratio: 1.78, crop: { zoom: 1.5, x: 0.49, y: 0.48 } },
     deliver: ["Key art", "Posters and one-sheets", "Print campaigns and product catalogues", "Motion posters", "Social cutdowns"],
   },
   {
@@ -77,7 +77,7 @@ const SERVICES: Service[] = [
     name: "AI VFX & Set Extension",
     line: "Visual effects that cut in",
     accent: "unnoticed",
-    desc: "For live-action productions we generate plates, extend crowds and environments, clean up shots, and make fixes that match the style of the footage around them. A crowd can be extended beyond the extras who were on set, and a location beyond the edge of what was built. Cleanup removes what should not be in the frame and refines what should. The measure of all of it is that nobody remarks on it: the generated material takes on the light, grain and lens character of the camera footage, and sits beside it in the edit without inviting a second look.",
+    desc: "For live-action productions we generate plates, extend crowds and environments, clean up shots and make fixes that match the footage around them. The generated material takes on the light, grain and lens character of the camera footage, and sits beside it in the edit without inviting a second look.",
     video: { id: SHOWREEL, start: 60 },
     deliver: ["Generative plates", "Crowd extension", "Environment and set extension", "Cleanup and frame refinement", "Style-matched fixes"],
   },
@@ -133,7 +133,12 @@ export default function ServicesSection() {
                 </div>
               )}
             </div>
-            <div className="svc-stage" aria-hidden="true">
+            <div className="svc-media" aria-hidden="true">
+              {/* A blurred glow of the picture behind the frame (static poster: no per-frame cost). */}
+              {"file" in s.video
+                ? <img className="svc-glow" src={`/videos/${s.video.file}-poster.jpg`} alt="" loading="lazy" decoding="async" />
+                : <span className="svc-glow svc-glow--warm" />}
+            <div className="svc-stage">
               {"file" in s.video ? (
                 // Nothing downloads until servicesReel asks (preload="none"); the poster shows until it plays.
                 <video className="svc-video svc-video--file" style={{ "--pic": s.video.ratio ?? 1.78, ...(s.video.crop && cropStyle(s.video.crop)) } as CSSProperties} poster={`/videos/${s.video.file}-poster.jpg`} muted loop playsInline preload="none" tabIndex={-1}>
@@ -143,6 +148,7 @@ export default function ServicesSection() {
               ) : (
                 <iframe suppressHydrationWarning className="svc-video" style={s.video.ratio ? ({ "--pic": s.video.ratio } as CSSProperties) : undefined} data-src={vimeoSrc(s.video)} title="" tabIndex={-1} frameBorder="0" allow="autoplay; fullscreen; picture-in-picture" />
               )}
+            </div>
             </div>
           </div>
         </article>
