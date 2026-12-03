@@ -12,7 +12,7 @@ export default function LibraryHero() {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-helix-blue">by Synkyn Studios</span>
             </h1>
             <p className="text-accent/60 pointer-events-auto w-fit text-base md:w-[700px] max-w-full mx-auto md:text-lg pf-reveal" style={{ textWrap: "balance" }} data-delay="0.3" data-ns-animate="" data-orion-obstacle="">
-              {"The Library holds our moving-image work: feature film projects, commercials for brands, a spec film of our own and visual effects for live-action footage. The film titles play here on the page. Each brand project opens onto a page of its own, with every clip in the set and a note on what we made. Posters, key art and other still work are in the Print Album."}
+              {"The Library holds our moving-image work: feature films, commercials for brands, spec films of our own and visual effects for live-action footage. Select any project to see its films and a note on what we made. Posters, key art and other still work are in the Print Album."}
             </p>
           </div>
         </div>

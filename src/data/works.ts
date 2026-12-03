@@ -29,6 +29,8 @@ export interface Work {
   slug?: string;
   /** Opens the Library as the large lead tile (components/library/plan.ts); the rest keep their order. */
   feature?: boolean;
+  /** Small print under the details in the modal and on the project page (e.g. a spec film's non-affiliation line). */
+  note?: string;
   /** Independent concept work, not commissioned by the brand shown. Labelled as such wherever it appears. */
   spec?: boolean;
   /** Title and description for the project page's <title>, search snippet and link previews. */
@@ -49,7 +51,7 @@ export const WORKS: Work[] = [
     category: "Film / Trailer",
     tag: "YouTube",
     ratio: "16:9",
-    description: "<strong>Dragon Glimpse (Telugu)</strong><br><br><strong>Featuring:</strong> NTR, Anil Kapoor & Rukmini Vasanth<br><strong>Music:</strong> Ravi Basrur<br><strong>Directed by:</strong> Prashanth Neel",
+    description: "<strong>Dragon Glimpse (Telugu)</strong><br><br><strong>Featuring:</strong> NTR, Anil Kapoor & Rukmini Vasanth<br><strong>Music:</strong> Ravi Basrur<br><strong>Directed by:</strong> Prashanth Neel<br><strong>What we made:</strong> A one-minute sequence of generated footage in the Dragon glimpse: the atmospheric and establishing shots, the B-roll, that lay out the film’s world before its characters enter it. Every shot was made to the scale, darkness and texture of the footage it is cut against, so that the sequence belongs to the world of the film.<br><strong>Status:</strong> Our work on the film continues.",
     sources: [{ type: "youtube", src: "https://youtu.be/FlOzIM7Yov4?si=pdGIj50dAFhKnGQ5" }],
   },
   {
@@ -57,7 +59,7 @@ export const WORKS: Work[] = [
     title: "NBK111",
     category: "Film / Trailer",
     tag: "YouTube",
-    description: "<strong>NBK 111: Entry of an Era</strong><br><br><strong>Starring:</strong> Nandamuri Balakrishna<br><strong>Directed by:</strong> Gopichand Malineni<br><strong>Cinematography:</strong> Arvind S. Kashyap<br><strong>Music:</strong> S. Thaman<br><strong>Production:</strong> Vriddhi Cinemas",
+    description: "<strong>NBK 111: Entry of an Era</strong><br><br><strong>Starring:</strong> Nandamuri Balakrishna<br><strong>Directed by:</strong> Gopichand Malineni<br><strong>Cinematography:</strong> Arvind S. Kashyap<br><strong>Music:</strong> S. Thaman<br><strong>Production:</strong> Vriddhi Cinemas<br><strong>What we made:</strong> One scene in the Entry of an Era teaser, made in hybrid form: footage shot on set, extended and completed with generated visual effects, and composited so that the two read as a single shot.<br><strong>Status:</strong> In progress. Our work on NBK111 continues, and with it our experiments in generative visual effects for live-action footage on a feature film.",
     sources: [{ type: "youtube", src: "https://youtu.be/3u_wE0ocFus?si=JHUwwCjkXAab_VFG" }],
   },
   {
@@ -143,12 +145,16 @@ export const WORKS: Work[] = [
     slug: "418-the-last-warning",
     feature: true,
     published: { uploadDate: "2026-10-04T22:37:08-07:00", seconds: 211 },
+    seo: {
+      title: "#418: The Last Warning | Feature Film | Synkyn Studios",
+      description: "Visual cleanup and additional generated visuals by Synkyn Studios for #418: The Last Warning, presented by Prashanth Neel and produced by Mythri Movie Makers. Now streaming on Netflix.",
+    },
     title: "#418: The Last Warning",
-    category: "Film / Trailer",
+    category: "Feature Film · AI VFX",
     tag: "YouTube",
     ratio: "16:9",
     thumbnail: "/images/works/418.avif",
-    description: "<strong>#418: Official Trailer (Hindi)</strong><br><br><strong>Presented by:</strong> Prashanth Neel<br><strong>Written &amp; directed by:</strong> Kirtan Nadagouda<br><strong>Production:</strong> Mythri Movie Makers<br><strong>In cinemas:</strong> 23 October 2026<br><strong>What we made:</strong> The pigeon, generated for its whole sequence; the kick pushing out from inside the belly; the fourteen images behind the end credits; Generative Visuals Design in the opening titles. The stills after the trailer show each one.",
+    description: "<strong>#418: Official Trailer (Hindi)</strong><br><br><strong>Presented by:</strong> Prashanth Neel<br><strong>Written &amp; directed by:</strong> Kirtan Nadagouda<br><strong>Production:</strong> Mythri Movie Makers<br><strong>In cinemas:</strong> 23 October 2026<br><strong>Now streaming:</strong> Netflix<br><strong>What we made:</strong> Visual cleanup and additional generated visuals across the film, each matched to the footage around it. Two moments were generated outright: a person walking through a flock of pigeons, in a scene that was filmed with no pigeons in it, and an unborn child kicking visibly from inside its mother’s belly.<br><strong>Credit:</strong> Synkyn Studios is credited, with its logo, in the film’s end titles.<br><strong>Focus:</strong> Additions that hold up on a cinema screen and stay inside the film’s horror, without drawing the eye to themselves.",
     sources: [
       { type: "youtube", src: "https://youtu.be/SoTw56f1-OA" },
       { type: "image", src: "/images/works/418/breakdown-1.webp" },
@@ -161,27 +167,38 @@ export const WORKS: Work[] = [
   {
     id: "work-head",
     slug: "head",
+    spec: true,
     published: { uploadDate: "2026-12-02T08:32:08", seconds: 62 },
+    seo: {
+      title: "HEAD | Spec Ad Film | Synkyn Studios",
+      description: "A one-minute spec film by Synkyn Studios for HEAD, from the ski slope to the court. An independent concept, not commissioned by or affiliated with the brand.",
+    },
     title: "HEAD",
-    category: "Ad Film",
+    logo: "/images/logos/head.webp",
+    category: "Spec Ad Film",
     tag: "Film",
     ratio: "16:9",
     thumbnail: "/images/works/head-master-cut.webp",
-    description: "<strong>HEAD – Master Cut</strong><br><br><strong>Brand:</strong> HEAD",
+    description: "<strong>A spec film for HEAD</strong><br><br><strong>Brand:</strong> HEAD<br><strong>Concept:</strong> A one-minute comedy that follows a player from his armchair, through city traffic and down a stadium corridor, on his way to the match of his life, and onto the wrong court.<br><strong>What we made:</strong> The whole film, as an independent concept without a commission from the brand: the idea and the script, one character held from the first shot to the last, the ski slope, the street, the courts and the stadium, every generated shot and the final edit. HEAD’s racquet, bag and shoes stay true to the products in close-up throughout.<br><strong>Focus:</strong> HEAD’s two worlds, the mountain and the court, in a single minute, with the products carried through every scene and the comic timing a sports film depends on.",
+    note: "Not commissioned by or affiliated with HEAD.",
     sources: [{ type: "vimeo", src: "https://player.vimeo.com/video/1252030513" }],
   },
-  // Vertical (9:16) films appear in the Library's "Social media" section.
+  // Vertical (9:16) film: a tall tile in the Library grid, under the "Social media" filter.
   {
     id: "work-dharmayana",
     slug: "dharmayana",
-    spec: true,
     published: { uploadDate: "2026-12-03T04:54:44", seconds: 30 },
+    seo: {
+      title: "Dharmāyana | Social Film | Synkyn Studios",
+      description: "A thirty-second vertical film by Synkyn Studios for Dharmāyana, made for social media to show the product in use.",
+    },
     title: "Dharmāyana",
+    logo: "/images/logos/dharmayana.webp",
     category: "Social Media",
     tag: "Reel",
     ratio: "9:16",
     thumbnail: "/images/works/dharmayana.webp",
-    description: "<strong>Dharmāyana – Spec social film</strong><br><br><strong>Format:</strong> Vertical 9:16, 30 seconds<br><strong>Made as:</strong> An independent concept, not commissioned by the brand.",
+    description: "<strong>A social film for Dharmāyana</strong><br><br><strong>Brand:</strong> Dharmāyana<br><strong>Format:</strong> Vertical 9:16, 30 seconds<br><strong>Concept:</strong> A thirty-second film that shows the product by letting the viewer take part in it. Rather than explain what Dharmāyana does, the film places it in a person’s hands and invites the viewer to follow each moment as it unfolds.<br><strong>What we made:</strong> The whole film for the brand: the idea, one character held from the first shot to the last, every generated shot and the final edit, composed for the vertical screen.<br><strong>Focus:</strong> A product demonstration that holds its place in a fast-moving feed: clear from its opening seconds, easy to follow from one moment to the next, and set in a world that suits the brand’s name and character.",
     sources: [{ type: "vimeo", src: "https://player.vimeo.com/video/1252316968" }],
   },
 ];

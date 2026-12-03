@@ -891,6 +891,16 @@
   margin-bottom: 0;
 }
 
+/* Small print under the details (a spec film's non-affiliation line). */
+.media-modal__desc .media-modal__note,
+.media-modal__detail .media-modal__note {
+  margin: 18px 0 0;
+  color: rgba(255, 255, 255, 0.48) !important;
+  font-size: 12.5px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
 .media-modal__cta {
   display: inline-flex;
   align-items: center;

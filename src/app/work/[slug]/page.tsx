@@ -46,7 +46,7 @@ const cardThumb = (w: Work) => {
   // 16:9 frame without the letterbox bars of the default (4:3) thumbnail.
   return id ? `https://i.ytimg.com/vi/${id}/hq720.jpg` : "";
 };
-const label = (w: Work) => (w.spec ? `${w.category} · Independent concept` : w.category);
+const label = (w: Work) => w.category;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -200,6 +200,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
                 <h1 className="media-modal__title">{w.title}</h1>
                 <span className="media-modal__rule" aria-hidden="true" />
                 <div className="media-modal__desc" dangerouslySetInnerHTML={{ __html: w.description }} />
+                {w.note && <p className="media-modal__note">{w.note}</p>}
                 <Link href={ROUTES.contact} className="media-modal__cta">
                   <span>Start a project like this</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

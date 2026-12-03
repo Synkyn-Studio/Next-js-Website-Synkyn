@@ -340,7 +340,7 @@ export const STRUCTURED_DATA: Record<PageKey, object[]> = {
           "@id": "https://www.synkynstudios.com/library#collectionpage",
           "url": "https://www.synkynstudios.com/library",
           "name": "Synkyn Studios Library | AI Films, Commercials and Visual Effects",
-          "description": "The Library holds the moving-image work of Synkyn Studios: feature film projects, commercials for brands, a spec film and visual effects for live-action footage.",
+          "description": "The Library holds the moving-image work of Synkyn Studios: feature films, commercials for brands, spec films and visual effects for live-action footage.",
           "isPartOf": {
             "@id": "https://www.synkynstudios.com/#website"
           },

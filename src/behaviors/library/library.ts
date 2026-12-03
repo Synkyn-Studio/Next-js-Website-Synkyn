@@ -234,6 +234,12 @@ export function libraryWorks(scope: Scope) {
       else { logoEl.hidden = true; logoEl.removeAttribute("src"); logoEl.alt = ""; }
     }
     descEl!.innerHTML = `<p>${work.description}</p>`;
+    if (work.note) {
+      const note = document.createElement("p");
+      note.className = "media-modal__note";
+      note.textContent = work.note;
+      descEl!.appendChild(note);
+    }
     destroyVimeoPlayers();
     resetSlideListeners();
     mediaContainer!.innerHTML = "";
