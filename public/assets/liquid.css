@@ -148,17 +148,19 @@ html.show-loader .liquid-bg {
 }
 
 /*
-  Type in that first section, over the gold: pure white headings and warm
+  Type in that first section, over the gold (matched by data-hero-reveal too,
+  which inner-page heroes carry in their markup, so these colours are there on
+  first paint rather than switching in once the script tags the section): pure white headings and warm
   off-white copy, each with a soft dark halo so it holds up over the brightest
   parts of the flow. Gradient-filled text (bg-clip:text) gets no halo: the
   shadow would show through its transparent fill.
 */
-[data-liquid-hero] :is(h1, h2) {
+:is([data-liquid-hero], [data-hero-reveal]) :is(h1, h2) {
     color: #fff;
     text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
-[data-liquid-hero] :is(p, li) {
+:is([data-liquid-hero], [data-hero-reveal]) :is(p, li) {
     color: rgba(255, 244, 226, 0.86);
     text-shadow: 0 1px 16px rgba(0, 0, 0, 0.6);
 }
@@ -168,7 +170,7 @@ html.show-loader .liquid-bg {
   through their transparent fill and dull them, and a filter on clipped text
   renders unreliably in Safari; the bright gradient below reads on its own.
 */
-[data-liquid-hero] :is(.text-transparent, .bg-clip-text, .s404-title-gradient) {
+:is([data-liquid-hero], [data-hero-reveal]) :is(.text-transparent, .bg-clip-text, .s404-title-gradient) {
     text-shadow: none;
 }
 
@@ -176,11 +178,11 @@ html.show-loader .liquid-bg {
   The theme's highlight gradient runs gold into brown, which sinks into the
   gold behind it; over the flow it runs bright: pale gold -> gold -> amber.
 */
-[data-liquid-hero] .bg-clip-text.bg-gradient-to-r {
+:is([data-liquid-hero], [data-hero-reveal]) .bg-clip-text.bg-gradient-to-r {
     background-image: linear-gradient(100deg, #fff3c4 0%, #ffd23f 42%, #f7a600 100%);
 }
 
 /* The silver highlight ("Imagination.") reads as clean white to silver. */
-[data-liquid-hero] .bg-clip-text.bg-gradient-to-b {
+:is([data-liquid-hero], [data-hero-reveal]) .bg-clip-text.bg-gradient-to-b {
     background-image: linear-gradient(to bottom, #ffffff 0%, #ddd8cf 100%);
 }
