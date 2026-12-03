@@ -97,6 +97,26 @@
     }
 }
 
+/*
+  Tablet and up: rows of 2, 3, 2. A six-column grid with every card two
+  columns wide; the first two and the last two cards are set one column in,
+  so those rows sit centred under and over the row of three.
+*/
+@media (min-width: 768px) {
+    .chroma-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .chroma-grid > .chroma-card {
+        grid-column: span 2;
+    }
+
+    .chroma-grid > .chroma-card:nth-child(1) { grid-column: 2 / 4; }
+    .chroma-grid > .chroma-card:nth-child(2) { grid-column: 4 / 6; }
+    .chroma-grid > .chroma-card:nth-child(6) { grid-column: 2 / 4; }
+    .chroma-grid > .chroma-card:nth-child(7) { grid-column: 4 / 6; }
+}
+
 /* Leadership grid on phones: Dhiraj centred on top, the other two side by
    side below, all three the same size, so the whole team fits on one screen
    instead of three stacked full-width cards (~1380px). */
