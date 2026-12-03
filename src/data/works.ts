@@ -126,6 +126,17 @@ export const WORKS_ROW: Work[] = [
     description: "<strong>#418 – Official Trailer (Hindi)</strong><br><br><strong>Presented by:</strong> Prashanth Neel<br><strong>Written &amp; directed by:</strong> Kirtan Nadagouda<br><strong>Production:</strong> Mythri Movie Makers<br><strong>In cinemas:</strong> 23 October 2026",
     sources: [{ type: "youtube", src: "https://youtu.be/SoTw56f1-OA" }],
   },
+  {
+    id: "work-head",
+    published: { uploadDate: "2026-12-02T08:32:08", seconds: 62 },
+    title: "HEAD",
+    category: "Ad Film",
+    tag: "Film",
+    ratio: "16:9",
+    thumbnail: "/images/works/head-master-cut.webp",
+    description: "<strong>HEAD – Master Cut</strong><br><br><strong>Brand:</strong> HEAD",
+    sources: [{ type: "vimeo", src: "https://player.vimeo.com/video/1252030513" }],
+  },
 ];
 
 /** A work is only shown once it has a title and at least one real source (no empty placeholder cards). */

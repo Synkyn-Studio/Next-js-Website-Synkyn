@@ -112,11 +112,18 @@
             width: 70%;
             aspect-ratio: 1/1;
             border-radius: 50%;
+            /*
+              A soft falloff drawn into the gradient itself rather than a
+              blur filter: a blurred layer that pulses inside a sticky element
+              is repainted on every scroll frame.
+            */
             background: radial-gradient(circle,
-                    rgba(242, 196, 0, 0.22),
-                    transparent 66%);
-            filter: blur(46px);
+                    rgba(242, 196, 0, 0.2) 0%,
+                    rgba(242, 196, 0, 0.12) 30%,
+                    rgba(242, 196, 0, 0.04) 55%,
+                    transparent 72%);
             pointer-events: none;
+            will-change: transform, opacity;
             animation: sk3dGlowPulse 7s ease-in-out infinite;
         }
 
@@ -157,6 +164,7 @@
             max-height: 100%;
             object-fit: contain;
             animation: sk3dLogoFloat 6s ease-in-out infinite;
+            will-change: transform;
         }
 
         @keyframes sk3dLogoFloat {
