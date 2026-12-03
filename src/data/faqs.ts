@@ -14,19 +14,19 @@ export interface Faq {
 export const FAQS: Record<FaqKey, Faq> = {
   noForm: {
     q: "Why is there no contact form?",
-    a: "Forms add friction and delay. A direct email opens a real conversation instantly - pre-filled and ready - so nothing gets lost in a queue.",
+    a: "We prefer a direct email. It lets you describe the project in your own words and attach references, scripts or boards, and the reply comes from a person on the team and not from an automated system.",
   },
   projects: {
     q: "What kind of projects do you take on?",
-    a: "Brand films, ad campaigns, generative image and video, key art, motion posters and more - cinematic, AI-first creative directed with a filmmaker's eye.",
+    a: "Film and advertising work made with generative tools. That covers sequences, set extensions and trailers for feature films; brand films and commercials, with their platform cutdowns; campaign imagery such as key art, posters, catalogues and motion posters; storyboards and animatics before a shoot; and visual effects for live-action footage. If you are unsure whether your project fits, describe it and we will tell you.",
   },
   reply: {
     q: "How quickly will I hear back?",
-    a: "We usually reply within one business day. Include your timeline in the email and we'll prioritise accordingly.",
+    a: "Usually within one business day. Our office hours are Monday to Friday, 9:00 AM to 6:00 PM IST. Include your deadline in the email and we will prioritise accordingly.",
   },
   outsideIndia: {
     q: "Do you work with clients outside India?",
-    a: "Yes. We're based in Bengaluru and collaborate with brands and filmmakers remotely, from here to everywhere.",
+    a: "Yes. We are based in Bengaluru and work remotely with brands, agencies and filmmakers elsewhere. Briefs, reviews and delivery are all handled online, so where a client is based does not change how a project runs.",
   },
 };
 

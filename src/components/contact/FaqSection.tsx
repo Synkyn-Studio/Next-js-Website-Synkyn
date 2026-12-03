@@ -14,13 +14,14 @@ export default function FaqSection({ faqs = CONTACT_FAQS, pageUrl = absoluteUrl(
       <div className="sk-c-head">
         <span className="sk-c-eyebrow">Good To Know</span>
         <h2 id="sk-c-faq-heading">Answers before you ask.</h2>
-        <p>A few quick things people usually want to know before getting in touch.</p>
+        <p>Four things people usually want to know before they write.</p>
       </div>
       <div className="sk-c-faq">
         {faqs.map(({ q, a }, i) => (
           <details key={q} className="sk-c-faq__item" open={i === 0}>
             <summary className="sk-c-faq__q">
-              {q}
+              <span className="sk-c-faq__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span className="sk-c-faq__text">{q}</span>
               <svg className="sk-c-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m6 9 6 6 6-6" />
               </svg>
