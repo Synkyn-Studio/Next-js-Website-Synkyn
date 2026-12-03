@@ -90,7 +90,7 @@
    hair and eyes. Keep the box at the old proportions instead (284 x 270): the
    photos are cropped from the top at card width, so the framing stays the
    same whatever the card width. */
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
     .chroma-grid .chroma-img-wrapper > div {
         height: auto;
         aspect-ratio: 284 / 270;
@@ -98,11 +98,29 @@
 }
 
 /*
-  Tablet and up: rows of 2, 3, 2. A six-column grid with every card two
-  columns wide; the first two and the last two cards are set one column in,
-  so those rows sit centred under and over the row of three.
+  Team grid, by width:
+  - desktop (1024px and up): rows of 2, 3, 2. A six-column grid with every
+    card two columns wide; the first two and the last two are set one column
+    in, so those rows sit centred over and under the row of three.
+  - tablet (768-1023px): two to a row; the seventh card, alone in the last
+    row, is centred.
+  - phone (below 768px): one card after another.
 */
-@media (min-width: 768px) {
+@media (min-width: 768px) and (max-width: 1023.98px) {
+    .chroma-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        max-width: 760px !important;
+    }
+
+    .chroma-grid > .chroma-card {
+        grid-column: span 2;
+        max-width: none !important;
+    }
+
+    .chroma-grid > .chroma-card:nth-child(7) { grid-column: 2 / 4; }
+}
+
+@media (min-width: 1024px) {
     .chroma-grid {
         grid-template-columns: repeat(6, minmax(0, 1fr));
     }
@@ -118,82 +136,31 @@
 }
 
 
-/* Leadership grid on phones: Dhiraj centred on top, the other two side by
-   side below, all three the same size, so the whole team fits on one screen
-   instead of three stacked full-width cards (~1380px). */
-@media (max-width: 767px) {
+/* Phones: one card after another, each at a comfortable reading width. */
+@media (max-width: 767.98px) {
     .chroma-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px !important;
-        justify-items: stretch !important;
-    }
-
-    .chroma-grid > .chroma-card:first-child {
-        grid-column: 1 / -1;
-        justify-self: center;
-        width: calc((100% - 12px) / 2) !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px !important;
+        justify-items: center !important;
     }
 
     .chroma-grid .chroma-card {
-        max-width: none !important;
-        border-radius: 16px !important;
+        width: 100% !important;
+        max-width: 400px !important;
+        border-radius: 18px !important;
     }
 
-    .chroma-grid .chroma-img-wrapper {
-        padding: 6px !important;
-    }
-
-    /* Same portrait framing as the desktop cards, just smaller. */
+    /* Same portrait framing as the larger cards. */
     .chroma-grid .chroma-img-wrapper > div {
         height: auto !important;
         aspect-ratio: 284 / 270;
-        border-radius: 11px !important;
-    }
-
-    .chroma-grid .chroma-info {
-        grid-template-columns: 1fr !important;
-        gap: 2px !important;
-        padding: 6px 10px 10px !important;
-    }
-
-    .chroma-grid .chroma-info .name {
-        font-size: 14px !important;
-        line-height: 1.25 !important;
-        letter-spacing: -0.01em;
-    }
-
-    .chroma-grid .chroma-info .handle {
-        font-size: 11.5px !important;
-        line-height: 1.3 !important;
-    }
-
-    .chroma-grid .chroma-social {
-        margin-top: 8px !important;
-        padding-top: 8px !important;
-        gap: 6px !important;
-    }
-
-    .chroma-grid .chroma-social__link {
-        width: 28px !important;
-        height: 28px !important;
-    }
-
-    .chroma-grid .chroma-social__link svg {
-        width: 14px !important;
-        height: 14px !important;
-    }
-
-    .chroma-grid .chroma-social__link--imdb {
-        width: auto !important;
-        padding: 0 0.5rem !important;
-        border-radius: 8px !important;
-        font-size: 9px !important;
     }
 }
 
 /*
-  Team cards: all seven the same, black and frameless. The cut-out portrait
-  stands on black, and a faint whitish light rises from the bottom of the card,
+  Team cards: all seven the same, frameless and see-through, so the page's
+  drifting gold flakes pass behind the cut-out portraits. A faint whitish
+  light rises from the bottom of the card,
   so the name and role read on a soft lift rather than in a box. Static: no
   hover change (the pointer light and spotlight veil went with chroma.ts).
 */
@@ -205,8 +172,7 @@
 
 .chroma-grid .chroma-card {
     background:
-        radial-gradient(120% 60% at 50% 115%, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 45%, transparent 75%),
-        #000 !important;
+        radial-gradient(120% 60% at 50% 115%, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 45%, transparent 75%) !important;
     overflow: hidden !important;
 }
 
