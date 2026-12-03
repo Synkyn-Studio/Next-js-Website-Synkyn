@@ -190,19 +190,22 @@
     }
 }
 
-/* Team cards are static: no hover border change (the pointer light and the
-   grey spotlight veil were removed with behaviors/about/chroma.ts). */
+/*
+  Team cards: all seven the same, black and frameless. The cut-out portrait
+  stands on black, and a faint whitish light rises from the bottom of the card,
+  so the name and role read on a soft lift rather than in a box. Static: no
+  hover change (the pointer light and spotlight veil went with chroma.ts).
+*/
 .chroma-grid .chroma-card,
 .chroma-grid .chroma-card:hover {
-    border-color: rgba(255, 255, 255, 0.1) !important;
+    border: 0 !important;
+    box-shadow: none !important;
 }
 
-/* Card look: the accent colour lives only behind the portrait and fades to
-   black; the name/role/links panel is solid black, the same on every card.
-   The portrait's bottom edge dissolves into that black so there's no seam. */
 .chroma-grid .chroma-card {
-    background: #0a0a0a !important;
-    border-color: rgba(255, 255, 255, 0.1) !important;
+    background:
+        radial-gradient(120% 60% at 50% 115%, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 45%, transparent 75%),
+        #000 !important;
     overflow: hidden !important;
 }
 
@@ -212,15 +215,20 @@
 
 .chroma-grid .chroma-img-wrapper > .chroma-photo {
     border-radius: 0 !important;
-    background: var(--card-gradient);
+    background: transparent;
 }
 
+/* The portrait dissolves into the card, so there is no edge under it. */
 .chroma-grid .chroma-photo img {
-    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
 
 .chroma-grid .chroma-info {
-    background: #0a0a0a;
+    background: transparent;
     padding-top: 14px !important;
+}
+
+.chroma-grid .chroma-info .handle {
+    color: rgba(255, 255, 255, 0.62) !important;
 }
