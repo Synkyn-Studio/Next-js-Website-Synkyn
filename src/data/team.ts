@@ -28,7 +28,10 @@ export const TEAM: TeamMember[] = [
     photo: "/images/album/Deepen.webp",
     alt: "Deepen Ingale - Co-founder of Synkyn Studios",
     accent: "#3b82f6",
-    profiles: [{ kind: "linkedin", href: "https://www.linkedin.com/in/deepeningale/" }],
+    profiles: [
+      { kind: "imdb", href: "https://www.imdb.com/name/nm14715534/" },
+      { kind: "linkedin", href: "https://www.linkedin.com/in/deepeningale/" },
+    ],
   },
   {
     name: "Pruthvij Prabhu",
@@ -38,14 +41,13 @@ export const TEAM: TeamMember[] = [
     accent: "#a855f7",
     profiles: [{ kind: "linkedin", href: "https://www.linkedin.com/in/pruthvij-v-prabhu-b58bb6299/" }],
   },
-  // Photos and LinkedIn links for the next three come from the studio.
   {
-    name: "Prithviraj",
-    role: "Gen AI Specialist",
+    name: "Pruthviraj Dodomani",
+    role: "AI VFX Specialist",
     photo: "/images/album/Prithviraj.webp",
-    alt: "Prithviraj - Gen AI Specialist at Synkyn Studios",
+    alt: "Pruthviraj Dodomani - AI VFX Specialist at Synkyn Studios",
     accent: "#ef4444",
-    profiles: [],
+    profiles: [{ kind: "imdb", href: "https://www.imdb.com/name/nm14892718/" }],
   },
   {
     name: "Rishi Kumar",
@@ -57,9 +59,9 @@ export const TEAM: TeamMember[] = [
   },
   {
     name: "Karthikeyan V",
-    role: "Gen AI Specialist & Video Editor",
+    role: "Video Editor / Gen AI Artist",
     photo: "/images/album/Karthik.webp",
-    alt: "Karthikeyan V - Gen AI Specialist & Video Editor at Synkyn Studios",
+    alt: "Karthikeyan V - Video Editor / Gen AI Artist at Synkyn Studios",
     accent: "#ec4899",
     profiles: [{ kind: "linkedin", href: "https://www.linkedin.com/in/karthikeyanv2105/" }],
   },
