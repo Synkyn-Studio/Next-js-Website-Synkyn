@@ -148,8 +148,15 @@ export const WORKS: Work[] = [
     tag: "YouTube",
     ratio: "16:9",
     thumbnail: "/images/works/418.avif",
-    description: "<strong>#418: Official Trailer (Hindi)</strong><br><br><strong>Presented by:</strong> Prashanth Neel<br><strong>Written &amp; directed by:</strong> Kirtan Nadagouda<br><strong>Production:</strong> Mythri Movie Makers<br><strong>In cinemas:</strong> 23 October 2026",
-    sources: [{ type: "youtube", src: "https://youtu.be/SoTw56f1-OA" }],
+    description: "<strong>#418: Official Trailer (Hindi)</strong><br><br><strong>Presented by:</strong> Prashanth Neel<br><strong>Written &amp; directed by:</strong> Kirtan Nadagouda<br><strong>Production:</strong> Mythri Movie Makers<br><strong>In cinemas:</strong> 23 October 2026<br><strong>What we made:</strong> The pigeon, generated for its whole sequence; the kick pushing out from inside the belly; the fourteen images behind the end credits; Generative Visuals Design in the opening titles. The stills after the trailer show each one.",
+    sources: [
+      { type: "youtube", src: "https://youtu.be/SoTw56f1-OA" },
+      { type: "image", src: "/images/works/418/breakdown-1.webp" },
+      { type: "image", src: "/images/works/418/breakdown-2.webp" },
+      { type: "image", src: "/images/works/418/breakdown-3.webp" },
+      { type: "image", src: "/images/works/418/breakdown-4.webp" },
+      { type: "image", src: "/images/works/418/breakdown-5.webp" },
+    ],
   },
   {
     id: "work-head",

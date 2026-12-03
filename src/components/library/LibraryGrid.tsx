@@ -13,7 +13,8 @@ interface Filter { key: string; label: string; test: (w: Work) => boolean }
 const FILTERS: Filter[] = [
   { key: "all", label: "All work", test: () => true },
   { key: "film", label: "Film & trailers", test: (w) => w.category === "Film / Trailer" },
-  { key: "ads", label: "Commercials", test: (w) => /ad film/i.test(w.category) },
+  // Brand work: ad films, plus the VFX work for brands (RedBus).
+  { key: "ads", label: "Commercials", test: (w) => /ad film/i.test(w.category) || w.category === "AI VFX" },
   { key: "social", label: "Social media", test: (w) => isVertical(w) },
   { key: "spec", label: "Spec work", test: (w) => !!w.spec },
 ];
