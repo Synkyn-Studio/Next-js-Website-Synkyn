@@ -96,7 +96,18 @@ export default function SiteRuntime() {
   // navigations keep the restored position, but Lenis still has to be told
   // about it or its next frame would animate back to the old offset.
   useIsoLayoutEffect(() => {
-    if (isFirstRoute.current) return;
+    // Home opens with its loader from the top (layout.tsx BOOT_SCRIPT sets
+    // "manual"); a history entry made by pushState copies the current mode, so
+    // every other page is handed back the browser's own restoration here.
+    // Applied again a frame later: with a page transition the route can commit
+    // before Next has pushed its history entry.
+    const mode: ScrollRestoration = pathname === "/" ? "manual" : "auto";
+    const setMode = () => { try { history.scrollRestoration = mode; } catch { /* noop */ } };
+    setMode();
+    const modeFrame = requestAnimationFrame(() => requestAnimationFrame(setMode));
+    const modeTimer = window.setTimeout(setMode, 500);
+    const clearMode = () => { cancelAnimationFrame(modeFrame); window.clearTimeout(modeTimer); };
+    if (isFirstRoute.current) return clearMode;
     const fromHistory = cameFromHistory.current;
     cameFromHistory.current = false;
     const lenis = window.lenis;
@@ -112,10 +123,11 @@ export default function SiteRuntime() {
       requestAnimationFrame(() => requestAnimationFrame(resync));
       const t1 = window.setTimeout(resync, 300);
       const t2 = window.setTimeout(resync, 800);
-      return () => { window.clearTimeout(t1); window.clearTimeout(t2); };
+      return () => { clearMode(); window.clearTimeout(t1); window.clearTimeout(t2); };
     }
     syncLenis(0);
     window.scrollTo(0, 0);
+    return clearMode;
   }, [pathname]);
 
   useEffect(() => {

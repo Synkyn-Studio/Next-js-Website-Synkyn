@@ -29,6 +29,8 @@ export interface Work {
   slug?: string;
   /** Independent concept work, not commissioned by the brand shown. Labelled as such wherever it appears. */
   spec?: boolean;
+  /** Title and description for the project page's <title>, search snippet and link previews. */
+  seo?: { title: string; description: string };
   /** Publish date and length (from Vimeo or YouTube), used for VideoObject structured data. */
   published?: { uploadDate: string; seconds: number };
 }
@@ -44,7 +46,7 @@ export const WORKS: Work[] = [
     category: "Film / Trailer",
     tag: "YouTube",
     ratio: "16:9",
-    description: "<strong>Dragon Glimpse – Telugu</strong><br><br><strong>Featuring:</strong> NTR, Anil Kapoor & Rukmini Vasanth<br><strong>Music:</strong> Ravi Basrur<br><strong>Directed by:</strong> Prashanth Neel",
+    description: "<strong>Dragon Glimpse (Telugu)</strong><br><br><strong>Featuring:</strong> NTR, Anil Kapoor & Rukmini Vasanth<br><strong>Music:</strong> Ravi Basrur<br><strong>Directed by:</strong> Prashanth Neel",
     sources: [{ type: "youtube", src: "https://youtu.be/FlOzIM7Yov4?si=pdGIj50dAFhKnGQ5" }],
   },
   {
@@ -52,7 +54,7 @@ export const WORKS: Work[] = [
     title: "NBK111",
     category: "Film / Trailer",
     tag: "YouTube",
-    description: "<strong>NBK 111 – Entry of an Era</strong><br><br><strong>Starring:</strong> Nandamuri Balakrishna<br><strong>Directed by:</strong> Gopichand Malineni<br><strong>Cinematography:</strong> Arvind S. Kashyap<br><strong>Music:</strong> S. Thaman<br><strong>Production:</strong> Vriddhi Cinemas",
+    description: "<strong>NBK 111: Entry of an Era</strong><br><br><strong>Starring:</strong> Nandamuri Balakrishna<br><strong>Directed by:</strong> Gopichand Malineni<br><strong>Cinematography:</strong> Arvind S. Kashyap<br><strong>Music:</strong> S. Thaman<br><strong>Production:</strong> Vriddhi Cinemas",
     sources: [{ type: "youtube", src: "https://youtu.be/3u_wE0ocFus?si=JHUwwCjkXAab_VFG" }],
   },
   {
@@ -60,24 +62,32 @@ export const WORKS: Work[] = [
     slug: "camel-crayons",
     spec: true,
     published: { uploadDate: "2026-07-10T13:30:58+05:30", seconds: 41 },
+    seo: {
+      title: "Camel | Spec Ad Film | Synkyn Studios",
+      description: "A 41-second spec film by Synkyn Studios that reimagines the world of Camel crayons. An independent concept, not commissioned by the brand.",
+    },
     title: "Camel",
     logo: "https://companieslogo.com/img/orig/KOKUYOCMLN.NS_BIG-a8b32293.png?t=1731048476",
     category: "Spec Ad Film",
     tag: "Film",
     thumbnail: "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/For%20Album/Album%20Covers/hf_20260303_194843_2dc8f410-cfc2-417f-9dbd-b15e9bdd28c6.png?updatedAt=1784389455208",
-    description: "<strong>Camel – Spec AI Film</strong><br><br><strong>Concept:</strong> Reimagining the world of Camel Crayons through AI-driven visual storytelling.",
+    description: "<strong>A spec film for Camel crayons</strong><br><br><strong>Concept:</strong> The world of Camel crayons, reimagined as a 41-second film.<br><strong>What we made:</strong> The whole film, as an independent concept without a commission from the brand: the idea, the design of its world, every generated shot and the final edit.",
     sources: [{ type: "vimeo", src: "https://player.vimeo.com/video/1208876567" }],
   },
   {
     id: "work-tata-sampann",
     slug: "tata-sampann",
     published: { uploadDate: "2026-07-18T11:28:54+05:30", seconds: 4 },
+    seo: {
+      title: "Tata Sampann | Ad Film | Synkyn Studios",
+      description: "Two short films and a still made by Synkyn Studios for the product window of a Tata Sampann dal commercial.",
+    },
     title: "Tata Sampann",
     logo: "https://www.tataconsumer.com/brands/foods/tata-sampann/cfa-details/images/tata%20sampan%20logo%20png.png",
     category: "Ad Film",
     tag: "Film",
     thumbnail: "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/For%20Album/Tata%20Cover%20for%20web.png?updatedAt=1783526676609",
-    description: "<strong>Tata Sampann – Dal Product Window</strong><br><br><strong>Brand:</strong> Tata Sampann<br><strong>Crafted through:</strong> Product-focused visual storytelling<br><strong>Focus:</strong> Texture, richness and the everyday appeal of premium dals.",
+    description: "<strong>Dal product window</strong><br><br><strong>Brand:</strong> Tata Sampann<br><strong>What we made:</strong> Two short films and one still for the product window of a Tata Sampann dal commercial: the passage of the ad in which the dal itself is shown in close view and the claim about it is made.<br><strong>Focus:</strong> The texture of the unpolished grain, the richness of its colour, and the everyday appeal of a premium dal.",
     sources: [
       { type: "vimeo", src: "https://player.vimeo.com/video/1211044048" },
       { type: "image", src: "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/For%20Album/pw%20dal%202.png?updatedAt=1783526325276" },
@@ -88,12 +98,16 @@ export const WORKS: Work[] = [
     id: "work-red-bus",
     slug: "redbus",
     published: { uploadDate: "2026-07-08T12:07:41+05:30", seconds: 20 },
+    seo: {
+      title: "RedBus | AI VFX | Synkyn Studios",
+      description: "Generative cleanup, frame refinement and photorealistic enhancement by Synkyn Studios on four clips of live-action footage for RedBus.",
+    },
     title: "RedBus",
     logo: "data:image/png;base64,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",
     category: "AI VFX",
     tag: "Film",
     thumbnail: "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/For%20Album/Album%20Covers/redbuss.png?updatedAt=1784389746357",
-    description: "<strong>RedBus – GenAI Cleanups</strong><br><br><strong>Craft:</strong> Generative AI · VFX<br><strong>Focus:</strong> Seamless cleanups, frame refinement and photorealistic visual enhancement.",
+    description: "<strong>Generative cleanup</strong><br><br><strong>Craft:</strong> Generative visual effects on live-action footage<br><strong>What we made:</strong> Cleanup and refinement on four clips of live-action footage for RedBus. We removed what did not belong in the frame, refined the frames that needed it, and matched each correction to the footage around it, so that the finished shots read as they were filmed.<br><strong>Focus:</strong> Seamless cleanup, frame refinement and photorealistic enhancement.",
     sources: [
       { type: "vimeo", src: "https://player.vimeo.com/video/1208148385" },
       { type: "vimeo", src: "https://player.vimeo.com/video/1208148389" },
@@ -105,13 +119,17 @@ export const WORKS: Work[] = [
     id: "work-tata-sampann-haldi",
     slug: "tata-sampann-haldi",
     published: { uploadDate: "2026-10-13T08:37:17+05:30", seconds: 20 },
+    seo: {
+      title: "Tata Sampann Haldi | Ad Film | Synkyn Studios",
+      description: "A 20-second commercial by Synkyn Studios for Tata Sampann turmeric powder with natural oils.",
+    },
     title: "Tata Sampann Haldi",
     logo: "https://www.tataconsumer.com/brands/foods/tata-sampann/cfa-details/images/tata%20sampan%20logo%20png.png",
     category: "Ad Film",
     tag: "Film",
     ratio: "16:9",
     thumbnail: "https://ik.imagekit.io/mkzeqs9lt/13-10-26/haldi%20thumbnail.png?updatedAt=1791894471499",
-    description: "<strong>Tata Sampann – Haldi</strong><br><br><strong>Brand:</strong> Tata Sampann<br><strong>Product:</strong> Turmeric Powder with natural oils<br><strong>Line:</strong> “Har baar, har mausam, Sunehri haldi.”",
+    description: "<strong>Commercial for Tata Sampann Haldi</strong><br><br><strong>Brand:</strong> Tata Sampann<br><strong>Product:</strong> Turmeric powder with natural oils<br><strong>What we made:</strong> A 20-second commercial for the turmeric powder, shown here with a second film from the same set. Both are built around the golden colour of the turmeric, which the line names.<br><strong>Line:</strong> “Har baar, har mausam, Sunehri haldi.”",
     sources: [
       { type: "vimeo", src: "https://player.vimeo.com/video/1235394944" },
       { type: "vimeo", src: "https://player.vimeo.com/video/1235396466" },
@@ -122,12 +140,12 @@ export const WORKS: Work[] = [
     id: "work-418",
     slug: "418-the-last-warning",
     published: { uploadDate: "2026-10-04T22:37:08-07:00", seconds: 211 },
-    title: "#418 – The Last Warning",
+    title: "#418: The Last Warning",
     category: "Film / Trailer",
     tag: "YouTube",
     ratio: "16:9",
     thumbnail: "/images/works/418.avif",
-    description: "<strong>#418 – Official Trailer (Hindi)</strong><br><br><strong>Presented by:</strong> Prashanth Neel<br><strong>Written &amp; directed by:</strong> Kirtan Nadagouda<br><strong>Production:</strong> Mythri Movie Makers<br><strong>In cinemas:</strong> 23 October 2026",
+    description: "<strong>#418: Official Trailer (Hindi)</strong><br><br><strong>Presented by:</strong> Prashanth Neel<br><strong>Written &amp; directed by:</strong> Kirtan Nadagouda<br><strong>Production:</strong> Mythri Movie Makers<br><strong>In cinemas:</strong> 23 October 2026",
     sources: [{ type: "youtube", src: "https://youtu.be/SoTw56f1-OA" }],
   },
   {
