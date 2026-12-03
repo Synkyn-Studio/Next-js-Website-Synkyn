@@ -27,6 +27,8 @@ export interface Work {
   logo?: string;
   /** URL slug of the project's own page (/work/<slug>); only set for verified films Synkyn worked on. */
   slug?: string;
+  /** Opens the Library as the large lead tile (components/library/plan.ts); the rest keep their order. */
+  feature?: boolean;
   /** Independent concept work, not commissioned by the brand shown. Labelled as such wherever it appears. */
   spec?: boolean;
   /** Title and description for the project page's <title>, search snippet and link previews. */
@@ -36,8 +38,9 @@ export interface Work {
 }
 
 /**
- * Every Library work, in page order. The first GRID_SIZE published works fill
- * the bento grid; the rest go in the row of 16:9 videos under it.
+ * Every Library work, in page order. The grid lays them out in bands
+ * (components/library/plan.ts); set ratio "9:16" on a vertical film and it
+ * joins a reel row of verticals.
  */
 export const WORKS: Work[] = [
   {
@@ -135,10 +138,10 @@ export const WORKS: Work[] = [
       { type: "vimeo", src: "https://player.vimeo.com/video/1235396466" },
     ],
   },
-  // Cards 7 onward sit in the row of 16:9 videos under the grid (see GRID_SIZE).
   {
     id: "work-418",
     slug: "418-the-last-warning",
+    feature: true,
     published: { uploadDate: "2026-10-04T22:37:08-07:00", seconds: 211 },
     title: "#418: The Last Warning",
     category: "Film / Trailer",
@@ -165,11 +168,8 @@ export const WORKS: Work[] = [
 /** A work is only shown once it has a title and at least one real source (no empty placeholder cards). */
 export const isPublished = (w: Work) => !!w.title.trim() && w.sources.some((src) => !!src.src);
 
-/** Every card on the Library page: the bento grid, then the row under it. */
+/** Every card on the Library page, in order. */
 export const ALL_WORKS: Work[] = WORKS.filter(isPublished);
-
-/** The bento grid's layout is balanced for this many tiles. */
-export const GRID_SIZE = 6;
 
 export function getYouTubeId(url: string) {
   const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|v\/))([A-Za-z0-9_-]{11})/);

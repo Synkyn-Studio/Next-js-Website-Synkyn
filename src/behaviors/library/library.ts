@@ -31,8 +31,14 @@ export function libraryWorks(scope: Scope) {
   let lastFocused: Element | null = null;
   let activeVimeoPlayers: any[] = [];
 
-  /* ---------- Cards: open + hover preview ---------- */
-  document.querySelectorAll<HTMLElement>("#bento-grid-container .bento-item, #bento-row-3 .bento-item").forEach((el) => {
+  /* ---------- Cards: open + hover preview ----------
+     The filters re-render the grid, so cards are wired as they appear: once
+     now, then again whenever the grid's children change. Each card is wired
+     once (WeakSet); a removed card takes its listeners with it. */
+  const wired = new WeakSet<HTMLElement>();
+  const wireCards = () => document.querySelectorAll<HTMLElement>("#bento-grid-container .bento-item").forEach((el) => {
+    if (wired.has(el)) return;
+    wired.add(el);
     const work = ALL_WORKS.find((w) => w.id === el.dataset.id);
     // A card whose media has not been filled in yet stays inert.
     if (!work || !work.sources.some((s) => s.src)) return;
@@ -106,6 +112,9 @@ export function libraryWorks(scope: Scope) {
       }
     });
   });
+  wireCards();
+  const gridEl = document.getElementById("bento-grid-container");
+  if (gridEl) scope.observe(new MutationObserver(wireCards)).observe(gridEl, { childList: true, subtree: true });
 
   /* ---------- Modal ---------- */
   const mediaObserver = scope.observe(new IntersectionObserver((entries) => {

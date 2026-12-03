@@ -1,13 +1,14 @@
 /*
-  Library bento card — the markup library.html built at runtime in
-  createBentoItem(). Click / keyboard / hover-preview behaviour is attached by
+  Library card. Its size comes from the grid planner (plan.ts); click,
+  keyboard and hover-preview behaviour are attached by
   behaviors/library/library.ts using the card's data-id.
 */
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import SafeImg from "@/components/ui/SafeImg";
 import { getYouTubeId, getYouTubeThumbnail, type Work } from "@/data/works";
 import { IK_CARD, ikImage } from "@/lib/imagekit";
+import type { TileSize } from "./plan";
 
 const FILL_STYLE = { objectFit: "cover", objectPosition: "center", display: "block" } as const;
 const INSTAGRAM_FALLBACK = "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/skorman_web.png";
@@ -44,20 +45,33 @@ function media(work: Work): { badge: string; node: ReactNode } {
   }
 }
 
-export default function WorkCard({ work }: { work: Work }) {
-  const ar = (work.ratio || "16:9") === "9:16" ? "portrait" : "landscape";
+/** The first bold line of the description, e.g. "Dragon Glimpse (Telugu)". */
+function subtitle(work: Work) {
+  const m = work.description.match(/<strong>([^<]+)<\/strong>/);
+  return m ? m[1].replace(/&amp;/g, "&").trim() : "";
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+export default function WorkCard({ work, size, index, total, order = 0 }: { work: Work; size: TileSize; index: number; total: number; order?: number }) {
+  // Stagger for the fade-in when a filter changes (works.css).
+  const style = { "--i": order } as CSSProperties;
   const { badge, node } = media(work);
   const label = work.sources.length > 1 ? `${badge} (1/${work.sources.length})` : badge;
-  const className = `relative bg-white dark:bg-background-8 group bento-item bento-ar--${ar}`;
+  // Large tiles carry the subtitle as well as the title.
+  const sub = size === "big" || size === "half" || size === "full" ? subtitle(work) : "";
+  const className = `group bento-item lib-tile lib-tile--${size}`;
   const inner = (
     <>
       {node}
-      <span className="bento-item__badge absolute top-3 left-3 z-20 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full" style={{ background: "rgba(0,0,0,0.72)", color: "#fff" }}>
-        {label}
-      </span>
-      <div className="bento-item__overlay absolute inset-0 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 z-10 flex flex-col justify-end p-4 md:p-6">
-        <p className="text-[#ffd84d] uppercase text-[10px] md:text-xs tracking-wider font-bold mb-1 drop-shadow-md">{work.category}</p>
-        <h3 className="text-white text-base md:text-xl font-bold drop-shadow-md leading-tight">{work.title}</h3>
+      <span className="bento-item__badge lib-tile__badge">{label}</span>
+      <span className="lib-tile__index" aria-hidden="true">{pad(index + 1)} <i>/ {pad(total)}</i></span>
+      <div className="bento-item__overlay lib-tile__overlay">
+        <div className="lib-tile__text">
+          <p className="lib-tile__cat">{work.spec ? `${work.category} · Independent concept` : work.category}</p>
+          <h3 className="lib-tile__title">{work.title}</h3>
+          {sub && sub !== work.title && <p className="lib-tile__sub">{sub}</p>}
+        </div>
       </div>
     </>
   );
@@ -65,13 +79,13 @@ export default function WorkCard({ work }: { work: Work }) {
   // library.ts still opens the quick-view modal on a plain click.
   if (work.slug) {
     return (
-      <a href={`/work/${work.slug}`} className={className} data-id={work.id}>
+      <a href={`/work/${work.slug}`} className={className} data-id={work.id} style={style}>
         {inner}
       </a>
     );
   }
   return (
-    <div className={className} data-id={work.id} role="button" tabIndex={0}>
+    <div className={className} data-id={work.id} style={style} role="button" tabIndex={0} aria-label={work.title}>
       {inner}
     </div>
   );
