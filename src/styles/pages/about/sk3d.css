@@ -12,211 +12,173 @@
             padding: clamp(4rem, 9vw, 7.5rem) 0;
         }
 
-        .sk3d-core-grid {
+        /*
+          Editorial spread: heading column on the left (held in view while the
+          parts are read), the three numbered parts on the right.
+        */
+        .sk3d-story {
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: clamp(2rem, 5vw, 5rem);
-            align-items: center;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            gap: clamp(2.5rem, 7vw, 7rem);
+            align-items: start;
         }
 
         .sk3d-eyebrow {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
             font-size: 0.72rem;
-            letter-spacing: 0.22em;
+            letter-spacing: 0.24em;
             text-transform: uppercase;
             color: #f2c200;
             font-weight: 600;
-            margin-bottom: 1rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .sk3d-eyebrow::before {
+            content: "";
+            width: 1.75rem;
+            height: 1px;
+            background: currentColor;
+            opacity: 0.7;
         }
 
         .sk3d-core-title {
-            font-size: clamp(1.9rem, 4vw, 3rem);
+            font-size: clamp(2.1rem, 4.4vw, 3.6rem);
             font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.08;
+            letter-spacing: -0.035em;
+            line-height: 1.05;
             color: #fff;
-            margin: 0 0 1.25rem;
+            margin: 0;
         }
 
         .sk3d-core-title span {
-            background: linear-gradient(135deg, #fff 28%, #f2c200 100%);
+            background: linear-gradient(120deg, #fff3c4 0%, #ffd23f 45%, #f2a900 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .sk3d-core-lead {
-            color: rgba(255, 255, 255, 0.7);
-            font-size: clamp(1.1rem, 1.8vw, 1.3rem);
-            line-height: 1.8;
-            max-width: 40rem;
-            margin: 0 0 1.25rem;
+        .sk3d-story__rule {
+            display: block;
+            width: 3.5rem;
+            height: 2px;
+            margin-top: clamp(1.5rem, 2.6vw, 2.25rem);
+            border-radius: 2px;
+            background: linear-gradient(90deg, #ffd84d, rgba(242, 194, 0, 0));
         }
 
-        .sk3d-core-lead:last-child {
-            margin-bottom: 0;
+        .sk3d-story__parts {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            counter-reset: none;
         }
 
-        /*
-          Reading rhythm: the first paragraph is the lead (larger, brighter);
-          the rest are quieter body copy with a touch more air between them.
-        */
-        .sk3d-core-title + .sk3d-core-lead {
-            color: rgba(255, 255, 255, 0.84);
-            font-size: clamp(1.12rem, 1.55vw, 1.32rem);
+        .sk3d-part {
+            display: grid;
+            grid-template-columns: clamp(7rem, 11vw, 9.5rem) minmax(0, 1fr);
+            gap: clamp(1rem, 2.4vw, 2.25rem);
+            padding: clamp(1.75rem, 3vw, 2.5rem) 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sk3d-part:first-child {
+            padding-top: 0;
+            border-top: 0;
+        }
+
+        .sk3d-part:last-child {
+            padding-bottom: 0;
+        }
+
+        .sk3d-part__meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            padding-top: 0.35rem;
+        }
+
+        .sk3d-part__num {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            color: #f2c200;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sk3d-part__label {
+            margin: 0;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            line-height: 1.5;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .sk3d-part__body {
+            margin: 0;
+            max-width: 38rem;
+            color: rgba(255, 255, 255, 0.66);
+            font-size: clamp(1rem, 1.15vw, 1.08rem);
+            line-height: 1.85;
+            text-wrap: pretty;
+        }
+
+        .sk3d-part__body--lead {
+            color: rgba(255, 255, 255, 0.86);
+            font-size: clamp(1.1rem, 1.45vw, 1.28rem);
             line-height: 1.7;
             letter-spacing: -0.005em;
-            margin-bottom: 1.75rem;
         }
 
-        .sk3d-core-lead + .sk3d-core-lead {
-            color: rgba(255, 255, 255, 0.62);
-            font-size: clamp(1rem, 1.2vw, 1.08rem);
-            line-height: 1.8;
-            margin-bottom: 1.4rem;
-        }
-
-        .sk3d-core-lead + .sk3d-core-lead:last-child {
-            margin-bottom: 0;
-        }
-
-
-        .sk3d-core-lead strong {
+        .sk3d-part__body strong {
             color: #fff;
             font-weight: 600;
         }
 
-        .sk3d-core-lead em {
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        .sk3d-accent {
-            background: linear-gradient(135deg, #ffd84d 0%, #f2c200 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 700;
-        }
-
-        /* stage + logo */
-        .sk3d-stage {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: clamp(280px, 34vw, 420px);
-        }
-
-        .sk3d-stage__glow {
-            position: absolute;
-            width: 70%;
-            aspect-ratio: 1/1;
-            border-radius: 50%;
-            background: radial-gradient(circle,
-                    rgba(242, 196, 0, 0.22),
-                    transparent 66%);
-            filter: blur(46px);
-            pointer-events: none;
-            animation: sk3dGlowPulse 7s ease-in-out infinite;
-        }
-
-        @keyframes sk3dGlowPulse {
-
-            0%,
-            100% {
-                transform: scale(1);
-                opacity: 0.85;
-            }
-
-            50% {
-                transform: scale(1.08);
-                opacity: 1;
-            }
-        }
-
-        .sk3d-logo-plate {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: clamp(336px, 42vw, 504px);
-            aspect-ratio: 1 / 1;
-            padding: clamp(2rem, 4vw, 3rem);
-            transition: transform 0.4s ease;
-        }
-
-        .sk3d-logo-plate:hover {
-            transform: translateY(-6px);
-        }
-
-        .sk3d-logo-plate img {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            height: auto;
-            max-height: 100%;
-            object-fit: contain;
-            animation: sk3dLogoFloat 6s ease-in-out infinite;
-        }
-
-        @keyframes sk3dLogoFloat {
-
-            0%,
-            100% {
-                transform: translateY(-5px);
-            }
-
-            50% {
-                transform: translateY(5px);
-            }
-        }
-
-        .sk3d-stage__label {
-            position: absolute;
-            bottom: 0.25rem;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 0.68rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.32);
-        }
-
-        /* Side by side: the emblem stays beside the copy while it is read. */
-        @media (min-width: 901px) {
-            .sk3d-core-grid {
-                align-items: start;
-            }
-
-            .sk3d-stage {
+        /* Side by side: the heading stays beside the parts while they are read. */
+        @media (min-width: 1024px) {
+            .sk3d-story__head {
                 position: sticky;
-                top: max(6rem, calc(50vh - clamp(168px, 21vw, 252px)));
+                top: max(7rem, 22vh);
             }
         }
 
-        @media (max-width: 900px) {
-            .sk3d-core-grid {
+        @media (max-width: 1023px) {
+            .sk3d-story {
                 grid-template-columns: 1fr;
-            }
-
-            .sk3d-stage {
-                order: -1;
-            }
-
-            .sk3d-core-lead {
-                max-width: none;
+                gap: clamp(2rem, 6vw, 3rem);
             }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-
-            .sk3d-logo-plate img,
-            .sk3d-stage__glow {
-                animation: none !important;
+        /*
+          The theme forces h2/h3 sizes on small screens with !important; this
+          section keeps its own scale (a display heading, small-caps labels).
+        */
+        @media (max-width: 768px) {
+            .sk3d-core-section .sk3d-core-title {
+                font-size: clamp(1.85rem, 7.6vw, 2.6rem) !important;
+                line-height: 1.08;
             }
 
-            .sk3d-logo-plate {
-                transition: none !important;
+            .sk3d-core-section .sk3d-part__label {
+                font-size: 0.74rem !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sk3d-part {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .sk3d-part__meta {
+                flex-direction: row;
+                align-items: baseline;
+                gap: 0.75rem;
+                padding-top: 0;
             }
         }
 

@@ -25,14 +25,18 @@ export interface Work {
    * the Library modal and on the project page; leave it out and nothing shows.
    */
   logo?: string;
-  /** URL slug of the project's own page (/work/<slug>); only set for verified, Synkyn-hosted films. */
+  /** URL slug of the project's own page (/work/<slug>); only set for verified films Synkyn worked on. */
   slug?: string;
   /** Independent concept work, not commissioned by the brand shown. Labelled as such wherever it appears. */
   spec?: boolean;
-  /** For Vimeo-hosted films: publish date and length (from Vimeo), used for VideoObject structured data. */
+  /** Publish date and length (from Vimeo or YouTube), used for VideoObject structured data. */
   published?: { uploadDate: string; seconds: number };
 }
 
+/**
+ * Every Library work, in page order. The first GRID_SIZE published works fill
+ * the bento grid; the rest go in the row of 16:9 videos under it.
+ */
 export const WORKS: Work[] = [
   {
     id: "work-dragon",
@@ -113,11 +117,11 @@ export const WORKS: Work[] = [
       { type: "vimeo", src: "https://player.vimeo.com/video/1235396466" },
     ],
   },
-];
-
-export const WORKS_ROW: Work[] = [
+  // Cards 7 onward sit in the row of 16:9 videos under the grid (see GRID_SIZE).
   {
     id: "work-418",
+    slug: "418-the-last-warning",
+    published: { uploadDate: "2026-10-04T22:37:08-07:00", seconds: 211 },
     title: "#418 – The Last Warning",
     category: "Film / Trailer",
     tag: "YouTube",
@@ -126,13 +130,28 @@ export const WORKS_ROW: Work[] = [
     description: "<strong>#418 – Official Trailer (Hindi)</strong><br><br><strong>Presented by:</strong> Prashanth Neel<br><strong>Written &amp; directed by:</strong> Kirtan Nadagouda<br><strong>Production:</strong> Mythri Movie Makers<br><strong>In cinemas:</strong> 23 October 2026",
     sources: [{ type: "youtube", src: "https://youtu.be/SoTw56f1-OA" }],
   },
+  {
+    id: "work-head",
+    slug: "head",
+    published: { uploadDate: "2026-12-02T08:32:08", seconds: 62 },
+    title: "HEAD",
+    category: "Ad Film",
+    tag: "Film",
+    ratio: "16:9",
+    thumbnail: "/images/works/head-master-cut.webp",
+    description: "<strong>HEAD – Master Cut</strong><br><br><strong>Brand:</strong> HEAD",
+    sources: [{ type: "vimeo", src: "https://player.vimeo.com/video/1252030513" }],
+  },
 ];
 
 /** A work is only shown once it has a title and at least one real source (no empty placeholder cards). */
 export const isPublished = (w: Work) => !!w.title.trim() && w.sources.some((src) => !!src.src);
 
 /** Every card on the Library page: the bento grid, then the row under it. */
-export const ALL_WORKS: Work[] = [...WORKS, ...WORKS_ROW].filter(isPublished);
+export const ALL_WORKS: Work[] = WORKS.filter(isPublished);
+
+/** The bento grid's layout is balanced for this many tiles. */
+export const GRID_SIZE = 6;
 
 export function getYouTubeId(url: string) {
   const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|v\/))([A-Za-z0-9_-]{11})/);

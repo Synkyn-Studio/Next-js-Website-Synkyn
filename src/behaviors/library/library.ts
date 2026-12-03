@@ -34,7 +34,7 @@ export function libraryWorks(scope: Scope) {
   /* ---------- Cards: open + hover preview ---------- */
   document.querySelectorAll<HTMLElement>("#bento-grid-container .bento-item, #bento-row-3 .bento-item").forEach((el) => {
     const work = ALL_WORKS.find((w) => w.id === el.dataset.id);
-    // A card whose media has not been filled in yet (WORKS_ROW) stays inert.
+    // A card whose media has not been filled in yet stays inert.
     if (!work || !work.sources.some((s) => s.src)) return;
     // Cards for films with their own page are links: a plain click opens the
     // quick-view modal; Ctrl/Cmd/Shift/middle-click keep their link behaviour.

@@ -88,7 +88,7 @@ html.lenis-scrolling .hero-video-bg,
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
+    cursor: var(--sk-hand, pointer);
     z-index: 9000;
     opacity: 0;
     visibility: hidden;

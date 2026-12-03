@@ -28,9 +28,11 @@ export function generateStaticParams() {
 }
 
 const bySlug = (slug: string) => PROJECT_WORKS.find((w) => w.slug === slug);
-const plain = (html: string) => html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const plain = (html: string) => html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" })[e as string] ?? "").replace(/\s+/g, " ").trim();
 const summary = (w: Work) => {
-  const text = plain(w.description);
+  let text = plain(w.description);
+  // A one-line credit is too thin for search snippets: say what and who, nothing invented.
+  if (text.length < 80) text = `${text} · ${w.spec ? "Independent concept" : w.category} by ${SITE_NAME}.`;
   if (text.length <= 158) return text;
   const cut = text.slice(0, 157);
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
@@ -71,6 +73,22 @@ function Media({ src, title, ratio, primary }: { src: WorkSource; title: string;
       </div>
     );
   }
+  if (src.type === "youtube") {
+    const id = getYouTubeId(src.src);
+    if (!id) return null;
+    return (
+      <div className={`work-media${portrait ? " work-media--portrait" : ""}`}>
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1`}
+          title={title}
+          loading={primary ? "eager" : "lazy"}
+          referrerPolicy="strict-origin-when-cross-origin"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+        />
+      </div>
+    );
+  }
   if (src.type === "image") {
     return (
       <div className="work-media work-media--image">
@@ -88,17 +106,21 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   preconnect("https://player.vimeo.com");
   preconnect("https://i.vimeocdn.com", { crossOrigin: "anonymous" });
   preconnect("https://f.vimeocdn.com", { crossOrigin: "anonymous" });
+  if (w.sources.some((s) => s.type === "youtube")) preconnect("https://www.youtube-nocookie.com");
 
   const ratio = w.ratio === "9:16" ? "9:16" : "16:9";
-  const media = w.sources.filter((s) => s.src && (s.type === "vimeo" || s.type === "image"));
+  const media = w.sources.filter((s) => s.src && (s.type === "vimeo" || s.type === "youtube" || s.type === "image"));
   // "More work": the other project pages first, then Library films, four in all.
   const others = [
     ...PROJECT_WORKS.filter((o) => o.slug !== w.slug),
     ...ALL_WORKS.filter((o) => !o.slug),
   ].slice(0, 4);
-  const firstVimeo = w.sources.find((s) => s.type === "vimeo" && s.src);
+  const firstVideo = w.sources.find((s) => (s.type === "vimeo" || s.type === "youtube") && s.src);
+  const embedUrl = !firstVideo ? null
+    : firstVideo.type === "vimeo" ? `https://player.vimeo.com/video/${getVimeoId(firstVideo.src)}`
+    : getYouTubeId(firstVideo.src) ? `https://www.youtube.com/embed/${getYouTubeId(firstVideo.src)}` : null;
 
-  const videoLd = firstVimeo && w.published ? {
+  const videoLd = embedUrl && w.published ? {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     "@id": `${pageUrl(w)}#video`,
@@ -107,7 +129,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
     thumbnailUrl: ikImage(w.thumbnail || "", 1280),
     uploadDate: w.published.uploadDate,
     duration: `PT${w.published.seconds}S`,
-    embedUrl: `https://player.vimeo.com/video/${getVimeoId(firstVimeo.src)}`,
+    embedUrl,
     url: pageUrl(w),
     publisher: { "@id": "https://www.synkynstudios.com/#organization" },
   } : null;

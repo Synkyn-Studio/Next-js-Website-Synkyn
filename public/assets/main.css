@@ -1111,7 +1111,7 @@ body {
     }
 
     .btn {
-        cursor: pointer;
+        cursor: var(--sk-hand, pointer);
         border-style: var(--tw-border-style);
         text-align: center;
         --tw-font-weight: var(--font-weight-normal);
@@ -4733,7 +4733,7 @@ html:not(.dark) .header-two.header-home:not(.header-two-scroll) nav a[aria-curre
     color: #e8f5ff;
     letter-spacing: .08em;
     text-transform: uppercase;
-    cursor: pointer;
+    cursor: var(--sk-hand, pointer);
     background: #ffffff0f;
     border: 1px solid #fff3;
     border-radius: 999px;

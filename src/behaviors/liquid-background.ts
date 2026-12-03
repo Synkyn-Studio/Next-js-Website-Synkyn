@@ -10,13 +10,15 @@
   biased so most of the screen stays dark and the colour runs in veins.
 
   Kept cheap: it renders at a fraction of screen resolution (the image is
-  soft, so upscaling is invisible), at ~30fps, and stops while the tab is
-  hidden. The pointer gently pushes the flow; scrolling drifts the field, so
+  soft, so upscaling is invisible), at a steady 30fps, and stops while the tab
+  is hidden. It keeps flowing while the page scrolls (holding the frame and
+  then catching up read as a freeze and a jump). The pointer gently pushes the flow; scrolling drifts the field, so
   it moves with the page like a far-off layer. Reduced motion: one still
-  frame. No WebGL: the CSS gradient fallback on .liquid-bg stays.
+  frame. It never gives up on itself: a struggling GPU gets a lower render
+  resolution (same look, softer), and a lost WebGL context is rebuilt. Only a
+  browser with no WebGL at all shows the CSS gradient on .liquid-bg.
 */
 
-import { isLiteDevice } from "@/lib/runtime/device";
 import type { Scope } from "@/lib/runtime/scope";
 
 const VERT = `
@@ -109,43 +111,50 @@ export function liquidBackground(scope: Scope) {
     scope.add(() => root.classList.remove("is-off"));
     return;
   }
-  /*
-    Weak device (lite mode) or no WebGL: no shader at all. The layer keeps its
-    static gold gradient (liquid.css), so the first section still has its look.
-  */
-  const lite = isLiteDevice();
-  const gl = lite ? null : canvas.getContext("webgl", { antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: "low-power" });
+  const opts: WebGLContextAttributes = { antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: "low-power" };
+  const gl = (canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts)) as WebGLRenderingContext | null;
   if (!gl) return;
 
-  const compile = (type: number, src: string) => {
-    const sh = gl.createShader(type)!;
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh) || "shader");
-    return sh;
+  let uRes: WebGLUniformLocation | null = null;
+  let uTime: WebGLUniformLocation | null = null;
+  let uMouse: WebGLUniformLocation | null = null;
+  let uScroll: WebGLUniformLocation | null = null;
+  /** Builds the program and quad; run again after a lost context is restored. */
+  const setup = () => {
+    const compile = (type: number, src: string) => {
+      const sh = gl.createShader(type)!;
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      return sh;
+    };
+    const prog = gl.createProgram()!;
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, LIQUID_FRAG));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, "aPos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    uRes = gl.getUniformLocation(prog, "uRes");
+    uTime = gl.getUniformLocation(prog, "uTime");
+    uMouse = gl.getUniformLocation(prog, "uMouse");
+    uScroll = gl.getUniformLocation(prog, "uScroll");
+    return true;
   };
-  const prog = gl.createProgram()!;
-  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, LIQUID_FRAG));
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-  gl.useProgram(prog);
-
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const aPos = gl.getAttribLocation(prog, "aPos");
-  gl.enableVertexAttribArray(aPos);
-  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-  const uRes = gl.getUniformLocation(prog, "uRes");
-  const uTime = gl.getUniformLocation(prog, "uTime");
-  const uMouse = gl.getUniformLocation(prog, "uMouse");
-  const uScroll = gl.getUniformLocation(prog, "uScroll");
+  if (!setup()) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Lowered step by step if this GPU struggles (see the self-check below); never switched off.
+  const QUALITY_STEPS = [1, 0.6, 0.4];
+  let qualityStep = 0;
+  let quality = 1;
   const resize = () => {
     // Well under CSS resolution: the image is all soft gradients, so it upscales invisibly.
-    const scale = window.innerWidth < 768 ? 0.28 : 0.4;
+    const scale = (window.innerWidth < 768 ? 0.28 : 0.4) * quality;
     const w = Math.max(2, Math.round(window.innerWidth * scale));
     const h = Math.max(2, Math.round(window.innerHeight * scale));
     if (canvas.width !== w || canvas.height !== h) {
@@ -154,6 +163,7 @@ export function liquidBackground(scope: Scope) {
       gl.viewport(0, 0, w, h);
     }
     gl.uniform2f(uRes, w, h);
+    canvas.dataset.quality = String(quality);
   };
 
   // Pointer and scroll are eased, so the flow never jumps.
@@ -164,16 +174,8 @@ export function liquidBackground(scope: Scope) {
     mouse.tx = e.clientX / window.innerWidth;
     mouse.ty = 1 - e.clientY / window.innerHeight;
   }, { passive: true });
-  /*
-    While the page is actively scrolling the flow holds its last frame: the
-    GPU goes to scrolling, which is where a dropped frame is felt. It resumes
-    ~180ms after the last scroll event; a slow flow pausing that briefly is
-    not noticeable. (The section cut-off still tracks scroll: that is CSS.)
-  */
-  let scrollingUntil = 0;
   const readScroll = () => {
     scrollTarget = (window.scrollY / Math.max(1, window.innerHeight)) * 0.22;
-    scrollingUntil = performance.now() + 180;
   };
   scope.on(window, "scroll", readScroll, { passive: true });
   readScroll();
@@ -249,23 +251,30 @@ export function liquidBackground(scope: Scope) {
     if (!shown) { shown = true; root.classList.add("is-live"); }
   };
   /*
-    Self-check: if, over the first ~1.2s of drawing, frames are arriving well
-    below the target rate, this GPU is struggling; stop the shader and fall
-    back to the static gradient rather than drag the whole page down.
+    Self-check, once the page has loaded and settled (load-time script work
+    slows every frame and says nothing about the GPU): if frames arrive well
+    below the display rate for ~2s, step the shader's resolution down (60%,
+    then 40%) and measure again. The flow itself is never switched off.
   */
-  let probeStart = 0, probeFrames = 0, probing = true;
-  const fallBack = () => { stop(); root.classList.remove("is-live"); };
+  let probeStart = 0, probeFrames = 0, probing = false;
+  const startProbe = () => { probeStart = 0; probeFrames = 0; probing = true; };
+  if (document.readyState === "complete") scope.timeout(startProbe, 1500);
+  else scope.on(window, "load", () => scope.timeout(startProbe, 1500), { once: true });
   const frame = (now: number) => {
     if (!running) return;
     if (probing && !document.hidden) {
       if (!probeStart) probeStart = now;
       probeFrames++;
-      if (now - probeStart > 1200) {
+      if (now - probeStart > 2000) {
         probing = false;
-        if (probeFrames / ((now - probeStart) / 1000) < 24) { fallBack(); return; }
+        if (probeFrames / ((now - probeStart) / 1000) < 28) {
+          // Softer, never off: step the render resolution down and measure again.
+          if (qualityStep < QUALITY_STEPS.length - 1) { quality = QUALITY_STEPS[++qualityStep]; resize(); startProbe(); }
+        }
       }
     }
-    if (now - last >= 40 && now > scrollingUntil) { last = now; draw(now); } // ~25fps is plenty for a slow flow
+    // A steady 30fps: every 2nd frame at 60Hz, every 4th at 120Hz (a 40ms gate gave an uneven ~20fps).
+    if (now - last >= 29) { last = now; draw(now); }
     scope.raf(frame);
   };
   function play() {
@@ -278,7 +287,15 @@ export function liquidBackground(scope: Scope) {
   resize();
   scope.on(window, "resize", () => { resize(); if (reduceMotion) draw(performance.now()); }, { passive: true });
   scope.on(document, "visibilitychange", () => (document.hidden ? stop() : play()));
-  scope.on(canvas, "webglcontextlost", (e: Event) => { e.preventDefault(); stop(); root.classList.remove("is-live"); });
+  // A lost context (GPU reset, sleep, driver update) is rebuilt and the flow carries on.
+  scope.on(canvas, "webglcontextlost", (e: Event) => { e.preventDefault(); stop(); });
+  scope.on(canvas, "webglcontextrestored", () => {
+    if (!setup()) return;
+    canvas.width = 0; // force resize() to set the viewport again
+    resize();
+    draw(performance.now());
+    play();
+  });
   scope.add(() => {
     stop();
     root.classList.remove("is-live", "is-hero", "is-gone");

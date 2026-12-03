@@ -62,14 +62,19 @@ function ExploreCard({ href, title, subtitle, icon }: { href: string; title: str
 }
 
 /** "What's new" featured card (blurred media fill + frosted caption bar). */
-function WhatsNewCard({ href, title, subtitle, media }: { href: string; title: string; subtitle: string; media: ReactNode }) {
+/** `clear`: a lighter shade over the image, for a dark picture that should stay legible (the #418 card). */
+function WhatsNewCard({ href, title, subtitle, media, clear = false }: { href: string; title: string; subtitle: string; media: ReactNode; clear?: boolean }) {
   return (
     <div className="flex-1 flex flex-col">
       <p className={COLUMN_TITLE}>What’s new</p>
       <Link href={href} className="group relative block flex-1 w-full overflow-hidden rounded-[24px] border border-stroke-1 dark:border-white/10 cursor-pointer shadow-md hover:shadow-xl transition-shadow duration-300 min-h-[220px] bg-[#1a1a1a] isolate" style={{ transform: "translateZ(0)", maskImage: "radial-gradient(white, black)", WebkitMaskImage: "-webkit-radial-gradient(white, black)" }}>
         <div className="absolute inset-0 h-full w-full overflow-hidden rounded-[24px] z-0">
           {media}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20 rounded-[24px]" />
+          {clear ? (
+            <div className="absolute inset-0 rounded-[24px]" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 50%, transparent 100%)" }} />
+          ) : (
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20 rounded-[24px]" />
+          )}
         </div>
         <div className="absolute inset-x-0 bottom-0 z-10 p-3">
           <div className="flex items-center justify-between bg-black/60 backdrop-blur-md p-2 pl-3 rounded-full border border-white/10 shadow-lg group-hover:bg-black/80 transition-colors">
@@ -226,15 +231,13 @@ export default function DesktopNav() {
             </ul>
           </div>
           <WhatsNewCard
-            href="/library#work-nbk111"
-            title="NBK111 Glimpse"
-            subtitle="#NBK111 Glimpse - Entry of an Era"
+            clear
+            href="/library#work-418"
+            title="#418 - The Last Warning"
+            subtitle="Official Trailer (Hindi) - Mythri Movie Makers"
             media={
-              <picture>
-                {/* 640px is 2x the card; it is shown blurred, so the 1280px originals bought nothing. */}
-                <source srcSet="/images/ns-img-485-640.webp" type="image/webp" />
-                <SafeImg alt="NBK111 Glimpse" className={BLURRED_MEDIA} decoding="async" loading="eager" fetchPriority="low" src="/images/ns-img-485-640.jpg" />
-              </picture>
+              // The Library thumbnail for #418; the link opens its trailer there.
+              <SafeImg alt="#418 - The Last Warning" className={BLURRED_MEDIA.replace(" blur-sm", "")} style={{ filter: "blur(1px)" }} decoding="async" loading="eager" fetchPriority="low" src="/images/works/418.avif" />
             }
           />
         </MegaMenuItem>
