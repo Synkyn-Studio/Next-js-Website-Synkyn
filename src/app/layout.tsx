@@ -35,8 +35,13 @@ export const metadata: Metadata = {
   - theme: main.js applied the saved `color-theme` (default dark) at startup;
     `dark` is now rendered on <html>, a saved "light" is honoured here.
   - loader: index.html always started with html.show-loader.
+  - a reload of Home (no #hash) starts at the top. The loader is the intro to
+    the hero; letting the browser restore a mid-page position under it made the
+    page jump while loading, ran the hero intro off-screen and revealed a page
+    still catching up. Chrome reads the mode stored on the history entry, so it
+    stays "manual" for Home; other pages keep the browser's own restoration.
 */
-const BOOT_SCRIPT = `(function(){var d=document.documentElement;try{if(localStorage.getItem('color-theme')==='light'){d.classList.remove('dark');d.classList.add('light');}}catch(e){}var p=location.pathname;if(p==='/'||p==='/index.html'){d.classList.add('show-loader');d.classList.remove('hide-loader');setTimeout(function(){if(!window.__synkynLoader){d.classList.remove('show-loader','loader-open');d.classList.add('hide-loader');}},5000);}})();`;
+const BOOT_SCRIPT = `(function(){var d=document.documentElement;try{if(localStorage.getItem('color-theme')==='light'){d.classList.remove('dark');d.classList.add('light');}}catch(e){}var p=location.pathname;if(p==='/'||p==='/index.html'){if(!location.hash){try{history.scrollRestoration='manual';var top=function(){if(!location.hash&&d.classList.contains('show-loader'))window.scrollTo(0,0);};top();addEventListener('DOMContentLoaded',top,{once:true});addEventListener('load',top,{once:true});}catch(e){}}d.classList.add('show-loader');d.classList.remove('hide-loader');setTimeout(function(){if(!window.__synkynLoader){d.classList.remove('show-loader','loader-open');d.classList.add('hide-loader');}},5000);}})();`;
 
 /*
   Home's loader markup and CSS arrive in the page body, after the header, so a
