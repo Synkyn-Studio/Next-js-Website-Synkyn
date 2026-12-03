@@ -54,21 +54,6 @@ export const PRINT_PROJECTS: PrintProject[] = [
     ]
   },
   {
-    "id": "project-4",
-    "title": "Visa",
-    "category": "Cards",
-    "description": "Five campaign images for Visa cards. A football stadium's pitch becomes a card at full scale, and a supporter holds a club card beside his shirt. A Gold card lies on tiger stripe. A Platinum card rests on a car's centre console and is held to the camera by a man in a black suit.",
-    "featured": true,
-    "aspectRatio": 2.33,
-    "images": [
-      "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Visa/212221.png?updatedAt=1783514163848",
-      "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Visa/visa1.png?updatedAt=1783525383204",
-      "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Visa/15.png?updatedAt=1783537581123",
-      "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Visa/16.png?updatedAt=1783537581053",
-      "https://ik.imagekit.io/mkzeqs9lt/For-Website-Synkyn/Prints/Visa/visa4.png?updatedAt=1783544356080"
-    ]
-  },
-  {
     "id": "project-5",
     "title": "Comet",
     "category": "Shoes",

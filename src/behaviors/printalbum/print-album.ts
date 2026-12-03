@@ -99,7 +99,16 @@ export function printAlbum(scope: Scope) {
     if (!feats.length) feats = projects.slice(0, 5);
     feats = feats.slice(0, 5);
     featuredGrid.innerHTML = "";
-    feats.forEach((p, i) => featuredGrid.appendChild(makeCard(p, "pf-feat-card " + FEAT_SIZES[i % FEAT_SIZES.length])));
+    // Four featured: two mirrored rows (wide + tall, then tall + wide), each
+    // tile sized by its cover's shape. Five keep the original arrangement.
+    const size = (p: PrintProject, i: number) =>
+      feats.length === 4 ? (p.aspectRatio < 1 ? "s-pair-port" : "s-pair-land") : FEAT_SIZES[i % FEAT_SIZES.length];
+    if (feats.length === 4) {
+      // Order: wide, tall | tall, wide, whatever order the data lists them in.
+      const land = feats.filter((p) => p.aspectRatio >= 1), port = feats.filter((p) => p.aspectRatio < 1);
+      if (land.length === 2 && port.length === 2) feats = [land[0], port[0], port[1], land[1]];
+    }
+    feats.forEach((p, i) => featuredGrid.appendChild(makeCard(p, "pf-feat-card " + size(p, i))));
   };
 
   const renderFilters = () => {
