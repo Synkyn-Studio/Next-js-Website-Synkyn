@@ -124,8 +124,8 @@
 
 @media (min-width: 1024px) {
     /*
-      Visually centred, not just by the box: the outer ~12% of the video is
-      faded almost to nothing, so the picture seems to stop that far inside its
+      Visually centred, not just by the box: the outer ~5% of the video reads as
+      nearly black, so the picture seems to stop that far inside its
       box. The video therefore reaches outward by exactly that share
       (--svc-fade-share), and its visible edge lines up with the copy's edge on
       the rows above and below. It also tucks 2rem (--svc-tuck) in under the
@@ -133,7 +133,7 @@
     */
     .svc-stage {
         --svc-tuck: 2rem;
-        --svc-fade-share: 0.12;
+        --svc-fade-share: 0.05;
         --svc-w: calc((100% + var(--svc-tuck)) / (1 - var(--svc-fade-share)));
         order: 0;
         width: var(--svc-w);
