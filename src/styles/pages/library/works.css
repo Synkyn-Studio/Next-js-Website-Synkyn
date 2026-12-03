@@ -680,7 +680,7 @@
   color: white;
   cursor: var(--sk-hand, pointer);
   z-index: 20;
-  transition: background 0.3s, transform 0.3s;
+  transition: background 0.3s, transform 0.3s, opacity 0.3s ease;
   opacity: 0;
   pointer-events: none;
 }
@@ -702,6 +702,13 @@
     opacity: 1;
     pointer-events: auto;
   }
+}
+
+/* First or last slide: the arrow with nowhere to go fades away. */
+.media-modal__nav-btn.show.is-edge,
+.media-modal__media-wrapper:hover .media-modal__nav-btn.show.is-edge {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 .media-modal__nav-btn:hover {
@@ -1145,7 +1152,8 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
 }
 
-body.modal-open header,
+/* Only the site nav pill: a bare `header` selector also hid the Library heading
+   and filters, so the page jumped when the modal opened and closed. */
 body.modal-open .header-two {
   display: none !important;
 }
