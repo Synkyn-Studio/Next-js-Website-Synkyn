@@ -21,6 +21,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function LibraryGrid() {
   const [active, setActive] = useState("all");
+  // The fade-in plays only after a filter is chosen: on page load the grid is
+  // simply there, with no half-faded first frame.
+  const [filtered, setFiltered] = useState(false);
 
   const filters = useMemo(
     () => FILTERS.map((f) => ({ ...f, count: ALL_WORKS.filter(f.test).length })).filter((f) => f.key === "all" || f.count > 0),
@@ -32,7 +35,7 @@ export default function LibraryGrid() {
 
   return (
     <>
-      <header className="lib-head pf-reveal">
+      <header className="lib-head">
         <div className="lib-head__intro">
           <span className="lib-head__eyebrow">The Library</span>
           <h2 className="lib-head__title">Selected work</h2>
@@ -44,7 +47,7 @@ export default function LibraryGrid() {
               type="button"
               className={`lib-filter${f.key === current.key ? " is-active" : ""}`}
               aria-pressed={f.key === current.key}
-              onClick={() => setActive(f.key)}
+              onClick={() => { setActive(f.key); setFiltered(true); }}
             >
               <span>{f.label}</span>
               <span className="lib-filter__count">{pad(f.count)}</span>
@@ -55,7 +58,7 @@ export default function LibraryGrid() {
       <p className="sr-only" aria-live="polite">{`Showing ${shown.length} of ${TOTAL} titles`}</p>
       <div id="bento-grid-container" className="lib-grid">
         {/* Keyed by filter: a new view fades in rather than reshuffling in place. */}
-        <div key={current.key} className="lib-grid__view">
+        <div key={current.key} className={`lib-grid__view${filtered ? " is-entering" : ""}`}>
           {bands.map((band, b) => (
             <div key={b} className={`lib-band lib-band--${band.kind}${band.side ? ` lib-band--${band.side}` : ""}`}>
               {band.tiles.map((t, j) => (
