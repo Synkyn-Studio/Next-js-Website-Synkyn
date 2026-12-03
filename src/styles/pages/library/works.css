@@ -90,7 +90,7 @@
   }
 }
 
-/* ── Row of three 16:9 videos under the grid (WORKS_ROW) ──
+/* ── Row of three 16:9 videos under the grid (works after GRID_SIZE in data/works.ts) ──
    Same gaps as the grid, and the same gap above it, so it reads as one more
    row of the grid rather than a separate block. */
 #bento-row-3 {
@@ -129,7 +129,7 @@
   border: 1px solid #000000 !important;
   outline: none !important;
   background: #080808;
-  cursor: pointer;
+  cursor: var(--sk-hand, pointer);
   transform: translateZ(0);
   backface-visibility: hidden;
   box-shadow: 0 4px 22px rgba(0, 0, 0, .45);
@@ -327,7 +327,7 @@
   align-items: center;
   justify-content: center;
   color: white;
-  cursor: pointer;
+  cursor: var(--sk-hand, pointer);
   z-index: 20;
   transition: background 0.3s, transform 0.3s;
   opacity: 0;
@@ -578,7 +578,7 @@
   border: 1px solid rgba(255, 255, 255, .25);
   background: rgba(14, 14, 14, .82);
   color: #ffffff !important;
-  cursor: pointer;
+  cursor: var(--sk-hand, pointer);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
@@ -852,7 +852,7 @@ body.modal-open .header-two {
   border: 0;
   padding: 0;
   margin: 0;
-  cursor: pointer;
+  cursor: var(--sk-hand, pointer);
   z-index: 4;
 }
 
@@ -887,7 +887,7 @@ body.modal-open .header-two {
   border: 1px solid rgba(255, 255, 255, .16);
   border-radius: 50%;
   color: #fff;
-  cursor: pointer;
+  cursor: var(--sk-hand, pointer);
   transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
 }
 
@@ -910,7 +910,7 @@ body.modal-open .header-two {
   height: 26px;
   display: flex;
   align-items: center;
-  cursor: pointer;
+  cursor: var(--sk-hand, pointer);
   touch-action: none;
   outline: none;
 }

@@ -1,8 +1,8 @@
-import { isPublished, WORKS, WORKS_ROW } from "@/data/works";
-
-const GRID = WORKS.filter(isPublished);
-const ROW = WORKS_ROW.filter(isPublished);
+import { ALL_WORKS, GRID_SIZE } from "@/data/works";
 import WorkCard from "./WorkCard";
+
+const GRID = ALL_WORKS.slice(0, GRID_SIZE);
+const ROW = ALL_WORKS.slice(GRID_SIZE);
 
 export default function LibraryWorks() {
   return (
@@ -15,7 +15,7 @@ export default function LibraryWorks() {
               <WorkCard key={work.id} work={work} />
             ))}
           </div>
-          {/* Three 16:9 videos under the grid — edit WORKS_ROW in data/works.ts. */}
+          {/* 16:9 videos under the grid: works after the first GRID_SIZE in data/works.ts. */}
           {ROW.length > 0 && (
             <div id="bento-row-3">
               {ROW.map((work) => (

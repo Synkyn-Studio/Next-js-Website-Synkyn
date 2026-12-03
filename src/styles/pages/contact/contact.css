@@ -88,7 +88,7 @@
     font-size: 1rem;
     font-weight: 600;
     text-decoration: none;
-    cursor: pointer;
+    cursor: var(--sk-hand, pointer);
     transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     box-shadow: 0 14px 40px rgba(242, 196, 0, 0.22);
 }
@@ -402,7 +402,7 @@
 
 .sk-c-faq__q {
     list-style: none;
-    cursor: pointer;
+    cursor: var(--sk-hand, pointer);
     display: flex;
     align-items: center;
     justify-content: space-between;
