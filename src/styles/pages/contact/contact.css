@@ -484,13 +484,277 @@
     line-height: 1.7;
 }
 
+/* ── HERO HEADING: a bold line over a light italic one, as in the Pipeline titles ── */
+.sk-c-hero__line {
+    display: block;
+}
+
+.sk-c-hero__accent {
+    display: block;
+    padding: 0 0.12em 0.06em 0;
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    background: linear-gradient(100deg, #ffffff 18%, #f5d24a 62%, #f2c200 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sk-c-hero__mail {
+    color: #fff;
+    text-decoration: none;
+    background-image: linear-gradient(rgba(242, 196, 0, 0.55), rgba(242, 196, 0, 0.55));
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: color 0.25s ease, background-size 0.25s ease;
+    cursor: var(--sk-hand, pointer);
+}
+
+.sk-c-hero__mail:hover {
+    color: #f2c200;
+}
+
+/* The site lowercases .btn text; these keep the names as written (Instagram, LinkedIn). */
+.sk-c-hero__btn {
+    text-transform: none;
+}
+
+/* No lone last word in the headings and card values. */
+.sk-c-head h2,
+.sk-c-card__value,
+.sk-c-band h2 {
+    text-wrap: balance;
+}
+
+/* ── MAP: Google's embed of the studio, framed like the cards ── */
+.sk-c-map {
+    width: calc(100% - 2.5rem);
+    max-width: calc(1120px - 2.5rem);
+    margin: clamp(1.25rem, 2.6vw, 1.75rem) auto 0;
+    border-radius: 22px;
+    overflow: hidden;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+    border: 1px solid rgba(255, 216, 77, 0.16);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 216, 77, 0.08);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.sk-c-map:hover {
+    border-color: rgba(255, 216, 77, 0.32);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 216, 77, 0.14);
+}
+
+.sk-c-map__view {
+    position: relative;
+    aspect-ratio: 21 / 9;
+    min-height: 300px;
+    background: #0b0b0b;
+    isolation: isolate;
+}
+
+/* Muted to sit with the page; it comes up to full colour when you reach for it. */
+.sk-c-map__embed {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    filter: sepia(0.38) saturate(0.9) brightness(0.78) contrast(1.08);
+    transition: filter 0.6s ease;
+}
+
+.sk-c-map:hover .sk-c-map__embed,
+.sk-c-map:focus-within .sk-c-map__embed {
+    filter: none;
+}
+
+/*
+  The site's molten gold over the map: a gold light from the top left, an
+  ember glow from the bottom right, and a fall to black into the caption strip,
+  with a soft inner edge. Screen-blended light keeps the streets readable; it
+  never takes the pointer, and eases back when the map is in use.
+*/
+.sk-c-map__shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(90% 130% at 0% 0%, rgba(242, 196, 0, 0.4), rgba(242, 196, 0, 0.12) 48%, transparent 74%),
+        radial-gradient(75% 120% at 100% 100%, rgba(255, 122, 0, 0.36), rgba(255, 122, 0, 0.1) 52%, transparent 78%);
+    mix-blend-mode: screen;
+    transition: opacity 0.6s ease;
+}
+
+/* The fall to black and the inner edge: on the frame, not inside the screen blend. */
+.sk-c-map__view::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.18), transparent 22%, transparent 62%, rgba(10, 8, 4, 0.55) 100%);
+    box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 216, 77, 0.14);
+}
+
+.sk-c-map:hover .sk-c-map__shade,
+.sk-c-map:focus-within .sk-c-map__shade {
+    opacity: 0.4;
+}
+
+.sk-c-map:hover .sk-c-map__view::after,
+.sk-c-map:focus-within .sk-c-map__view::after {
+    opacity: 0.6;
+}
+
+/* The caption strip carries the gold on from the map above it. */
+.sk-c-map__bar {
+    background: linear-gradient(100deg, rgba(242, 196, 0, 0.07), rgba(255, 122, 0, 0.03) 45%, transparent 75%);
+}
+
+.sk-c-map__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.1rem 1rem 1.2rem;
+}
+
+.sk-c-map__pin {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    color: #f2c200;
+    background: rgba(242, 196, 0, 0.1);
+    border: 1px solid rgba(242, 196, 0, 0.22);
+}
+
+.sk-c-map__pin svg {
+    width: 21px;
+    height: 21px;
+}
+
+.sk-c-map__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+    margin-right: auto;
+}
+
+.sk-c-map__text strong {
+    color: #fff;
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.sk-c-map__text span {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.88rem;
+}
+
+.sk-c-map__open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+    padding: 0.7rem 1.1rem;
+    border-radius: 999px;
+    background: #f2c200;
+    color: #0a0a0a;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: var(--sk-hand, pointer);
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.sk-c-map__open svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.25s ease;
+}
+
+.sk-c-map__open:hover {
+    background: #fff;
+}
+
+.sk-c-map__open:hover svg {
+    transform: translate(2px, -2px);
+}
+
+.sk-c-map__open:focus-visible {
+    outline: 2px solid rgba(242, 196, 0, 0.65);
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .sk-c-map {
+        max-width: 460px;
+    }
+
+    .sk-c-map__view {
+        aspect-ratio: 4 / 5;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .sk-c-map__bar {
+        flex-wrap: wrap;
+    }
+
+    .sk-c-map__open {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ── FAQ numbering ── */
+.sk-c-faq__q {
+    justify-content: flex-start;
+}
+
+.sk-c-faq__num {
+    flex-shrink: 0;
+    min-width: 1.9rem;
+    color: rgba(242, 196, 0, 0.8);
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+.sk-c-faq__text {
+    flex: 1;
+}
+
+.sk-c-faq__a {
+    padding-left: calc(1.35rem + 1.9rem + 1rem);
+}
+
+@media (max-width: 520px) {
+    .sk-c-faq__a {
+        padding-left: 1.35rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
     .sk-c-card,
     .sk-c-step,
     .sk-c-pulse,
     .sk-c-mailbtn,
-    .sk-c-ghostbtn {
+    .sk-c-ghostbtn,
+    .sk-c-map,
+    .sk-c-map__embed,
+    .sk-c-map__open {
         transition: none !important;
         animation: none !important;
     }
