@@ -1145,46 +1145,18 @@ video {
 }
 
 /* ==========================================================================
-   Hero reveal, CSS-first (inner pages). Hero badge / heading / intro / CTA
-   used to stay at opacity 0 until GSAP had downloaded and run (7–9s on a
-   throttled phone, which was the pages' LCP). They now fade up on first paint
-   with the same blur-and-rise and the same data-delay stagger; GSAP skips them
-   (behaviors/reveal.ts). Content is never JS-dependent to appear.
+   Hero content on inner pages (Library, Print Album, About, Contact, Privacy,
+   Terms) is simply there on first paint: no fade, blur or rise, so a refresh or
+   a move between pages never shows an empty, blurred hero. GSAP skips these
+   (behaviors/reveal.ts) and the .pf-reveal / .tc-reveal fade-ins are switched
+   off inside the hero as well.
    ========================================================================== */
-@keyframes sk-hero-in {
-    from { opacity: 0; transform: translate3d(0, 26px, 0); filter: blur(10px); }
-    to { opacity: 1; transform: none; filter: none; }
-}
-
-@keyframes sk-hero-in-left {
-    from { opacity: 0; transform: translate3d(-50px, 0, 0); filter: blur(10px); }
-    to { opacity: 1; transform: none; filter: none; }
-}
-
-@keyframes sk-hero-in-up {
-    from { opacity: 0; transform: translate3d(0, -30px, 0); filter: blur(10px); }
-    to { opacity: 1; transform: none; filter: none; }
-}
-
 [data-hero-reveal] [data-ns-animate],
-[data-hero-reveal] .tc-reveal {
-    animation: sk-hero-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) both !important;
-}
-
-[data-hero-reveal] [data-direction="left"] { animation-name: sk-hero-in-left !important; }
-[data-hero-reveal] [data-direction="up"] { animation-name: sk-hero-in-up !important; }
-[data-hero-reveal] [data-delay="0.1"] { animation-delay: 0.1s !important; }
-[data-hero-reveal] [data-delay="0.2"] { animation-delay: 0.2s !important; }
-[data-hero-reveal] [data-delay="0.3"] { animation-delay: 0.3s !important; }
-[data-hero-reveal] [data-delay="0.4"] { animation-delay: 0.4s !important; }
-[data-hero-reveal] [data-delay="0.7"] { animation-delay: 0.7s !important; }
-
-@media (prefers-reduced-motion: reduce) {
-    [data-hero-reveal] [data-ns-animate],
-    [data-hero-reveal] .tc-reveal {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-        filter: none !important;
-    }
+[data-hero-reveal] .tc-reveal,
+[data-hero-reveal] .pf-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
 }
