@@ -68,7 +68,7 @@ export default function WorkCard({ work, size, index, total, order = 0 }: { work
       <span className="lib-tile__index" aria-hidden="true">{pad(index + 1)} <i>/ {pad(total)}</i></span>
       <div className="bento-item__overlay lib-tile__overlay">
         <div className="lib-tile__text">
-          <p className="lib-tile__cat">{work.spec ? `${work.category} · Independent concept` : work.category}</p>
+          <p className="lib-tile__cat">{work.category}</p>
           <h3 className="lib-tile__title">{work.title}</h3>
           {sub && sub !== work.title && <p className="lib-tile__sub">{sub}</p>}
         </div>
