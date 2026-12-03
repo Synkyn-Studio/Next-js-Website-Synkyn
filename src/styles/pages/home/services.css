@@ -124,21 +124,27 @@
 
 @media (min-width: 1024px) {
     /*
-      The video stays inside the same centred block as the copy (even margins
-      on both sides of the section); it only tucks 2rem (--svc-tuck) in under
-      the copy, so a small gap opens between the words and the picture.
+      Visually centred, not just by the box: the outer ~12% of the video is
+      faded almost to nothing, so the picture seems to stop that far inside its
+      box. The video therefore reaches outward by exactly that share
+      (--svc-fade-share), and its visible edge lines up with the copy's edge on
+      the rows above and below. It also tucks 2rem (--svc-tuck) in under the
+      copy, leaving a small gap between the words and the picture.
     */
     .svc-stage {
         --svc-tuck: 2rem;
+        --svc-fade-share: 0.12;
+        --svc-w: calc((100% + var(--svc-tuck)) / (1 - var(--svc-fade-share)));
         order: 0;
-        width: calc(100% + var(--svc-tuck));
+        width: var(--svc-w);
         margin-left: calc(-1 * var(--svc-tuck));
+        margin-right: calc(100% + var(--svc-tuck) - var(--svc-w));
     }
 
-    /* Every other row, mirrored: video on the left, the same small tuck under the copy on its right. */
+    /* Every other row, mirrored: video on the left. */
     .svc-panel:nth-of-type(even) .svc-stage {
         order: -1;
-        margin-left: 0;
+        margin-left: calc(100% + var(--svc-tuck) - var(--svc-w));
         margin-right: calc(-1 * var(--svc-tuck));
     }
 }

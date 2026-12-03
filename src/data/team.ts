@@ -42,13 +42,15 @@ export const TEAM: TeamMember[] = [
   {
     name: "Prithviraj",
     role: "Gen AI Specialist",
+    photo: "/images/album/Prithviraj.webp",
     alt: "Prithviraj - Gen AI Specialist at Synkyn Studios",
-    accent: "#14b8a6",
+    accent: "#ef4444",
     profiles: [],
   },
   {
     name: "Rishi Kumar",
     role: "Creative Generalist & Growth Strategist",
+    photo: "/images/album/Rishi.webp",
     alt: "Rishi Kumar - Creative Generalist & Growth Strategist at Synkyn Studios",
     accent: "#f59e0b",
     profiles: [{ kind: "linkedin", href: "https://www.linkedin.com/in/rishi-kumar-9970a8322/" }],
@@ -56,6 +58,7 @@ export const TEAM: TeamMember[] = [
   {
     name: "Karthikeyan V",
     role: "Gen AI Specialist & Video Editor",
+    photo: "/images/album/Karthik.webp",
     alt: "Karthikeyan V - Gen AI Specialist & Video Editor at Synkyn Studios",
     accent: "#ec4899",
     profiles: [{ kind: "linkedin", href: "https://www.linkedin.com/in/karthikeyanv2105/" }],
@@ -63,6 +66,7 @@ export const TEAM: TeamMember[] = [
   {
     name: "Prajwal A Bhandagi",
     role: "Web Developer",
+    photo: "/images/album/Prajwal.webp",
     alt: "Prajwal A Bhandagi - Web Developer at Synkyn Studios",
     accent: "#22c55e",
     profiles: [],
