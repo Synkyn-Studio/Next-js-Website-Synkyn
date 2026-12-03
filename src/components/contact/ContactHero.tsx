@@ -5,9 +5,10 @@ export default function ContactHero() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(760px,90vw)] aspect-square bg-[radial-gradient(circle,rgba(242,196,0,0.12),transparent_60%)] blur-[40px] pointer-events-none -z-10" aria-hidden="true" />
       <div className="w-full max-w-[860px] mx-auto text-center relative z-10 pointer-events-none" data-hero-parallax="">
         <span className="inline-block badge badge-gradient-helix mb-6 pointer-events-auto" data-delay="0.1" data-ns-animate="">Get In Touch</span>
-        <h1 className="text-white pointer-events-auto w-fit max-w-full mx-auto text-[32px] leading-[1.2] sm:text-[40px] md:text-[56px] md:leading-[1.1] lg:text-[64px] font-bold tracking-tight mb-6" data-delay="0.2" data-ns-animate="">
-          <span className="sk-c-hero__line">Write to the studio</span>
-          <span className="sk-c-hero__accent">directly</span>
+        <h1 className="text-accent pointer-events-auto w-fit max-w-full mx-auto text-[32px] leading-[1.2] sm:text-[40px] md:text-[56px] md:leading-[1.1] lg:text-[64px] mb-6" data-delay="0.2" data-ns-animate="">
+          {"Write to the studio"}
+          <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-helix-blue">directly</span>
         </h1>
         <p className="text-accent/60 pointer-events-auto w-fit text-sm sm:text-base md:max-w-[620px] max-w-full mx-auto md:text-xl leading-relaxed mb-10" data-delay="0.3" data-ns-animate="">
           {"We do not use a contact form. One email to "}
