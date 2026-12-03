@@ -215,6 +215,14 @@ export function libraryWorks(scope: Scope) {
     return `<img src="${ikImage(src.src, IK_FULL)}" alt="${work.title}" loading="lazy" />`;
   };
 
+  function syncNav() {
+    const n = mediaContainer!.children.length;
+    const w = mediaContainer!.clientWidth || 1;
+    const idx = Math.round(mediaContainer!.scrollLeft / w);
+    btnPrev!.classList.toggle("is-edge", idx <= 0);
+    btnNext!.classList.toggle("is-edge", idx >= n - 1);
+  }
+
   function openModal(work: Work) {
     lastFocused = document.activeElement;
     titleEl!.textContent = work.title;
@@ -255,7 +263,7 @@ export function libraryWorks(scope: Scope) {
     modal!.classList.toggle("media-modal--instagram", hasInstagram);
     modal!.classList.add("show");
     modal!.setAttribute("aria-hidden", "false");
-    scope.raf(() => { modal!.classList.add("fade-in"); mediaContainer!.scrollLeft = 0; });
+    scope.raf(() => { modal!.classList.add("fade-in"); mediaContainer!.scrollLeft = 0; syncNav(); });
     document.body.style.overflow = "hidden";
     document.body.classList.add("modal-open");
     // Lenis drives the page from wheel/keys and ignores body overflow.
@@ -303,6 +311,21 @@ export function libraryWorks(scope: Scope) {
   scope.on(document, "keydown", (e: KeyboardEvent) => { if (e.key === "Escape" && modal.classList.contains("show")) closeModal(); });
   scope.on(btnPrev, "click", () => mediaContainer.scrollBy({ left: -mediaContainer.clientWidth, behavior: "smooth" }));
   scope.on(btnNext, "click", () => mediaContainer.scrollBy({ left: mediaContainer.clientWidth, behavior: "smooth" }));
+  // Arrows only where there is somewhere to go: no "<" on the first slide, no ">" on the last.
+  let navFrame = 0;
+  scope.on(mediaContainer, "scroll", () => {
+    if (navFrame) return;
+    navFrame = requestAnimationFrame(() => { navFrame = 0; syncNav(); });
+  }, { passive: true });
+  scope.add(() => cancelAnimationFrame(navFrame));
+  // Left and right keys step through the slides while the modal is open.
+  scope.on(document, "keydown", (e: KeyboardEvent) => {
+    if (!modal.classList.contains("show") || mediaContainer.children.length < 2) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      mediaContainer.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * mediaContainer.clientWidth, behavior: "smooth" });
+    }
+  });
 
   /* ---------- Hash deep links (#work-nbk111, #nbk111, #recent-post, …) ---------- */
   const handleHash = () => {
