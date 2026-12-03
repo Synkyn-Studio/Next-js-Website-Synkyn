@@ -54,7 +54,7 @@ const BOOT_SCRIPT = `(function(){var d=document.documentElement;try{if(localStor
   the loader's stacking context and sits just beneath it (9999998 < 9999999),
   above the header (99999–100005).
 */
-const LOADER_COVER_CSS = `html.show-loader{background:#000}html.show-loader:not(.loader-open):not(.loader-live) body::before{content:"";position:fixed;inset:0;z-index:9999998;background:#000;pointer-events:all}`;
+const LOADER_COVER_CSS = `html.show-loader{background:#000}html.show-loader .liquid-bg{visibility:hidden}html.show-loader:not(.loader-open):not(.loader-live) body::before{content:"";position:fixed;inset:0;z-index:9999998;background:#000;pointer-events:all}`;
 
 /*
   Google Tag Manager starts once the page has loaded (idle), not during first
