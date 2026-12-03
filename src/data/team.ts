@@ -69,6 +69,6 @@ export const TEAM: TeamMember[] = [
     photo: "/images/album/Prajwal.webp",
     alt: "Prajwal A Bhandagi - Web Developer at Synkyn Studios",
     accent: "#22c55e",
-    profiles: [],
+    profiles: [{ kind: "linkedin", href: "https://www.linkedin.com/in/prajwal-a-bhandagi/" }],
   },
 ];
