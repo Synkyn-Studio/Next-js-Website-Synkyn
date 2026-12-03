@@ -208,22 +208,28 @@ html.is-lite .loader-veil {
     filter: drop-shadow(0 0 46px rgba(242, 212, 0, .45));
 }
 
+/*
+  Progress: a hairline track that fades out at both ends, a fill that rises
+  from transparent into gold, and a soft glowing tip that fades in as the
+  count starts (so 1-10% is a gentle spark, not a lone dot on an empty line).
+*/
 .loader-bar {
-    width: min(220px, 60vw);
+    width: min(240px, 60vw);
     height: 2px;
-    background: var(--loader-line);
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     border-radius: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .09) 18%, rgba(255, 255, 255, .09) 82%, transparent);
     transition: box-shadow .3s ease;
 }
 
 .loader-bar i {
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     transform-origin: 0 50%;
     transform: scaleX(var(--loader-progress));
-    background: linear-gradient(90deg, rgba(242, 212, 0, .55), var(--loader-volt));
+    background: linear-gradient(90deg, rgba(242, 212, 0, 0), rgba(242, 212, 0, .45) 35%, var(--loader-volt) 85%, #fff3b0);
     will-change: transform;
     /* loader.ts writes the value every frame; this short glide runs on the
        compositor, so the bar keeps moving through the brief main-thread stalls
@@ -231,22 +237,20 @@ html.is-lite .loader-veil {
     transition: transform .2s linear;
 }
 
-.loader-bar {
-    overflow: visible;
-}
-
 .loader-bar::after {
     content: "";
     position: absolute;
     top: 50%;
     left: calc(var(--loader-progress) * 100%);
-    width: 6px;
-    height: 6px;
-    margin: -3px 0 0 -3px;
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
     border-radius: 50%;
-    background: #fff6c8;
-    box-shadow: 0 0 10px 2px rgba(242, 212, 0, .9), 0 0 24px 6px rgba(242, 212, 0, .35);
-    transition: left .2s linear;
+    background: #fff8d6;
+    box-shadow: 0 0 8px 2px rgba(242, 212, 0, .75), 0 0 22px 6px rgba(242, 212, 0, .22);
+    /* Fades in over the first ~12%, so the tip appears with the fill. */
+    opacity: calc(var(--loader-progress) * 8);
+    transition: left .2s linear, opacity .2s linear;
 }
 
 .loader.is-complete .loader-bar {

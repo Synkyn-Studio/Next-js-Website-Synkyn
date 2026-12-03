@@ -60,4 +60,11 @@ export const TEAM: TeamMember[] = [
     accent: "#ec4899",
     profiles: [{ kind: "linkedin", href: "https://www.linkedin.com/in/karthikeyanv2105/" }],
   },
+  {
+    name: "Prajwal A Bhandagi",
+    role: "Web Developer",
+    alt: "Prajwal A Bhandagi - Web Developer at Synkyn Studios",
+    accent: "#22c55e",
+    profiles: [],
+  },
 ];

@@ -124,22 +124,21 @@
 
 @media (min-width: 1024px) {
     /*
-      The video is its column plus up to 13rem (--svc-reach). Only 2rem of
-      that tucks in under the copy (--svc-tuck), so a little gap opens between
-      the words and the picture; the rest reaches out toward the page edge.
+      The video stays inside the same centred block as the copy (even margins
+      on both sides of the section); it only tucks 2rem (--svc-tuck) in under
+      the copy, so a small gap opens between the words and the picture.
     */
     .svc-stage {
-        --svc-reach: min(14vw, 13rem);
         --svc-tuck: 2rem;
         order: 0;
-        width: calc(100% + var(--svc-reach));
+        width: calc(100% + var(--svc-tuck));
         margin-left: calc(-1 * var(--svc-tuck));
     }
 
     /* Every other row, mirrored: video on the left, the same small tuck under the copy on its right. */
     .svc-panel:nth-of-type(even) .svc-stage {
         order: -1;
-        margin-left: calc(-1 * (var(--svc-reach) - var(--svc-tuck)));
+        margin-left: 0;
         margin-right: calc(-1 * var(--svc-tuck));
     }
 }
