@@ -4,7 +4,7 @@
   wording drifting apart.
 */
 
-export type FaqKey = "noForm" | "projects" | "reply" | "outsideIndia";
+export type FaqKey = "projects" | "reply" | "outsideIndia";
 
 export interface Faq {
   q: string;
@@ -12,10 +12,6 @@ export interface Faq {
 }
 
 export const FAQS: Record<FaqKey, Faq> = {
-  noForm: {
-    q: "Why is there no contact form?",
-    a: "We prefer a direct email. It lets you describe the project in your own words and attach references, scripts or boards, and the reply comes from a person on the team and not from an automated system.",
-  },
   projects: {
     q: "What kind of projects do you take on?",
     a: "Film and advertising work made with generative tools. That covers sequences, set extensions and trailers for feature films; brand films and commercials, with their platform cutdowns; campaign imagery such as key art, posters, catalogues and motion posters; storyboards and animatics before a shoot; and visual effects for live-action footage. If you are unsure whether your project fits, describe it and we will tell you.",
@@ -31,7 +27,7 @@ export const FAQS: Record<FaqKey, Faq> = {
 };
 
 /** The Contact page shows every FAQ, in this order. */
-export const CONTACT_FAQS: Faq[] = [FAQS.noForm, FAQS.projects, FAQS.reply, FAQS.outsideIndia];
+export const CONTACT_FAQS: Faq[] = [FAQS.projects, FAQS.reply, FAQS.outsideIndia];
 
 /** schema.org FAQPage for a list of FAQs shown on the page at `pageUrl`. */
 export const faqPageSchema = (pageUrl: string, faqs: Faq[]) => ({
