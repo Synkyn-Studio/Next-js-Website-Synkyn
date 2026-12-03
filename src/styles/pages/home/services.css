@@ -70,7 +70,7 @@
 .svc-inner {
     position: relative;
     width: 100%;
-    max-width: 1320px;
+    max-width: 1280px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -79,66 +79,42 @@
 }
 
 @media (min-width: 1024px) {
+    /* Copy | video at 1 : 1.25, no gutter: the video's fade runs in under the copy. */
     .svc-inner {
-        /* narrower, centred row: smaller type and video, same layout */
-        max-width: 1160px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: clamp(2rem, 4vw, 4rem);
-        padding: 0 clamp(1rem, 2.5vw, 2.5rem);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        gap: 0;
+        padding: 0 48px;
+    }
+
+    .svc-panel:nth-of-type(even) .svc-inner {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+
+    /* Mirrored rows: the copy sits above the video that reaches under it. */
+    .svc-panel:nth-of-type(even) .svc-content {
+        padding-left: 48px;
     }
 }
 
 /*
-  ---------- Video: a soft-edged 16:9 rectangle over a blurred glow ----------
-  .svc-media holds two layers: a heavily blurred copy of the poster (the
-  glow, so the frame's colour spills softly into the page) and the frame
-  itself. The frame is a rounded rectangle whose edges feather out over a
-  short distance (two intersected gradient masks: --feather of the width,
-  the same distance in pixels down the height). Static blur and plain masks
-  only: nothing extra is done per decoded video frame.
+  ---------- Video: a 16:9 window that dissolves into the page ----------
+  Two plain gradient mask layers, intersected (see-through, so the edge melts
+  into whatever is behind the section): per axis the picture is invisible at
+  the edge, 8% at 6%, 25% at 12%, 50% at 19%, 78% at 26%, and fully visible
+  from 33% to 67%, then the same in reverse. Kept deliberately cheap: no
+  SVG-filter mask and no blended overlay on the video.
 */
-.svc-media {
-    position: relative;
-    z-index: 1;
-    order: -1;
-    width: 100%;
-}
-
-.svc-glow {
-    position: absolute;
-    left: 6%;
-    top: 8%;
-    width: 88%;
-    height: 84%;
-    object-fit: cover;
-    display: block;
-    filter: blur(44px) saturate(1.35);
-    opacity: 0.55;
-    transform: translateZ(0) scale(1.06);
-    pointer-events: none;
-    z-index: 0;
-}
-
-/* The Vimeo card has no poster of its own: a warm glow instead. */
-.svc-glow--warm {
-    background: radial-gradient(60% 60% at 50% 50%, rgba(242, 170, 20, 0.5), rgba(200, 80, 0, 0.22) 55%, transparent 80%);
-    filter: blur(30px);
-}
-
 .svc-stage {
     --ar: 0.5625; /* height / width: 16:9 */
-    --feather: 10%;
-    --feather-y: calc(var(--feather) * 16 / 9);
-    --edge-x: linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.4) calc(var(--feather) * 0.35), rgba(0, 0, 0, 0.82) calc(var(--feather) * 0.7), #000 var(--feather), #000 calc(100% - var(--feather)), rgba(0, 0, 0, 0.82) calc(100% - var(--feather) * 0.7), rgba(0, 0, 0, 0.4) calc(100% - var(--feather) * 0.35), transparent 100%);
-    --edge-y: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.4) calc(var(--feather-y) * 0.35), rgba(0, 0, 0, 0.82) calc(var(--feather-y) * 0.7), #000 var(--feather-y), #000 calc(100% - var(--feather-y)), rgba(0, 0, 0, 0.82) calc(100% - var(--feather-y) * 0.7), rgba(0, 0, 0, 0.4) calc(100% - var(--feather-y) * 0.35), transparent 100%);
+    --edge-x: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.08) 6%, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.5) 19%, rgba(0, 0, 0, 0.78) 26%, #000 33%, #000 67%, rgba(0, 0, 0, 0.78) 74%, rgba(0, 0, 0, 0.5) 81%, rgba(0, 0, 0, 0.25) 88%, rgba(0, 0, 0, 0.08) 94%, transparent 100%);
+    --edge-y: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.08) 6%, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.5) 19%, rgba(0, 0, 0, 0.78) 26%, #000 33%, #000 67%, rgba(0, 0, 0, 0.78) 74%, rgba(0, 0, 0, 0.5) 81%, rgba(0, 0, 0, 0.25) 88%, rgba(0, 0, 0, 0.08) 94%, transparent 100%);
     position: relative;
-    z-index: 1;
     width: 100%;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: clamp(14px, 1.6vw, 22px);
-    /* Solid black behind the video: the site's background flakes never show through the picture. */
+    /* Solid black behind the (75%) video: the site's background flakes never show through it. */
     background: #000;
+    order: -1;
     -webkit-mask-image: var(--edge-x), var(--edge-y);
     mask-image: var(--edge-x), var(--edge-y);
     -webkit-mask-size: 100% 100%;
@@ -149,38 +125,26 @@
     mask-composite: intersect;
 }
 
-@media (max-width: 1023px) {
-    .svc-stage {
-        --feather: 8%;
-    }
-}
-
 @media (min-width: 1024px) {
-    /*
-      Side by side: the frame sits in its own column beside the copy (never
-      under the words), reaching a little further out toward the page edge.
-    */
-    .svc-media {
+    /* Video on the right: it reaches back in under the copy. */
+    .svc-stage {
         order: 0;
-        width: calc(100% + clamp(0rem, 3vw, 3.5rem));
-        margin-right: calc(-1 * clamp(0rem, 3vw, 3.5rem));
+        width: calc(100% + clamp(5rem, 14vw, 13rem));
+        margin-left: calc(-1 * clamp(5rem, 14vw, 13rem));
     }
 
-    /* Every other row: frame on the left, copy on the right. */
-    .svc-panel:nth-of-type(even) .svc-media {
+    /* Every other row: video on the left, reaching in under the copy on its right. */
+    .svc-panel:nth-of-type(even) .svc-stage {
         order: -1;
-        margin-right: 0;
-        margin-left: calc(-1 * clamp(0rem, 3vw, 3.5rem));
+        margin-left: 0;
+        margin-right: calc(-1 * clamp(5rem, 14vw, 13rem));
     }
 }
 
 /*
-  The player is 16:9, but footage cut to a wider ratio (e.g. 2.39:1) carries
-  black bars inside it, and those bars would show as hard edges inside the
-  fade. So the player is scaled until a picture of --pic:1 still
-  covers the whole stage: width = --pic × stage height (= --pic × --ar of the
-  stage width), height = 9/16 of that. Set --pic per video (ServicesSection →
-  video.ratio); 1.78 for full-frame 16:9.
+  The player is 135% of the stage both ways (--pic 2.4 × --ar 0.5625),
+  centred: footage letterboxed to 2.39:1 still covers the window, and the
+  frame's own edges fall inside the fade.
 */
 .svc-video {
     --pic: 2.4;
@@ -203,20 +167,14 @@
     transition: opacity 0.9s ease;
 }
 
-/*
-  Our own loops (<video>): fill the same cover box the iframe uses, zoomed in
-  and re-centred per video (--zoom, --fx, --fy from ServicesSection) so the
-  creases baked into the footage land in the fade. Transform only: composited,
-  no cost per frame.
-*/
+/* Our own loops (<video>): fill the same box the iframe uses. */
 .svc-video--file {
     object-fit: cover;
     display: block;
-    transform: translate(-50%, -50%) scale(var(--zoom, 1)) translate(var(--fx, 0%), var(--fy, 0%));
 }
 
 .svc-video.is-loaded {
-    opacity: 0.92;
+    opacity: 0.75;
 }
 
 /* ---------- Copy ---------- */
