@@ -66,6 +66,8 @@ export function wireVimeoControls(root: HTMLElement, player: any, on: On, timers
   const togglePlay = () => { if (isPlaying) player.pause().catch(() => undefined); else player.play().catch(() => undefined); };
   if (playBtn) on(playBtn, "click", (e) => { e.stopPropagation(); togglePlay(); });
   if (clickL) on(clickL, "click", (e) => { e.stopPropagation(); togglePlay(); });
+  // "Replay Video" in the right-click menu (behaviors/context-menu.ts).
+  on(stage, "sk:replay", () => { player.setCurrentTime(0).then(() => player.play()).catch(() => undefined); });
   if (muteBtn) on(muteBtn, "click", (e) => {
     e.stopPropagation();
     isMuted = !isMuted;

@@ -41,6 +41,19 @@ export const metadata: Metadata = {
     still catching up. Chrome reads the mode stored on the history entry, so it
     stays "manual" for Home; other pages keep the browser's own restoration.
 */
+/*
+  Refresh (or Back) below a page's first section: the browser would paint the
+  new document at the top (hero over the static placeholder background) for a
+  moment and then jump down to the old position. Instead the position is kept
+  in sessionStorage on pagehide; on load the page stays behind black
+  (html.sk-restore, RESTORE_CSS) until it has been scrolled back there, then
+  fades in already in place. The gold background stays hidden until its shader
+  is running or it has been told it is off-screen. Home always opens at the
+  top with its loader, so it is left out.
+*/
+const RESTORE_SCRIPT = `(function(){var d=document.documentElement,p=location.pathname,k="sk-y:"+p;addEventListener("pagehide",function(){try{sessionStorage.setItem(k,String(Math.round(scrollY)))}catch(e){}});if(p==="/"||p==="/index.html"||location.hash)return;var y=0;try{var n=performance.getEntriesByType("navigation")[0];if(!n||(n.type!=="reload"&&n.type!=="back_forward"))return;y=parseInt(sessionStorage.getItem(k)||"0",10)}catch(e){return}if(!(y>innerHeight*0.6))return;try{history.scrollRestoration="manual"}catch(e){}d.classList.add("sk-restore","sk-restored");var t0=Date.now(),done=false;var reveal=function(){if(done)return;done=true;scrollTo(0,y);if(window.lenis){try{window.lenis.scrollTo(y,{immediate:true,force:true})}catch(e){}}d.classList.remove("sk-restore");var user=false,mark=function(){user=true},ev=["wheel","touchstart","keydown","pointerdown"];ev.forEach(function(e){addEventListener(e,mark,{passive:true,once:true})});var g0=Date.now(),guard=function(){if(user||Date.now()-g0>2000){ev.forEach(function(e){removeEventListener(e,mark)});return}if(Math.abs(scrollY-y)>3&&d.scrollHeight-innerHeight>=y-2){scrollTo(0,y);if(window.lenis){try{window.lenis.scrollTo(y,{immediate:true,force:true})}catch(e){}}}requestAnimationFrame(guard)};requestAnimationFrame(guard)};var tick=function(){if(done)return;if(document.body&&d.scrollHeight-innerHeight>=y-2){scrollTo(0,y);if(Math.abs(scrollY-y)<3){requestAnimationFrame(function(){requestAnimationFrame(reveal)});return}}if(Date.now()-t0>2500){reveal();return}requestAnimationFrame(tick)};requestAnimationFrame(tick);})();`;
+const RESTORE_CSS = `html.sk-restore body::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#000;pointer-events:none;}html.sk-restored .liquid-bg:not(.is-live):not(.is-gone){visibility:hidden}`;
+
 const BOOT_SCRIPT = `(function(){var d=document.documentElement;try{if(localStorage.getItem('color-theme')==='light'){d.classList.remove('dark');d.classList.add('light');}}catch(e){}var p=location.pathname;if(p==='/'||p==='/index.html'){if(!location.hash){try{history.scrollRestoration='manual';var top=function(){if(!location.hash&&d.classList.contains('show-loader'))window.scrollTo(0,0);};top();addEventListener('DOMContentLoaded',top,{once:true});addEventListener('load',top,{once:true});}catch(e){}}d.classList.add('show-loader');d.classList.remove('hide-loader');setTimeout(function(){if(!window.__synkynLoader){d.classList.remove('show-loader','loader-open');d.classList.add('hide-loader');}},5000);}})();`;
 
 /*
@@ -90,8 +103,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: LOADER_COVER_CSS }} />
+        <style dangerouslySetInnerHTML={{ __html: RESTORE_CSS }} />
         <style dangerouslySetInnerHTML={{ __html: PAGE_TRANSITION_CSS }} />
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: RESTORE_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: GTM_SCRIPT }} />
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
         <script dangerouslySetInnerHTML={{ __html: GTAG_SCRIPT }} />

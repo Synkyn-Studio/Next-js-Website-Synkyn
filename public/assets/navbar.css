@@ -826,64 +826,123 @@ body::-webkit-scrollbar {
 }
 
 /* ==========================================================================
-   Custom right-click menu (behaviors/context-menu.ts). Same dark glass,
-   hairline border and yellow accent as the navbar and mega menus.
+   Right-click quick actions (behaviors/context-menu.ts). Charcoal glass, a
+   hairline gold edge, a section label at the top and a gold sweep on hover.
+   Entrance and exit are Web Animations (context-menu.ts); these are the resting states.
    ========================================================================== */
 .sk-ctx {
     position: fixed;
-    z-index: 1000002;
-    min-width: 232px;
+    z-index: 2147483647;
+    min-width: 248px;
     max-width: 320px;
     padding: 6px;
-    border-radius: 14px;
-    background: rgba(14, 14, 14, 0.9);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.4), 0 0 24px rgba(242, 212, 0, 0.06);
-    color: rgba(255, 255, 255, 0.88);
-    font: 500 13.5px/1.2 'Inter Tight', system-ui, sans-serif;
+    border-radius: 16px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 38%),
+        rgba(12, 12, 12, 0.92);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+        0 30px 70px -18px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 0 40px -12px rgba(242, 196, 0, 0.18);
+    color: rgba(255, 255, 255, 0.86);
+    font: 500 13.5px/1.2 "Inter Tight", system-ui, sans-serif;
     letter-spacing: -0.01em;
     opacity: 0;
-    transform: scale(0.96);
-    transition: opacity 0.14s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     outline: none;
     user-select: none;
     -webkit-user-select: none;
+    will-change: transform, opacity;
 }
 
 .sk-ctx[hidden] {
     display: none;
 }
 
+/* Resting state once open; the entrance and exit are Web Animations. */
 .sk-ctx.is-open {
     opacity: 1;
-    transform: scale(1);
+}
+
+/* Gold hairline along the top edge. */
+.sk-ctx::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 18px;
+    right: 18px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(242, 196, 0, 0.55), transparent);
+    pointer-events: none;
 }
 
 .sk-ctx__caption {
-    padding: 7px 10px 6px;
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px 9px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(242, 212, 0, 0.75);
+    color: #f2c200;
+    white-space: nowrap;
+}
+
+.sk-ctx__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #f2c200;
+    box-shadow: 0 0 10px rgba(242, 196, 0, 0.8);
+    flex-shrink: 0;
+}
+
+.sk-ctx__slash {
+    color: rgba(255, 255, 255, 0.22);
+}
+
+.sk-ctx__sub {
+    color: rgba(255, 255, 255, 0.45);
 }
 
 .sk-ctx__item {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
     width: 100%;
-    padding: 8px 10px;
+    padding: 9px 11px;
     border: 0;
-    border-radius: 9px;
+    border-radius: 10px;
     background: transparent;
     color: inherit;
     font: inherit;
     text-align: left;
     white-space: nowrap;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    cursor: var(--sk-hand, pointer);
+    overflow: hidden;
+    transition: color 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The hover sweep: a soft gold wash that slides in from the left. */
+.sk-ctx__item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, rgba(242, 196, 0, 0.16), rgba(242, 196, 0, 0.04));
+    opacity: 0;
+    transform: translateX(-12%);
+    transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: -1;
 }
 
 .sk-ctx__label {
@@ -897,48 +956,74 @@ body::-webkit-scrollbar {
     width: 16px;
     height: 16px;
     flex-shrink: 0;
-    opacity: 0.7;
-    transition: color 0.15s ease, opacity 0.15s ease;
+    color: rgba(255, 255, 255, 0.55);
+    transition: color 0.2s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sk-ctx__hint {
-    margin-left: 12px;
-    font-size: 11.5px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.38);
+    margin-left: 14px;
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.32);
 }
 
-.sk-ctx__item:hover:not([disabled]),
+.sk-ctx__item:hover,
 .sk-ctx__item:focus-visible {
-    background: rgba(242, 212, 0, 0.12);
-    color: #ffffff;
+    color: #fff;
     outline: none;
 }
 
-.sk-ctx__item:hover:not([disabled]) .sk-ctx__icon,
-.sk-ctx__item:focus-visible .sk-ctx__icon {
-    color: #f2d400;
+.sk-ctx__item:hover::before,
+.sk-ctx__item:focus-visible::before {
     opacity: 1;
+    transform: none;
+}
+
+.sk-ctx__item:hover .sk-ctx__icon,
+.sk-ctx__item:focus-visible .sk-ctx__icon {
+    color: #f2c200;
+    transform: translateX(2px);
 }
 
 .sk-ctx__item:focus-visible {
-    box-shadow: inset 0 0 0 1px rgba(242, 212, 0, 0.45);
+    box-shadow: inset 0 0 0 1px rgba(242, 196, 0, 0.4);
 }
 
-.sk-ctx__item[disabled] {
-    opacity: 0.35;
+/* Chosen: a brief press before the action runs. */
+.sk-ctx__item.is-picked {
+    transform: scale(0.97);
+    color: #0a0a0a;
+}
+
+.sk-ctx__item.is-picked::before {
+    opacity: 1;
+    transform: none;
+    background: #f2c200;
+}
+
+.sk-ctx__item.is-picked .sk-ctx__icon,
+.sk-ctx__item.is-picked .sk-ctx__hint {
+    color: #0a0a0a;
 }
 
 .sk-ctx__sep {
     height: 1px;
-    margin: 5px 8px;
-    background: rgba(255, 255, 255, 0.08);
+    margin: 5px 10px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+@media (pointer: coarse) {
+    .sk-ctx__item {
+        padding: 12px 12px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .sk-ctx {
-        transform: none !important;
-        transition: opacity 0.01s;
+    .sk-ctx,
+    .sk-ctx__item,
+    .sk-ctx__item::before,
+    .sk-ctx__icon {
+        transition: none !important;
     }
 }
 

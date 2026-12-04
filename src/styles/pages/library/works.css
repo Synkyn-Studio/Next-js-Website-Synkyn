@@ -438,10 +438,13 @@
   filter: brightness(0.97) contrast(1.02);
 }
 
-.bento-item:hover img,
-.bento-item:hover video {
-  transform: scale(1.045) translateZ(0);
-  filter: brightness(1.03) contrast(1.04);
+/* Mouse only: on a phone a tap leaves :hover stuck, so the tile zoomed behind the pop-up and then settled back. */
+@media (hover: hover) and (pointer: fine) {
+  .bento-item:hover img,
+  .bento-item:hover video {
+    transform: scale(1.045) translateZ(0);
+    filter: brightness(1.03) contrast(1.04);
+  }
 }
 
 .bento-item:focus-visible {
@@ -1164,6 +1167,13 @@
 
 /* Only the site nav pill: a bare `header` selector also hid the Library heading
    and filters, so the page jumped when the modal opened and closed. */
+/* main.css (template) has `.modal-open { display: grid }`. On the body that let the page grow
+   to the filter row's full width (814px on a 322px phone) while the pop-up was open, so the
+   page behind looked zoomed in and then snapped back on close. Keep the body a plain block. */
+body.modal-open {
+  display: block !important;
+}
+
 body.modal-open .header-two {
   display: none !important;
 }
@@ -1405,3 +1415,25 @@ body.modal-open .header-two {
   }
 }
 
+
+/* ── Vertical (9:16) films in the pop-up: a tall frame, centred. ── */
+.media-modal--vertical .media-modal__slide {
+  justify-content: center;
+  align-items: center;
+}
+
+.media-modal--vertical .vmo-stage {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+}
+
+@media (max-width: 1023.98px) {
+  .media-modal--vertical .media-modal__media-wrapper {
+    aspect-ratio: auto !important;
+    height: min(64vh, calc((100vw - 48px) * 16 / 9)) !important;
+    max-height: none !important;
+  }
+}

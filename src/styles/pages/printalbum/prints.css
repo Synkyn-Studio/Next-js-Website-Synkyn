@@ -502,10 +502,13 @@
     opacity: 1;
 }
 
-.pf-feat-card:hover .pf-media img,
-.pf-card:hover .pf-media img {
-    transform: scale(1.045) translateZ(0);
-    filter: brightness(1.03) contrast(1.04);
+/* Mouse only: on a phone a tap leaves :hover stuck, so the tile zoomed behind the pop-up and then settled back. */
+@media (hover: hover) and (pointer: fine) {
+  .pf-feat-card:hover .pf-media img,
+  .pf-card:hover .pf-media img {
+      transform: scale(1.045) translateZ(0);
+      filter: brightness(1.03) contrast(1.04);
+  }
 }
 
 .pf-media__shade {

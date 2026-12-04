@@ -12,6 +12,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { contextMenu } from "@/behaviors/context-menu";
+import { cursorAura } from "@/behaviors/cursor-aura";
 import { emailCta } from "@/behaviors/email-cta";
 import { flakesBackground } from "@/behaviors/flakes-background";
 import { liquidBackground } from "@/behaviors/liquid-background";
@@ -57,6 +58,7 @@ export default function SiteRuntime() {
   const cameFromHistory = useRef(false);
 
   useImmediateBehavior("context-menu", contextMenu);
+  useImmediateBehavior("cursor-aura", cursorAura);
   useImmediateBehavior("email-cta", emailCta);
   // Re-run per route: shown behind the first section of most pages; off on Home, Terms and Privacy.
   useImmediateBehavior("liquid-background", liquidBackground, [pathname]);
