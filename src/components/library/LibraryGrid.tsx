@@ -14,10 +14,10 @@ const FILTERS: Filter[] = [
   { key: "all", label: "All work", test: () => true },
   { key: "film", label: "Film & trailers", test: (w) => /^(feature film|film \/ trailer)/i.test(w.category) },
   // Brand work: ad films, plus the VFX work for brands (RedBus).
-  // Commissioned work only: the spec films (Camel, HEAD) are under Spec work.
+  // Commissioned work only: the spec films (Camel, HEAD, Marshall) are under Spec work.
   { key: "ads", label: "Commercials", test: (w) => !w.spec && (/ad film/i.test(w.category) || w.category === "AI VFX") },
   { key: "social", label: "Social media", test: (w) => isVertical(w) },
-  // Spec ad films (Camel, HEAD); the vertical spec films sit under Social media.
+  // Spec ad films (Camel, HEAD, Marshall); the vertical spec films sit under Social media.
   { key: "spec", label: "Spec work", test: (w) => !!w.spec && !isVertical(w) },
 ];
 

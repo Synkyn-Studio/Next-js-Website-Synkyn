@@ -195,6 +195,24 @@ export const WORKS: Work[] = [
   },
   // Vertical (9:16) film: a tall tile in the Library grid, under the "Social media" filter.
   {
+    id: "work-marshall",
+    slug: "marshall",
+    spec: true,
+    published: { uploadDate: "2026-12-04T02:58:51", seconds: 35 },
+    seo: {
+      title: "Marshall | Spec Ad Film | Synkyn Studios",
+      description: "A 35-second spec film by Synkyn Studios for Marshall. An independent concept, not commissioned by or affiliated with the brand.",
+    },
+    title: "Marshall",
+    category: "Spec Ad Film",
+    tag: "Film",
+    ratio: "16:9",
+    thumbnail: "/images/works/marshall.webp",
+    description: "<strong>A spec film for Marshall</strong><br><br><strong>Brand:</strong> Marshall<br><strong>Format:</strong> 35 seconds",
+    note: "Not commissioned by or affiliated with Marshall.",
+    sources: [{ type: "vimeo", src: "https://player.vimeo.com/video/1252622721" }],
+  },
+  {
     id: "work-dharmayana",
     slug: "dharmayana",
     published: { uploadDate: "2026-12-03T04:54:44", seconds: 30 },
