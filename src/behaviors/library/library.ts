@@ -224,6 +224,8 @@ export function libraryWorks(scope: Scope) {
   }
 
   function openModal(work: Work) {
+    // The right-click menu reads this to link "View Project Details".
+    modal!.dataset.workId = work.id;
     lastFocused = document.activeElement;
     titleEl!.textContent = work.title;
     subtitleEl!.textContent = work.category;
@@ -267,6 +269,8 @@ export function libraryWorks(scope: Scope) {
       if (src.type === "vimeo") initVimeoSlide(slide);
     });
     modal!.classList.toggle("media-modal--instagram", hasInstagram);
+    // Vertical (9:16) films get a tall frame instead of the wide player box.
+    modal!.classList.toggle("media-modal--vertical", work.ratio === "9:16");
     modal!.classList.add("show");
     modal!.setAttribute("aria-hidden", "false");
     scope.raf(() => { modal!.classList.add("fade-in"); mediaContainer!.scrollLeft = 0; syncNav(); });

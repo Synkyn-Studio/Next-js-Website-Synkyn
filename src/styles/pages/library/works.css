@@ -1405,3 +1405,25 @@ body.modal-open .header-two {
   }
 }
 
+
+/* ── Vertical (9:16) films in the pop-up: a tall frame, centred. ── */
+.media-modal--vertical .media-modal__slide {
+  justify-content: center;
+  align-items: center;
+}
+
+.media-modal--vertical .vmo-stage {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+}
+
+@media (max-width: 1023.98px) {
+  .media-modal--vertical .media-modal__media-wrapper {
+    aspect-ratio: auto !important;
+    height: min(64vh, calc((100vw - 48px) * 16 / 9)) !important;
+    max-height: none !important;
+  }
+}

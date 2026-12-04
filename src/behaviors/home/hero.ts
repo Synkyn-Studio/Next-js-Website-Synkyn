@@ -231,6 +231,8 @@ export function showreelModal(scope: Scope) {
   const togglePlay = () => { const p = ensurePlayer(); if (!p) return; if (isPlaying) p.pause().catch(() => undefined); else p.play().catch(() => undefined); };
   if (playBtn) scope.on(playBtn, "click", (e: MouseEvent) => { e.stopPropagation(); togglePlay(); });
   if (clickLayer) scope.on(clickLayer, "click", (e: MouseEvent) => { e.stopPropagation(); togglePlay(); });
+  // "Replay Video" in the right-click menu (behaviors/context-menu.ts).
+  scope.on(videoModal, "sk:replay", () => { const p = ensurePlayer(); if (p) p.setCurrentTime(0).then(() => p.play()).catch(() => undefined); });
   if (muteBtn) scope.on(muteBtn, "click", (e: MouseEvent) => {
     e.stopPropagation();
     const p = ensurePlayer(); if (!p) return;
