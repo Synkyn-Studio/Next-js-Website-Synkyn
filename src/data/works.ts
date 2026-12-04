@@ -56,7 +56,7 @@ export const WORKS: Work[] = [
   {
     id: "work-america-america-2",
     title: "America America 2",
-    thumbnail: "/images/works/america-america-2.webp",
+    thumbnail: "/images/works/america-america-2.avif",
     category: "Film / Trailer",
     tag: "YouTube",
     ratio: "16:9",
