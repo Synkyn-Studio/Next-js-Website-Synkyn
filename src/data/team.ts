@@ -42,7 +42,10 @@ export const TEAM: TeamMember[] = [
     role: "AI VFX Specialist",
     photo: "/images/album/Prithviraj.webp",
     alt: "Pruthviraj Dodomani - AI VFX Specialist at Synkyn Studios",
-    profiles: [{ kind: "imdb", href: "https://www.imdb.com/name/nm14892718/" }],
+    profiles: [
+      { kind: "imdb", href: "https://www.imdb.com/name/nm14892718/" },
+      { kind: "linkedin", href: "https://www.linkedin.com/in/pruthviraj-dodamani/" },
+    ],
   },
   {
     name: "Rishi Kumar",
