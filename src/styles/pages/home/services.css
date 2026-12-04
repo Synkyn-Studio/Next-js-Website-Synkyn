@@ -150,6 +150,21 @@
 }
 
 /*
+  Phones: the window runs edge to edge (out through the panel padding) and is
+  taller, 4:3, so the picture reads larger. --ar follows the window, which keeps
+  the player itself 16:9. Tablet and desktop are unchanged.
+*/
+@media (max-width: 767px) {
+    .svc-stage {
+        --ar: 0.75; /* height / width: 4:3 */
+        width: calc(100% + 2.5rem);
+        margin-left: -1.25rem;
+        margin-right: -1.25rem;
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/*
   The player is 135% of the stage both ways (--pic 2.4 × --ar 0.5625),
   centred: footage letterboxed to 2.39:1 still covers the window, and the
   frame's own edges fall inside the fade.
