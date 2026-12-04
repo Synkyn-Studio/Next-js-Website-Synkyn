@@ -32,6 +32,11 @@ export function cursorAura(scope: Scope) {
 
   let x = -100, y = -100, ax = -100, ay = -100, raf = 0, seen = false;
   let state = "", pressed = false;
+  // A tap also fires mouse events (mouseover, mousemove, mousedown) at the tap point; ignore
+  // them for a moment so a tap never leaves the ring on screen (hybrid laptops, tablets that
+  // report a fine pointer, the browser's phone preview).
+  let touchUntil = 0;
+  const fromTouch = () => performance.now() < touchUntil;
 
   const setState = (s: string) => {
     if (s === state) return;
@@ -68,7 +73,14 @@ export function cursorAura(scope: Scope) {
   };
   scope.add(release);
 
+  const hide = () => { aura.classList.remove("is-on", "is-pressed"); seen = false; pressed = false; release(); };
+  scope.on(document, "pointerdown", (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") { touchUntil = performance.now() + 900; hide(); }
+  }, { capture: true, passive: true });
+  scope.on(document, "touchstart", () => { touchUntil = performance.now() + 900; hide(); }, { capture: true, passive: true });
+
   scope.on(document, "mousemove", (e: MouseEvent) => {
+    if (fromTouch()) return;
     x = e.clientX; y = e.clientY;
     if (!seen) { seen = true; ax = x; ay = y; aura.classList.add("is-on"); }
     kick();
@@ -77,7 +89,7 @@ export function cursorAura(scope: Scope) {
 
   scope.on(document, "mouseover", (e: MouseEvent) => {
     const t = e.target as Element | null;
-    if (!t || !t.closest) return;
+    if (!t || !t.closest || fromTouch()) return;
     if (t.closest("iframe")) { setState("hidden"); return; }
     if (t.closest(TEXTY)) setState("text");
     else if (t.closest(CLICKABLE)) setState("hover");
@@ -96,7 +108,7 @@ export function cursorAura(scope: Scope) {
     if (!to || to.tagName === "IFRAME") { aura.classList.remove("is-on"); seen = false; release(); }
   }, { passive: true });
 
-  scope.on(document, "mousedown", () => { pressed = true; aura.classList.add("is-pressed"); }, { passive: true });
+  scope.on(document, "mousedown", () => { if (fromTouch()) return; pressed = true; aura.classList.add("is-pressed"); }, { passive: true });
   scope.on(document, "mouseup", () => { if (pressed) { pressed = false; aura.classList.remove("is-pressed"); } }, { passive: true });
   scope.on(document, "contextmenu", () => { pressed = false; aura.classList.remove("is-pressed"); aura.classList.add("is-menu"); }, { passive: true });
   scope.on(document, "pointerdown", () => aura.classList.remove("is-menu"), { capture: true, passive: true });
