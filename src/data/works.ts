@@ -46,6 +46,23 @@ export interface Work {
  */
 export const WORKS: Work[] = [
   {
+    id: "work-nbk111",
+    title: "NBK111",
+    category: "Film / Trailer",
+    tag: "YouTube",
+    description: "<strong>NBK 111: Entry of an Era</strong><br><br><strong>Starring:</strong> Nandamuri Balakrishna<br><strong>Directed by:</strong> Gopichand Malineni<br><strong>Cinematography:</strong> Arvind S. Kashyap<br><strong>Music:</strong> S. Thaman<br><strong>Production:</strong> Vriddhi Cinemas<br><strong>What we made:</strong> One scene in the Entry of an Era teaser, made in hybrid form: footage shot on set, extended and completed with generated visual effects, and composited so that the two read as a single shot.<br><strong>Status:</strong> In progress. Our work on NBK111 continues, and with it our experiments in generative visual effects for live-action footage on a feature film.",
+    sources: [{ type: "youtube", src: "https://youtu.be/3u_wE0ocFus?si=JHUwwCjkXAab_VFG" }],
+  },
+  {
+    id: "work-america-america-2",
+    title: "America America 2",
+    category: "Film / Trailer",
+    tag: "YouTube",
+    ratio: "16:9",
+    description: "<strong>America America 2: Official Trailer</strong><br><br><strong>Starring:</strong> Nirup, Shanvi &amp; Pruthvi<br><strong>Directed by:</strong> Nagathihalli Chandrashekhar",
+    sources: [{ type: "youtube", src: "https://youtu.be/vWa2Z-wlSfs" }],
+  },
+  {
     id: "work-dragon",
     title: "Dragon",
     category: "Film / Trailer",
@@ -53,14 +70,6 @@ export const WORKS: Work[] = [
     ratio: "16:9",
     description: "<strong>Dragon Glimpse (Telugu)</strong><br><br><strong>Featuring:</strong> NTR, Anil Kapoor & Rukmini Vasanth<br><strong>Music:</strong> Ravi Basrur<br><strong>Directed by:</strong> Prashanth Neel<br><strong>What we made:</strong> A one-minute sequence of generated footage in the Dragon glimpse: the atmospheric and establishing shots, the B-roll, that lay out the film’s world before its characters enter it. Every shot was made to the scale, darkness and texture of the footage it is cut against, so that the sequence belongs to the world of the film.<br><strong>Status:</strong> Our work on the film continues.",
     sources: [{ type: "youtube", src: "https://youtu.be/FlOzIM7Yov4?si=pdGIj50dAFhKnGQ5" }],
-  },
-  {
-    id: "work-nbk111",
-    title: "NBK111",
-    category: "Film / Trailer",
-    tag: "YouTube",
-    description: "<strong>NBK 111: Entry of an Era</strong><br><br><strong>Starring:</strong> Nandamuri Balakrishna<br><strong>Directed by:</strong> Gopichand Malineni<br><strong>Cinematography:</strong> Arvind S. Kashyap<br><strong>Music:</strong> S. Thaman<br><strong>Production:</strong> Vriddhi Cinemas<br><strong>What we made:</strong> One scene in the Entry of an Era teaser, made in hybrid form: footage shot on set, extended and completed with generated visual effects, and composited so that the two read as a single shot.<br><strong>Status:</strong> In progress. Our work on NBK111 continues, and with it our experiments in generative visual effects for live-action footage on a feature film.",
-    sources: [{ type: "youtube", src: "https://youtu.be/3u_wE0ocFus?si=JHUwwCjkXAab_VFG" }],
   },
   {
     id: "work-camel-2",
