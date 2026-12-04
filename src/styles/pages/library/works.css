@@ -438,10 +438,13 @@
   filter: brightness(0.97) contrast(1.02);
 }
 
-.bento-item:hover img,
-.bento-item:hover video {
-  transform: scale(1.045) translateZ(0);
-  filter: brightness(1.03) contrast(1.04);
+/* Mouse only: on a phone a tap leaves :hover stuck, so the tile zoomed behind the pop-up and then settled back. */
+@media (hover: hover) and (pointer: fine) {
+  .bento-item:hover img,
+  .bento-item:hover video {
+    transform: scale(1.045) translateZ(0);
+    filter: brightness(1.03) contrast(1.04);
+  }
 }
 
 .bento-item:focus-visible {

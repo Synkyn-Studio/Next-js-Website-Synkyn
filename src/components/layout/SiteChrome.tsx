@@ -5,9 +5,10 @@ import { GTM_ID } from "@/lib/site";
 export function BackToTopButton() {
   return (
     <button type="button" id="back-to-top-btn" className="back-to-top-btn" aria-label="Back to top">
-      <svg className="back-to-top-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ filter: "drop-shadow(0 0 4px rgba(255, 214, 51, 0.55))" }}>
-        <path d="M6 12.5l6-6 6 6" />
-        <path d="M6 18.5l6-6 6 6" />
+      <svg className="back-to-top-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", overflow: "visible", filter: "drop-shadow(0 0 4px rgba(255, 214, 51, 0.55))" }}>
+        {/* Drawn symmetric about the box centre (x 12), raised half a unit so the pair reads as centred. */}
+        <path d="M6 11.5l6-6 6 6" />
+        <path d="M6 17.5l6-6 6 6" />
       </svg>
     </button>
   );
