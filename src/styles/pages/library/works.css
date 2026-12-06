@@ -1437,3 +1437,16 @@ body.modal-open .header-two {
     max-height: none !important;
   }
 }
+
+/* Touch screens: filter chips (39px) reach 44pt with a transparent hit area. */
+@media (pointer: coarse) {
+  .lib-filter {
+    position: relative;
+  }
+
+  .lib-filter::after {
+    content: "";
+    position: absolute;
+    inset: -3px 0;
+  }
+}

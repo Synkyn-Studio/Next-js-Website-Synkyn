@@ -256,3 +256,17 @@
                 transform: none !important;
             }
         }
+
+/* Touch screens: team IMDb / LinkedIn buttons (32px) reach 44pt with a transparent hit area. */
+@media (pointer: coarse) {
+    .chroma-social__link {
+        position: relative;
+    }
+
+    .chroma-social__link::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+    }
+}

@@ -1245,3 +1245,23 @@ video {
     filter: none !important;
     transition: none !important;
 }
+
+/* Touch screens: transparent 44pt hit areas round the small header controls
+   (menu button 32px, logo link 24px tall). Invisible; nothing moves. */
+@media (pointer: coarse) {
+  .nav-hamburger::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+
+  .header-two a[href="/"] {
+    position: relative;
+  }
+
+  .header-two a[href="/"]::after {
+    content: "";
+    position: absolute;
+    inset: -10px 0;
+  }
+}

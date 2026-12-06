@@ -1912,3 +1912,12 @@
 #pf-featured .pf-feat {
     gap: clamp(10px, 1.1vw, 16px);
 }
+
+/* Touch screens: category chips (40px) reach 44pt with a transparent hit area. */
+@media (pointer: coarse) {
+    .pf-chip::after {
+        content: "";
+        position: absolute;
+        inset: -2px 0;
+    }
+}
