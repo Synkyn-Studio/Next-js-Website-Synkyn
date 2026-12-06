@@ -123,8 +123,9 @@ export default function ServicesSection() {
               {"file" in s.video ? (
                 // Nothing downloads until servicesReel asks (preload="none"); the poster shows until it plays.
                 <video className="svc-video svc-video--file" style={s.video.ratio ? ({ "--pic": s.video.ratio } as CSSProperties) : undefined} poster={`/videos/${s.video.file}-poster.jpg`} muted loop playsInline preload="none" tabIndex={-1}>
+                  {/* H.264 first: Safari also accepts the VP9 WebM, but many iPhones, iPads and Macs decode VP9 in software, which stutters. */}
+                  <source src={`/videos/${s.video.file}-loop.mp4`} type='video/mp4; codecs="avc1"' />
                   <source src={`/videos/${s.video.file}-loop.webm`} type='video/webm; codecs="vp9"' />
-                  <source src={`/videos/${s.video.file}-loop.mp4`} type="video/mp4" />
                 </video>
               ) : (
                 <iframe suppressHydrationWarning className="svc-video" style={s.video.ratio ? ({ "--pic": s.video.ratio } as CSSProperties) : undefined} data-src={vimeoSrc(s.video)} title="" tabIndex={-1} frameBorder="0" allow="autoplay; fullscreen; picture-in-picture" />

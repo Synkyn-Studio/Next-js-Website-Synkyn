@@ -703,3 +703,16 @@ footer.site-footer {
         grid-column: span 2;
     }
 }
+
+/* Touch screens: footer links reach Apple's 44pt tap height. They have no
+   background, so a transparent border offset by an equal negative margin
+   enlarges the hit area by 8px each side without moving anything on screen
+   (whatever padding the link already has at that width). */
+@media (pointer: coarse) {
+    .site-footer .footer-link {
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent;
+        margin-top: -8px;
+        margin-bottom: -8px;
+    }
+}

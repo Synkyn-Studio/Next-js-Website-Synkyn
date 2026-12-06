@@ -54,6 +54,7 @@ export function libraryWorks(scope: Scope) {
     const firstVideoSrc = work.sources.find((s) => s.type === "vimeo" || s.type === "youtube" || s.type === "video");
     if (!firstVideoSrc) return;
     let hoverTimeout: number | null = null;
+    let removeTimeout: number | null = null;
     let preview: HTMLElement | null = null;
     scope.add(() => { if (preview) preview.remove(); });
     let hovered = false;
@@ -70,6 +71,7 @@ export function libraryWorks(scope: Scope) {
       if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
       hovered = true;
       scope.clearTimeout(hoverTimeout);
+      scope.clearTimeout(removeTimeout);
       hoverTimeout = scope.timeout(startPreview, isScrolling() ? 160 : 60);
     });
     const showPreview = () => {
@@ -109,6 +111,18 @@ export function libraryWorks(scope: Scope) {
         preview.style.opacity = "0";
         const v = preview.querySelector("video");
         if (v) v.pause();
+        /*
+          Once faded out (200ms), remove the player. A hidden iframe kept
+          playing, so every card hovered left a Vimeo/YouTube player running
+          unseen: on a Mac, sweeping across the grid stacked up to a dozen.
+          The next hover builds it again, exactly as the first one did.
+        */
+        scope.clearTimeout(removeTimeout);
+        removeTimeout = scope.timeout(() => {
+          if (hovered || !preview) return;
+          preview.remove();
+          preview = null;
+        }, 260);
       }
     });
   });
