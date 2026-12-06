@@ -33,6 +33,8 @@ export interface Work {
   note?: string;
   /** Independent concept work, not commissioned by the brand shown. Labelled as such wherever it appears. */
   spec?: boolean;
+  /** Share image for the project page's link previews (1200x630 JPG in public/og/work). Without it the thumbnail is used. */
+  og?: string;
   /** Title and description for the project page's <title>, search snippet and link previews. */
   seo?: { title: string; description: string };
   /** Publish date and length (from Vimeo or YouTube), used for VideoObject structured data. */
@@ -47,6 +49,8 @@ export interface Work {
 export const WORKS: Work[] = [
   {
     id: "work-nbk111",
+    slug: "nbk111",
+    og: "/og/work/nbk111.jpg",
     title: "NBK111",
     category: "Film / Trailer",
     tag: "YouTube",
@@ -55,6 +59,12 @@ export const WORKS: Work[] = [
   },
   {
     id: "work-america-america-2",
+    slug: "america-america-2",
+    og: "/og/work/america-america-2.jpg",
+    seo: {
+      title: "America America 2 | Film / Trailer | Synkyn Studios",
+      description: "America America 2: Official Trailer. Starring Nirup, Shanvi & Pruthvi. Directed by Nagathihalli Chandrashekhar.",
+    },
     title: "America America 2",
     thumbnail: "/images/works/america-america-2.avif",
     category: "Film / Trailer",
@@ -116,6 +126,7 @@ export const WORKS: Work[] = [
   {
     id: "work-418",
     slug: "418-the-last-warning",
+    og: "/og/work/418-the-last-warning.jpg",
     feature: true,
     published: { uploadDate: "2026-10-04T22:37:08-07:00", seconds: 211 },
     seo: {
@@ -140,6 +151,7 @@ export const WORKS: Work[] = [
   {
     id: "work-head",
     slug: "head",
+    og: "/og/work/head.jpg",
     spec: true,
     published: { uploadDate: "2026-12-02T08:32:08", seconds: 62 },
     seo: {
@@ -160,6 +172,7 @@ export const WORKS: Work[] = [
   {
     id: "work-marshall",
     slug: "marshall",
+    og: "/og/work/marshall.jpg",
     spec: true,
     published: { uploadDate: "2026-12-04T02:58:51", seconds: 35 },
     seo: {
@@ -215,6 +228,7 @@ export const WORKS: Work[] = [
   {
     id: "work-dharmayana",
     slug: "dharmayana",
+    og: "/og/work/dharmayana.jpg",
     published: { uploadDate: "2026-12-03T04:54:44", seconds: 30 },
     seo: {
       title: "Dharmāyana | Social Film | Synkyn Studios",

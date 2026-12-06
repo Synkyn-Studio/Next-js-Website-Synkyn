@@ -47,6 +47,9 @@ const cardThumb = (w: Work) => {
   return id ? `https://i.ytimg.com/vi/${id}/hq720.jpg` : "";
 };
 const label = (w: Work) => w.category;
+/* Link-preview image: a 1200x630 JPG made for the page if there is one (AVIF/WebP
+   thumbnails show no preview in some apps), else the thumbnail, else the YouTube frame. */
+const shareImage = (w: Work) => w.og || (w.thumbnail ? ikOgImage(w.thumbnail) : cardThumb(w));
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -54,7 +57,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!w) return {};
   const title = w.seo?.title ?? `${w.title} — ${w.category} | ${SITE_NAME}`;
   const description = summary(w);
-  const image = { url: ikOgImage(w.thumbnail || ""), width: 1200, height: 630, alt: `${w.title} — ${SITE_NAME}` };
+  const image = { url: shareImage(w), width: 1200, height: 630, alt: `${w.title} — ${SITE_NAME}` };
   return {
     title: { absolute: title },
     description,
