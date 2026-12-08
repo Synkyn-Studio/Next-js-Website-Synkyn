@@ -8,8 +8,8 @@ export default function HeroSection() {
         <div className="relative overflow-hidden mx-auto w-full h-full hero-inner" style={{ backgroundColor: "#000" }}>
           <div className="absolute inset-0 -z-0 overflow-hidden hero-video-bg" aria-hidden="true">
             <img className="hero-video-poster" src="/images/hero-poster.webp" alt="" aria-hidden="true" fetchPriority="high" decoding="async" />
-            {/* The smallest version starts straight away; heroBackgroundVideo (behaviors/home/hero.ts) fades sharper ones in over it. */}
-            <video suppressHydrationWarning className="hero-bg-video is-live" src="/videos/hero-360.mp4" autoPlay muted loop playsInline preload="auto" disablePictureInPicture disableRemotePlayback tabIndex={-1} />
+            {/* 720p starts straight away; heroBackgroundVideo (behaviors/home/hero.ts) fades 1080p in over it. */}
+            <video suppressHydrationWarning className="hero-bg-video is-live" src="/videos/hero-720.mp4" autoPlay muted loop playsInline preload="auto" disablePictureInPicture disableRemotePlayback tabIndex={-1} />
           </div>
           {/* `hero-content` is the handle the GSAP intro and scroll-out use. */}
           <div className="hero-content relative z-10 flex flex-col h-full px-4 sm:px-6 md:px-12 lg:px-24 pb-6 sm:pb-8 md:pb-10 pt-[100px] sm:pt-24 md:pt-28" style={{ placeContent: "center flex-start" }}>
