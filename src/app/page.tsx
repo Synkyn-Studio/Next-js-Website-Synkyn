@@ -21,12 +21,8 @@ export default function HomePage() {
   preconnect("https://ik.imagekit.io", { crossOrigin: "anonymous" });
   // Plain <img> requests (sponsor logos) use a separate, credentialed connection.
   preconnect("https://ik.imagekit.io");
-  preconnect("https://player.vimeo.com");
-  prefetchDNS("https://vod-progressive.akamaized.net");
-  // The hero stream comes from here: open the connection early, not just the DNS lookup.
-  preconnect("https://vod-adaptive-ak.vimeocdn.com", { crossOrigin: "anonymous" });
-  preconnect("https://i.vimeocdn.com", { crossOrigin: "anonymous" });
-  preconnect("https://f.vimeocdn.com", { crossOrigin: "anonymous" });
+  // Showreel and the AI VFX row; the hero video is our own file.
+  prefetchDNS("https://player.vimeo.com");
 
   return (
     <>

@@ -72,13 +72,13 @@ export function servicesReel(scope: Scope) {
   /*
     The first row is already "near" when Home opens, and its 3 MB loop used to
     download ahead of the hero video (about 17s of a 1.5 Mbps connection). Nothing
-    here loads until the visitor starts scrolling, or the hero has been playing
-    for a few seconds, or 20s have passed (a hero that never plays).
+    here loads until the visitor starts scrolling, or the hero has reached its
+    sharpest version, or 20s have passed.
   */
   let held = window.scrollY < 8;
   const release = () => { if (held) { held = false; update(); } };
   if (held) {
-    scope.on(document, "synkyn:vimeoready", () => scope.timeout(release, 4000), { once: true });
+    scope.on(document, "synkyn:herosettled", release, { once: true });
     scope.timeout(release, 20000);
   }
 

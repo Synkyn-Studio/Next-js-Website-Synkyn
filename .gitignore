@@ -31,3 +31,6 @@ next-env.d.ts
 
 # local Lighthouse reports (see docs/AUDIT_RESULTS.md)
 /audit-reports/
+
+# original of the hero video (the site uses public/videos/hero-*.mp4)
+/web_visualizer_v2*.mp4

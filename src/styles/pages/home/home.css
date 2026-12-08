@@ -660,19 +660,6 @@ html {
     background: #000;
 }
 
-.hero-video-bg .hero-bg-iframe {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 100vw;
-    height: 56.25vw;
-    min-height: 100vh;
-    min-width: 177.77vh;
-    transform: translate(-50%, -50%);
-    border: 0;
-    pointer-events: none;
-}
-
 .hero-bg-mobile {
     display: none;
 }
@@ -1209,9 +1196,9 @@ html.hero-armed #hero .hero-video-bg {
     pointer-events: none;
 }
 
-/* Iframe starts transparent and fades in over the poster — no hard cut, no
+/* The video starts transparent and fades in over the poster — no hard cut, no
    flash, and nothing visible if the player never arrives. */
-.hero-video-bg .hero-bg-iframe {
+.hero-video-bg .hero-bg-video {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -1222,6 +1209,7 @@ html.hero-armed #hero .hero-video-bg {
     transform: translate(-50%, -50%);
     border: 0;
     z-index: 2;
+    object-fit: cover;
     /* Not a true 0: Safari may hold back autoplay of video it treats as
        invisible, which kept the Mac hero on the poster until the fallback. */
     opacity: .001;
@@ -1229,8 +1217,13 @@ html.hero-armed #hero .hero-video-bg {
     pointer-events: none;
 }
 
-.hero-video-bg.is-playing .hero-bg-iframe {
+.hero-video-bg.is-playing .hero-bg-video.is-live {
     opacity: 1;
+}
+
+/* A sharper version fading in on top of the one already playing. */
+.hero-video-bg.is-playing .hero-bg-video + .hero-bg-video {
+    transition-duration: .6s;
 }
 
 /* Hold the poster underneath rather than removing it — it covers any
@@ -1243,7 +1236,7 @@ html.hero-armed #hero .hero-video-bg {
 @media (prefers-reduced-motion: reduce) {
 
     /* Still frame only. No autoplaying background motion. */
-    .hero-video-bg .hero-bg-iframe {
+    .hero-video-bg .hero-bg-video {
         display: none !important;
     }
 
