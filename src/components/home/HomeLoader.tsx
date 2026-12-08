@@ -107,6 +107,7 @@ export default function HomeLoader() {
           </div>
           <div className="loader-bar" role="progressbar" aria-label="Loading" aria-valuemin={0} aria-valuemax={100} aria-valuenow={1} suppressHydrationWarning>
             <i />
+            <b />
           </div>
           <div className="loader-pct" suppressHydrationWarning>01%</div>
         </div>

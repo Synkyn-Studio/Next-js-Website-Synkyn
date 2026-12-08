@@ -231,26 +231,30 @@ html.is-lite .loader-veil {
     transform: scaleX(var(--loader-progress));
     background: linear-gradient(90deg, rgba(242, 212, 0, 0), rgba(242, 212, 0, .45) 35%, var(--loader-volt) 85%, #fff3b0);
     will-change: transform;
-    /* loader.ts writes the value every frame; this short glide runs on the
-       compositor, so the bar keeps moving through the brief main-thread stalls
-       of parsing and hydration instead of freezing. HOLD_MS covers it. */
-    transition: transform .2s linear;
+    /* Driven by a compositor animation (loader.ts); the variable is the fallback. */
 }
 
-.loader-bar::after {
+/* As wide as the bar and slid along it, so the dot on its right edge is always
+   at the tip of the fill. Moved by transform only, never `left`. */
+.loader-bar b {
+    position: absolute;
+    inset: 0;
+    transform: translateX(calc((var(--loader-progress) - 1) * 100%));
+    opacity: calc(var(--loader-progress) * 8);
+    will-change: transform, opacity;
+}
+
+.loader-bar b::after {
     content: "";
     position: absolute;
     top: 50%;
-    left: calc(var(--loader-progress) * 100%);
+    right: 0;
     width: 4px;
     height: 4px;
-    margin: -2px 0 0 -2px;
+    margin: -2px -2px 0 0;
     border-radius: 50%;
     background: #fff8d6;
     box-shadow: 0 0 8px 2px rgba(242, 212, 0, .75), 0 0 22px 6px rgba(242, 212, 0, .22);
-    /* Fades in over the first ~12%, so the tip appears with the fill. */
-    opacity: calc(var(--loader-progress) * 8);
-    transition: left .2s linear, opacity .2s linear;
 }
 
 .loader.is-complete .loader-bar {

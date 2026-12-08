@@ -1,7 +1,7 @@
 /*
   Synkyn Studios — Loading Controller (assets/loader.js).
 
-  Runs a fixed 3s timeline: a 01% → 100% counter, a short hold on 100%, then
+  Runs a fixed 4s timeline: a 01% → 100% counter, a short hold on 100%, then
   the frosted veil eases out of blur. Home is never in focus before the bar is
   full.
 
@@ -88,14 +88,14 @@ export function loaderBootstrap(): LoaderHandle {
   const pctEl = loader.querySelector(".loader-pct") as HTMLElement | null;
   const barEl = loader.querySelector(".loader-bar") as HTMLElement | null;
   /*
-    Fixed timeline: the loader always covers the page for exactly 3s.
+    Fixed timeline: the loader always covers the page for exactly 4s.
     The counter runs 01% → 100% over FILL_MS, holds on 100% for HOLD_MS, and
     only then does the veil ease out of blur to reveal Home (OPEN_MS). It does not wait
     for, or cut short on, any loading signal — the page never shows before the
     bar has reached 100%.
-    2700 + 300 = 3.0s on screen, then the 1.5s unblur.
+    3700 + 300 = 4.0s on screen, then the 1.5s unblur.
   */
-  const FILL_MS = 2700;  // 01% → 100%
+  const FILL_MS = 3700;  // 01% → 100%
   const HOLD_MS = 300;   // "100%" beat; also lets the bar's CSS glide land
   const OPEN_MS = 1500;  // unblur + fade: 200ms delay + 1300ms (loader-critical.css)
 
@@ -122,6 +122,28 @@ export function loaderBootstrap(): LoaderHandle {
   // (parsing, hydration) catches up on the next frame instead of drifting.
   const progressAt = (now: number) => Math.max(0.01, Math.min(1, (now - startTime) / FILL_MS));
   paint(progressAt(performance.now()));
+
+  /*
+    The fill (<i>) and the glowing dot at its tip (<b>) run as compositor
+    animations on the counter's own clock, so both glide at a steady speed, locked
+    together, while the main thread is busy parsing and hydrating. Moving the dot
+    with `left` each frame froze and then jumped. Without Web Animations the
+    CSS falls back to --loader-progress.
+  */
+  const glide = (el: Element | null, keyframes: Keyframe[]) => {
+    if (!el || !el.animate) return;
+    try {
+      const a = el.animate(keyframes, { duration: FILL_MS, easing: "linear", fill: "both" });
+      a.startTime = startTime;
+      offs.push(() => a.cancel());
+    } catch (e) { /* the CSS fallback stands */ }
+  };
+  glide(loader.querySelector(".loader-bar i"), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }]);
+  glide(loader.querySelector(".loader-bar b"), [
+    { transform: "translateX(-100%)", opacity: 0 },
+    { opacity: 1, offset: 0.12 },
+    { transform: "translateX(0%)", opacity: 1 },
+  ]);
 
   const open = () => {
     if (stopped) return;
@@ -151,7 +173,7 @@ export function loaderBootstrap(): LoaderHandle {
   frame(step);
 
   // Timers keep the schedule when animation frames are throttled or paused
-  // (a background tab), so the reveal still lands at 3s.
+  // (a background tab), so the reveal still lands at 4s.
   later(complete, Math.max(0, startTime + FILL_MS - performance.now()));
 
   // index.html: a bfcache restore of Home reloads so the loader shows again.

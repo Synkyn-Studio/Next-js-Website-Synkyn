@@ -76,7 +76,7 @@ const SERVICES: Service[] = [
 ];
 
 const vimeoSrc = ({ id, h, start }: { id: string; h?: string; start?: number }) =>
-  `https://player.vimeo.com/video/${id}?${h ? `h=${h}&` : ""}background=1&autoplay=1&autopause=0&loop=1&muted=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1&quality=540p${start ? `#t=${start}s` : ""}`;
+  `https://player.vimeo.com/video/${id}?${h ? `h=${h}&` : ""}background=1&autoplay=1&autopause=0&loop=1&muted=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1&quality=720p${start ? `#t=${start}s` : ""}`;
 
 /** 1 for headline lines up to 20 characters, smaller for longer ones so they still fit on one line. */
 const titleScale = (s: Service) => {

@@ -69,13 +69,27 @@ export function servicesReel(scope: Scope) {
   if (!reduceMotion) section.classList.add("is-armed");
   scope.add(() => section.classList.remove("is-armed"));
 
+  /*
+    The first row is already "near" when Home opens, and its 3 MB loop used to
+    download ahead of the hero video (about 17s of a 1.5 Mbps connection). Nothing
+    here loads until the visitor starts scrolling, or the hero has been playing
+    for a few seconds, or 20s have passed (a hero that never plays).
+  */
+  let held = window.scrollY < 8;
+  const release = () => { if (held) { held = false; update(); } };
+  if (held) {
+    scope.on(document, "synkyn:vimeoready", () => scope.timeout(release, 4000), { once: true });
+    scope.timeout(release, 20000);
+  }
+
   let queued = false;
   const update = () => {
     queued = false;
+    if (window.scrollY >= 8) held = false;
     const vh = window.innerHeight;
     panels.forEach((p, i) => {
       const { top, bottom } = p.getBoundingClientRect();
-      if (top < vh * 1.5 && bottom > -vh) load(i);
+      if (!held && top < vh * 1.5 && bottom > -vh) load(i);
       const on = top < vh && bottom > 0;
       if (on && top < vh * 0.8) p.classList.add("is-in");
       if (on !== playing[i]) { playing[i] = on; send(i, on ? "play" : "pause"); }

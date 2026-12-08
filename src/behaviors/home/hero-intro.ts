@@ -21,10 +21,10 @@ import type { Scope } from "@/lib/runtime/scope";
 
 /*
   How long the hero waits for the loader before playing anyway. It has to clear
-  the loader's fixed timeline (loader.ts: 3s on screen + the 820ms open), or
+  the loader's fixed timeline (loader.ts: 4s on screen + the 1.5s open), or
   the failsafe fires first and the intro plays behind the panels.
 */
-const LOADER_WAIT_MS = 4500;
+const LOADER_WAIT_MS = 6500;
 
 /*
   Resting scale of the background layer. It stays slightly over 1 so the scroll
@@ -141,7 +141,7 @@ export function heroIntro(scope: Scope) {
     if (!ScrollTrigger) return;
     ScrollTrigger.refresh();
     /*
-      The loader opens on a fixed 3s timeline, not when the page has finished
+      The loader opens on a fixed 4s timeline, not when the page has finished
       loading, so images and fonts can still be arriving and moving section
       boundaries. Re-measure every scroll animation once they have.
     */
