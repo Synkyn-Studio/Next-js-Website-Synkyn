@@ -200,8 +200,8 @@ export function showreelModal(scope: Scope) {
   const vTitle = document.getElementById("v-title");
 
   /*
-    The thumbnail player starts once the hero background is playing (or after
-    8s), so the two Vimeo players don't split the connection at start-up and
+    The thumbnail player starts 2s after the hero background is playing (or after
+    12s), so the two Vimeo players don't split the connection at start-up and
     the full-screen video gets there first. Its still frame shows until then.
   */
   let thumbStarted = false;
@@ -221,8 +221,8 @@ export function showreelModal(scope: Scope) {
   };
   if (document.querySelector(".hero-video-bg.is-playing")) startThumb();
   else {
-    scope.on(document, "synkyn:vimeoready", startThumb, { once: true });
-    scope.timeout(startThumb, 8000);
+    scope.on(document, "synkyn:vimeoready", () => scope.timeout(startThumb, 2000), { once: true });
+    scope.timeout(startThumb, 12000);
   }
   if (!videoModal || !modalContent || !iframe || !backdrop) return;
 
