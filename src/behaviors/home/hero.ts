@@ -130,11 +130,12 @@ export function heroBackgroundVideo(scope: Scope) {
       ready = true;
       setQuality("720p");
       const readyAt = performance.now();
-      const net = (navigator as Navigator & { connection?: { downlink?: number; saveData?: boolean } }).connection;
+      const saveData = !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
       const first = () => {
         p.off("timeupdate", first);
-        // Chrome reports the speed (Mbps, capped at 10). Safari does not: there, a first frame within 2s is fast.
-        const fast = net && net.downlink !== undefined ? !net.saveData && net.downlink >= 8 : performance.now() - readyAt < 2000;
+        // Judged by how soon this video really started. Chrome's own estimate (connection.downlink)
+        // read 1.5 Mbps on a connection that carried 1080p, and Safari has none.
+        const fast = !saveData && wanted() && performance.now() - readyAt < 2500;
         if (fast) setQuality("1080p");
       };
       p.on("timeupdate", first);
