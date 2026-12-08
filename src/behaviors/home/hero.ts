@@ -104,16 +104,22 @@ export function heroBackgroundVideo(scope: Scope) {
   };
 
   /*
-    Quality: the embed asks for 1080p. On a connection that cannot carry it the
-    stream drops once to 720p, and never lower (Vimeo's "auto" could settle at
-    360p, which the full-screen hero stretches into a blur).
+    Quality: set through the API as soon as the player is ready, because background
+    embeds ignore the URL's `quality` and stay on "auto". 720p starts quickly; it goes
+    up to 1080p once the connection has shown it is fast. Starting at 1080p took ~19s to show
+    a picture at 1.3 Mbps, and Vimeo then fell to 240p. One long stall at 1080p
+    goes back to 720p for good.
+    This is a request, not a floor: below ~2 Mbps Vimeo still serves 540p or less.
+    Only a file of our own (like public/videos) can guarantee a minimum.
   */
-  let lowered = false;
-  const lowerQuality = () => {
+  let quality: "" | "720p" | "1080p" = "";
+  let settled = false;
+  const setQuality = (next: "720p" | "1080p") => {
     const p = getPlayer();
-    if (lowered || !p) return;
-    lowered = true;
-    p.setQuality("720p").catch(() => undefined);
+    if (!p || quality === next || settled) return;
+    if (quality === "1080p") settled = true;
+    quality = next;
+    p.setQuality(next).catch(() => undefined);
   };
 
   const keepPlaying = (p: any) => {
@@ -122,21 +128,23 @@ export function heroBackgroundVideo(scope: Scope) {
     p.ready().then(() => {
       if (!scope.alive) return;
       ready = true;
+      setQuality("720p");
+      const readyAt = performance.now();
       const net = (navigator as Navigator & { connection?: { downlink?: number; saveData?: boolean } }).connection;
-      if (net && (net.saveData || (net.downlink !== undefined && net.downlink < 5))) lowerQuality();
-      // Safari reports no connection speed: a start this slow says the same thing
-      // (unless it is paused, i.e. autoplay was refused: that is not a slow connection).
-      scope.timeout(() => {
-        if (revealed || !wanted()) return;
-        p.getPaused().then((paused: boolean) => { if (!paused && !revealed) lowerQuality(); }).catch(() => undefined);
-      }, 5000);
+      const first = () => {
+        p.off("timeupdate", first);
+        // Chrome reports the speed (Mbps, capped at 10). Safari does not: there, a first frame within 2s is fast.
+        const fast = net && net.downlink !== undefined ? !net.saveData && net.downlink >= 8 : performance.now() - readyAt < 2000;
+        if (fast) setQuality("1080p");
+      };
+      p.on("timeupdate", first);
       sync();
     }).catch(() => undefined);
     p.on("playing", () => { retries = 0; scope.clearTimeout(stallTimer); });
     p.on("pause", retrySoon);
     p.on("bufferstart", () => {
       scope.clearTimeout(stallTimer);
-      stallTimer = scope.timeout(() => { if (wanted()) lowerQuality(); }, 1200);
+      stallTimer = scope.timeout(() => { if (wanted()) setQuality("720p"); }, 1200);
     });
     p.on("bufferend", () => scope.clearTimeout(stallTimer));
     // The player never answered (failed request or an unfinished Vimeo connection check): load it once more.
