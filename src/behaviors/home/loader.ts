@@ -123,6 +123,28 @@ export function loaderBootstrap(): LoaderHandle {
   const progressAt = (now: number) => Math.max(0.01, Math.min(1, (now - startTime) / FILL_MS));
   paint(progressAt(performance.now()));
 
+  /*
+    The fill (<i>) and the glowing dot at its tip (<b>) run as compositor
+    animations on the counter's own clock, so both glide at a steady speed, locked
+    together, while the main thread is busy parsing and hydrating. Moving the dot
+    with `left` each frame froze and then jumped. Without Web Animations the
+    CSS falls back to --loader-progress.
+  */
+  const glide = (el: Element | null, keyframes: Keyframe[]) => {
+    if (!el || !el.animate) return;
+    try {
+      const a = el.animate(keyframes, { duration: FILL_MS, easing: "linear", fill: "both" });
+      a.startTime = startTime;
+      offs.push(() => a.cancel());
+    } catch (e) { /* the CSS fallback stands */ }
+  };
+  glide(loader.querySelector(".loader-bar i"), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }]);
+  glide(loader.querySelector(".loader-bar b"), [
+    { transform: "translateX(-100%)", opacity: 0 },
+    { opacity: 1, offset: 0.12 },
+    { transform: "translateX(0%)", opacity: 1 },
+  ]);
+
   const open = () => {
     if (stopped) return;
     loader.classList.add("open");
