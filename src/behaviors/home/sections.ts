@@ -1,4 +1,5 @@
 import type { Scope } from "@/lib/runtime/scope";
+import { steadyVideo } from "@/lib/runtime/steady-video";
 
 /**
  * "What we do" rows (components/home/ServicesSection). Each background video
@@ -14,6 +15,7 @@ export function servicesReel(scope: Scope) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Vimeo iframes, or <video> loops of our own (public/videos).
   const frames = panels.map((p) => p.querySelector<HTMLIFrameElement | HTMLVideoElement>(".svc-video"));
+  const steady = frames.map((f) => (f instanceof HTMLVideoElement ? steadyVideo(scope, f) : null));
   // null until the first update, so every frame is told its state once.
   const playing: (boolean | null)[] = panels.map(() => null);
 
@@ -22,8 +24,7 @@ export function servicesReel(scope: Scope) {
     if (f instanceof HTMLVideoElement) {
       // Only once it has been asked to load (preload="none" until then).
       if (f.preload === "none") return;
-      if (method === "play") f.play().catch(() => {});
-      else f.pause();
+      steady[i]?.[method]();
       return;
     }
     const win = f?.contentWindow;
@@ -82,15 +83,33 @@ export function servicesReel(scope: Scope) {
     scope.timeout(release, 30000);
   }
 
+  /*
+    One download at a time, the row nearest the middle of the screen first. Two
+    rows are often partly visible; loading both halved the speed of each, and at
+    3 Mbps the first took 10s to be able to play through.
+  */
+  let recheck: number | null = null;
+  const onScreen = (p: HTMLElement) => { const { top, bottom } = p.getBoundingClientRect(); return top < window.innerHeight && bottom > 0; };
+  const busy = () => frames.some((f, i) => f instanceof HTMLVideoElement && f.preload !== "none" && !steady[i]?.loaded() && onScreen(panels[i]));
+  const nearest = () => {
+    const offs = panels.map((p) => { const { top, bottom } = p.getBoundingClientRect(); return Math.abs((top + bottom - window.innerHeight) / 2); });
+    return offs.indexOf(Math.min(...offs));
+  };
+
   let queued = false;
   const update = () => {
     queued = false;
     if (window.scrollY >= 8) held = false;
     const vh = window.innerHeight;
+    const first = nearest();
+    if (!held && panels[first].getBoundingClientRect().top < vh * 1.5) load(first);
     panels.forEach((p, i) => {
       const { top, bottom } = p.getBoundingClientRect();
-      if (!held && top < vh * 1.5 && bottom > -vh) load(i);
       const on = top < vh && bottom > 0;
+      if (!held && top < vh * 1.5 && bottom > -vh) {
+        if (i === first || !busy()) load(i);
+        else if (recheck === null) recheck = scope.timeout(() => { recheck = null; update(); }, 500);
+      }
       if (on && top < vh * 0.8) p.classList.add("is-in");
       if (on !== playing[i]) { playing[i] = on; send(i, on ? "play" : "pause"); }
     });
