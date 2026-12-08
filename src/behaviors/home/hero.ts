@@ -9,26 +9,20 @@ import { loadVimeoApi } from "@/lib/runtime/vendors";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 /*
-  Background loop, served from public/videos in four sizes. HeroSection renders
-  the smallest; the others are larger files of the same 11.2s cut.
+  Background loop, served from public/videos in two sizes of the same 11.2s cut.
+  HeroSection renders the first; the second replaces it once it has loaded.
 */
-const HERO_SIZES = [
-  { src: "/videos/hero-360.mp4", bytes: 752_000 },
-  { src: "/videos/hero-480.mp4", bytes: 1_228_000 },
-  { src: "/videos/hero-720.mp4", bytes: 2_937_000 },
-  { src: "/videos/hero-1080.mp4", bytes: 6_693_000 },
-];
-/** A size may be skipped when a larger one should arrive within this many seconds. */
-const HERO_PATIENCE_S = 6;
+const HERO_START = "/videos/hero-720.mp4";
+const HERO_SHARP = "/videos/hero-1080.mp4";
 
 /**
- * Home's background video: starts at 360p, then climbs to 1080p as fast as the
- * connection allows, without ever interrupting the picture. A sharper version
+ * Home's background video: starts at 720p and moves up to 1080p as soon as that has
+ * loaded, without ever interrupting the picture. The sharper version
  * downloads completely while the current one keeps playing, is started out of
  * sight, lined up to the same frame, and only then faded in on top.
  *
  * Events: `synkyn:heroready` on the first moving frame, `synkyn:herosettled`
- * when the last size is in (other videos on Home wait for these).
+ * when 1080p is in (other videos on Home wait for these).
  */
 export function heroBackgroundVideo(scope: Scope) {
   const wrap = document.querySelector<HTMLElement>(".hero-video-bg");
@@ -86,17 +80,18 @@ export function heroBackgroundVideo(scope: Scope) {
   /*
     Browsers start playing on very little data, which stuttered for the first few
     seconds at 3 Mbps and below. The video is held at its first frame (the poster
-    shows the same one) until 5s are loaded, or 8s have gone by.
+    shows the same one) until, at the speed it is arriving, the rest will be there
+    before it is needed, or 25s have gone by.
   */
   const loaded = () => (base.buffered.length ? base.buffered.end(base.buffered.length - 1) : 0);
   // Safari's engine can stop loading (or reporting it) early, above all while paused: a playable
-  // video whose loading has not moved for 0.6s is as ready as it will get.
+  // video whose loading has not moved for 1.2s is as ready as it will get.
   let seen = -1;
   let seenAt = 0;
   const loadedTo = (seconds: number) => {
     const now = performance.now();
     if (loaded() !== seen) { seen = loaded(); seenAt = now; }
-    return seen >= seconds || (base.readyState >= 3 && now - seenAt > 600);
+    return seen >= seconds || (base.readyState >= 3 && now - seenAt > 1200);
   };
   const letGo = () => {
     if (!holding) return;
@@ -105,9 +100,18 @@ export function heroBackgroundVideo(scope: Scope) {
     tryPlay();
   };
   const holdFrom = performance.now();
+  let dataFrom = 0;
+  const willLast = () => {
+    const have = loaded();
+    if (!have || !(base.duration > 0)) return false;
+    dataFrom ||= performance.now() - 200;
+    const perSecond = have / ((performance.now() - dataFrom) / 1000);
+    // 1.3: a margin for a connection that slows down.
+    return have >= 2.5 && ((base.duration - have) / perSecond) * 1.3 <= base.duration;
+  };
   const hold = () => {
     if (!holding) return;
-    if (loadedTo(5) || performance.now() - holdFrom > 8000) { letGo(); return; }
+    if (willLast() || loadedTo(base.duration - 0.3) || performance.now() - holdFrom > 25000) { letGo(); return; }
     // Paused only once it has begun: iPhones load nothing until then.
     if (!base.paused && base.readyState >= 2) { base.pause(); if (base.currentTime > 0) base.currentTime = 0; }
   };
@@ -223,43 +227,31 @@ export function heroBackgroundVideo(scope: Scope) {
     if (climbing) return;
     climbing = true;
     // Never compete with the video on show: let it finish loading first (Safari may stop early, hence the limit).
-    await until(() => loadedTo(base.duration - 0.3), 8000);
-    const saveData = !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    const top = saveData ? 1 : HERO_SIZES.length - 1;
-    // Bytes per second, from the first video's own download where the browser tells.
-    const entry = performance.getEntriesByName(new URL(HERO_SIZES[0].src, location.href).href).pop() as PerformanceResourceTiming | undefined;
-    let speed = entry && entry.transferSize > 100_000 && entry.responseEnd > entry.requestStart
-      ? entry.transferSize / ((entry.responseEnd - entry.requestStart) / 1000) : 0;
-    let size = 0;
+    await until(() => loadedTo(base.duration - 0.3), 15000);
+    // Data saver: 720p is enough.
+    let done = !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     let failures = 0;
-    while (scope.alive && size < top && failures < 4) {
+    while (scope.alive && !done && failures < 4) {
       if (!wanted()) { await pause(400); continue; }
-      let next = size + 1;
-      while (next < top && HERO_SIZES[next + 1].bytes / speed < HERO_PATIENCE_S) next += 1;
       const job = new AbortController();
       download = job;
       let blob: Blob | null = null;
-      const from = performance.now();
       try {
-        const res = await fetch(HERO_SIZES[next].src, { signal: job.signal });
+        const res = await fetch(HERO_SHARP, { signal: job.signal });
         if (res.ok) blob = await res.blob();
       } catch { /* aborted or offline */ }
       download = null;
       if (!scope.alive) return;
-      if (!blob) {
-        if (!job.signal.aborted) { failures += 1; await pause(3000); }
-        continue;
-      }
-      speed = blob.size / ((performance.now() - from) / 1000);
-      if (await show(blob, HERO_SIZES[next].src)) size = next;
-      else failures += 1;
+      if (blob) done = await show(blob, HERO_SHARP);
+      else if (job.signal.aborted) continue; // scrolled away: start again on return
+      if (!done) { failures += 1; await pause(3000); }
     }
     if (scope.alive) announce("synkyn:herosettled");
   };
 
   /* ---------- Wiring ---------- */
   // A remount (React development mode) can find the first video already emptied.
-  if (!base.getAttribute("src")) { base.src = HERO_SIZES[0].src; base.classList.add("is-live"); }
+  if (!base.getAttribute("src")) { base.src = HERO_START; base.classList.add("is-live"); }
   base.muted = true;
   watch(base);
   scope.on(base, "playing", reveal);
@@ -305,7 +297,7 @@ export function showreelModal(scope: Scope) {
 
   /*
     The thumbnail player starts once the hero background has reached its sharpest
-    version (or after 12s), so the full-screen video gets the connection first.
+    version (or after 20s), so the full-screen video gets the connection first.
     Its still frame shows until then.
   */
   let thumbStarted = false;
@@ -324,7 +316,7 @@ export function showreelModal(scope: Scope) {
     }).catch(() => undefined);
   };
   scope.on(document, "synkyn:herosettled", startThumb, { once: true });
-  scope.timeout(startThumb, 12000);
+  scope.timeout(startThumb, 20000);
   if (!videoModal || !modalContent || !iframe || !backdrop) return;
 
   // The modal is moved under <body> when opened; put it back before React
