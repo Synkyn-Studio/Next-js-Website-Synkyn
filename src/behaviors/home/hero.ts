@@ -1,5 +1,5 @@
 /*
-  Home hero: background Vimeo loop (assets/hero-video.js), the hero "in-view"
+  Home hero: background video loop, the hero "in-view"
   class (main.js) and the SHOWREEL modal with custom controls (index.html).
 */
 
@@ -8,174 +8,277 @@ import { loadVimeoApi } from "@/lib/runtime/vendors";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-/** assets/hero-video.js — poster-first reveal, pause off-screen / hidden tab. */
+/*
+  Background loop, served from public/videos in four sizes. HeroSection renders
+  the smallest; the others are larger files of the same 11.2s cut.
+*/
+const HERO_SIZES = [
+  { src: "/videos/hero-360.mp4", bytes: 752_000 },
+  { src: "/videos/hero-480.mp4", bytes: 1_228_000 },
+  { src: "/videos/hero-720.mp4", bytes: 2_937_000 },
+  { src: "/videos/hero-1080.mp4", bytes: 6_693_000 },
+];
+/** A size may be skipped when a larger one should arrive within this many seconds. */
+const HERO_PATIENCE_S = 6;
+
+/**
+ * Home's background video: starts at 360p, then climbs to 1080p as fast as the
+ * connection allows, without ever interrupting the picture. A sharper version
+ * downloads completely while the current one keeps playing, is started out of
+ * sight, lined up to the same frame, and only then faded in on top.
+ *
+ * Events: `synkyn:heroready` on the first moving frame, `synkyn:herosettled`
+ * when the last size is in (other videos on Home wait for these).
+ */
 export function heroBackgroundVideo(scope: Scope) {
   const wrap = document.querySelector<HTMLElement>(".hero-video-bg");
-  if (!wrap) return;
-  const frame = wrap.querySelector<HTMLIFrameElement>(".hero-bg-iframe");
-  if (!frame) return;
+  const base = wrap?.querySelector<HTMLVideoElement>("video.hero-bg-video");
+  if (!wrap || !base) return;
+  const announce = (name: string) => { try { document.dispatchEvent(new CustomEvent(name)); } catch { /* noop */ } };
 
-  let revealed = false;
-  const reveal = () => {
-    if (revealed) return;
-    revealed = true;
-    wrap.classList.add("is-playing");
-    try { document.dispatchEvent(new CustomEvent("synkyn:vimeoready")); } catch { /* noop */ }
-  };
+  const poster = wrap.querySelector<HTMLImageElement>(".hero-video-poster");
+  if (poster) {
+    scope.on(poster, "error", () => { poster.style.display = "none"; }, { once: true });
+    if (poster.complete && poster.naturalWidth === 0) poster.style.display = "none";
+  }
 
-  /*
-    Reveal on the first decoded frame, not on the iframe's `load` — `load` and
-    `ready` fire while the player is still black, which read as a slow start
-    (most visibly in Safari, where HLS start-up takes longest). Until then the
-    poster stays up — and it stays up for good if no frame ever plays (Low
-    Power Mode, data saver, Vimeo blocked or unreachable). There is no timed
-    fallback: revealing a player that is not playing covers the poster with a
-    black box and a spinner.
-  */
-  const boot = () => {
-    const onMessage = (e: MessageEvent) => {
-      if (!e || !e.data || revealed || e.source !== frame.contentWindow) return;
-      try {
-        const data = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
-        if (data && (data.event === "playing" || data.event === "timeupdate" || data.event === "bufferend")) reveal();
-      } catch { /* not JSON */ }
-    };
-    scope.on(window, "message", onMessage);
-    loadVimeoApi().then(() => {
-      if (!scope.alive) return;
-      const p = getPlayer();
-      if (!p) return;
-      keepPlaying(p);
-      if (revealed) return;
-      p.on("playing", reveal);
-      p.on("timeupdate", reveal);
-      // A player that finished booting before we attached is already running.
-      p.getPaused().then((paused: boolean) => { if (!paused) p.getCurrentTime().then((t: number) => { if (t > 0) reveal(); }); }).catch(() => undefined);
-    }).catch(() => undefined);
-  };
-  let player: any = null;
-  const getPlayer = () => {
-    if (player) return player;
-    if (!(window.Vimeo && window.Vimeo.Player) || !frame.src) return null;
-    try { player = new window.Vimeo.Player(frame); } catch { return null; }
-    return player;
-  };
-  // Each Vimeo player keeps global `message`/`fullscreenchange` listeners, so
-  // it must be destroyed when leaving the page. `destroy()` also removes the
-  // iframe, so it only runs once the iframe is really gone from the document
-  // (React's StrictMode remount in development keeps it connected).
-  scope.add(() => {
-    if (!player) return;
-    if (frame.isConnected) player.pause?.().catch(() => undefined);
-    else player.destroy?.().catch(() => undefined);
-  });
+  // Reduced motion: the still frame only (home.css hides the video).
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    base.pause();
+    announce("synkyn:herosettled");
+    return;
+  }
 
-  /*
-    Keeping it running. The loop should play whenever the hero is on screen in a
-    visible tab; a play request can be refused (autoplay policy, Low Power Mode)
-    or a stream can stop by itself, so a stopped player is asked again instead of
-    being left on a frozen frame.
-  */
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let live = base; // the video on show
+  let holding = true; // the first seconds are still loading
   let inView = true;
   let retries = 0;
   let retryTimer: number | null = null;
-  const wanted = () => inView && !document.hidden && !still;
-  const tryPlay = () => {
-    const p = getPlayer();
-    if (!p || !wanted()) return;
-    p.getPaused().then((paused: boolean) => {
-      if (paused && scope.alive && wanted()) p.play().catch(retrySoon);
-    }).catch(() => undefined);
-  };
+  const wanted = () => scope.alive && inView && !document.hidden;
+
+  /* ---------- Keeping it running ---------- */
+  const tryPlay = () => { if (wanted() && !holding && live.paused) live.play().catch(retrySoon); };
   // 0.4s, 0.8s, 1.6s … up to six tries; playing, returning to the hero or a tap starts the count again.
   const retrySoon = () => {
-    if (!scope.alive || !wanted() || retries >= 6) return;
+    if (!wanted() || holding || retries >= 6) return;
     scope.clearTimeout(retryTimer);
     retryTimer = scope.timeout(tryPlay, 400 * 2 ** retries);
     retries += 1;
   };
+  let download: AbortController | null = null;
   const sync = () => {
-    const p = getPlayer();
-    if (!p) return;
     retries = 0;
     if (wanted()) tryPlay();
-    else p.pause().catch(() => undefined);
+    else {
+      live.pause();
+      // Out of sight: leave the connection to whatever is on screen. climb() starts again on return.
+      if (!inView) download?.abort();
+    }
+  };
+  const watch = (v: HTMLVideoElement) => {
+    scope.on(v, "playing", () => { retries = 0; });
+    scope.on(v, "pause", () => { if (v === live) retrySoon(); });
   };
 
+  /* ---------- First frame ---------- */
+  // The poster stays up until the video really moves, and for good if it never may (Low Power Mode).
+  let started = false;
   /*
-    Quality: set through the API as soon as the player is ready, because background
-    embeds ignore the URL's `quality` and stay on "auto". 720p starts quickly; it goes
-    up to 1080p once the connection has shown it is fast. Starting at 1080p took ~19s to show
-    a picture at 1.3 Mbps, and Vimeo then fell to 240p. One long stall at 1080p
-    goes back to 720p for good.
-    This is a request, not a floor: below ~2 Mbps Vimeo still serves 540p or less.
-    Only a file of our own (like public/videos) can guarantee a minimum.
+    Browsers start playing on very little data, which stuttered for the first few
+    seconds at 3 Mbps and below. The video is held at its first frame (the poster
+    shows the same one) until 5s are loaded, or 8s have gone by.
   */
-  let quality: "" | "720p" | "1080p" = "";
-  let settled = false;
-  const setQuality = (next: "720p" | "1080p") => {
-    const p = getPlayer();
-    if (!p || quality === next || settled) return;
-    if (quality === "1080p") settled = true;
-    quality = next;
-    p.setQuality(next).catch(() => undefined);
+  const loaded = () => (base.buffered.length ? base.buffered.end(base.buffered.length - 1) : 0);
+  // Safari's engine can stop loading (or reporting it) early, above all while paused: a playable
+  // video whose loading has not moved for 0.6s is as ready as it will get.
+  let seen = -1;
+  let seenAt = 0;
+  const loadedTo = (seconds: number) => {
+    const now = performance.now();
+    if (loaded() !== seen) { seen = loaded(); seenAt = now; }
+    return seen >= seconds || (base.readyState >= 3 && now - seenAt > 600);
+  };
+  const letGo = () => {
+    if (!holding) return;
+    holding = false;
+    scope.clearInterval(holdTimer);
+    tryPlay();
+  };
+  const holdFrom = performance.now();
+  const hold = () => {
+    if (!holding) return;
+    if (loadedTo(5) || performance.now() - holdFrom > 8000) { letGo(); return; }
+    // Paused only once it has begun: iPhones load nothing until then.
+    if (!base.paused && base.readyState >= 2) { base.pause(); if (base.currentTime > 0) base.currentTime = 0; }
+  };
+  const holdTimer = scope.interval(hold, 100);
+  const reveal = () => {
+    if (started || holding || base.paused || base.currentTime <= 0) return;
+    started = true;
+    wrap.classList.add("is-playing");
+    announce("synkyn:heroready");
+    void climb();
   };
 
-  const keepPlaying = (p: any) => {
-    let ready = false;
-    let stallTimer: number | null = null;
-    p.ready().then(() => {
+  /* ---------- Sharper versions ---------- */
+  const pause = (ms: number) => new Promise<void>((resolve) => { scope.timeout(resolve, ms); });
+  const until = async (test: () => boolean, ms: number) => {
+    const end = performance.now() + ms;
+    while (scope.alive && !test() && performance.now() < end) await pause(50);
+    return scope.alive && test();
+  };
+  const event = (v: HTMLVideoElement, name: string, ms: number) => new Promise<boolean>((resolve) => {
+    scope.on(v, name, () => resolve(true), { once: true });
+    scope.timeout(() => resolve(false), ms);
+  });
+  const urls = new Set<string>();
+  const extras = new Set<HTMLVideoElement>();
+  const discard = (v: HTMLVideoElement) => {
+    const url = v.src;
+    v.pause();
+    v.removeAttribute("src");
+    v.load();
+    // The first video belongs to React and stays in the page, empty.
+    if (v === base) v.classList.remove("is-live");
+    else { v.remove(); extras.delete(v); }
+    if (urls.delete(url)) URL.revokeObjectURL(url);
+  };
+  scope.add(() => {
+    download?.abort();
+    extras.forEach(discard);
+    urls.forEach((u) => URL.revokeObjectURL(u));
+    wrap.classList.remove("is-playing");
+  });
+
+  /** Puts `next` on the same frame as the live video, out of sight. False if it could not. */
+  const align = async (next: HTMLVideoElement, tolerance: number) => {
+    const length = live.duration;
+    // Room to seek, start and fade before the loop point.
+    if (!(await until(() => wanted() && !live.paused && live.currentTime > 0.1 && live.currentTime < length - 2.2, 20000))) return false;
+    const seeked = event(next, "seeked", 4000);
+    next.currentTime = live.currentTime + 0.3;
+    if (!(await seeked)) return false;
+    await until(() => live.currentTime >= next.currentTime, 1000);
+    try { await next.play(); } catch { return false; }
+    // Any remaining offset is closed by running slightly fast or slow (a frame is 42ms).
+    const end = performance.now() + 2500;
+    let gap = 1;
+    while (wanted() && performance.now() < end) {
+      gap = live.currentTime - next.currentTime;
+      if (Math.abs(gap) < 0.015 && next.currentTime > 0) break;
+      next.playbackRate = 1 + Math.max(-0.4, Math.min(0.4, gap * 4));
+      await new Promise<void>((resolve) => { scope.raf(() => resolve()); });
+    }
+    next.playbackRate = 1;
+    return wanted() && Math.abs(gap) < tolerance;
+  };
+
+  const show = async (blob: Blob, file: string) => {
+    const next = document.createElement("video");
+    const url = URL.createObjectURL(blob);
+    urls.add(url);
+    extras.add(next);
+    next.className = "hero-bg-video";
+    next.muted = true;
+    next.defaultMuted = true;
+    next.loop = true;
+    next.playsInline = true;
+    next.setAttribute("playsinline", "");
+    next.disablePictureInPicture = true;
+    next.disableRemotePlayback = true;
+    next.tabIndex = -1;
+    next.preload = "auto";
+    wrap.appendChild(next);
+    const open = (src: string, ms: number) => {
+      const usable = event(next, "canplay", ms);
+      next.src = src;
+      return Promise.race([usable, event(next, "error", ms).then(() => false)]);
+    };
+    // From memory, so it cannot stall; a browser that refuses that gets the file itself, by now in its cache.
+    let usable = await open(url, 5000);
+    if (!usable && scope.alive) {
+      urls.delete(url);
+      URL.revokeObjectURL(url);
+      usable = await open(file, 15000);
+    }
+    if (!scope.alive) return false;
+    if (!usable) { discard(next); return false; }
+    for (let i = 0; i < 4 && scope.alive; i += 1) {
+      // Within a frame; the last tries accept two or three, which the fade still hides.
+      if (!(await align(next, i < 2 ? 0.045 : 0.12))) { next.pause(); await pause(300); continue; }
+      const old = live;
+      live = next;
+      watch(next);
+      next.classList.add("is-live");
+      await pause(700); // the fade (home.css), with the old one still running underneath
+      if (scope.alive) discard(old);
+      return true;
+    }
+    if (scope.alive) discard(next);
+    return false;
+  };
+
+  let climbing = false;
+  const climb = async () => {
+    if (climbing) return;
+    climbing = true;
+    // Never compete with the video on show: let it finish loading first (Safari may stop early, hence the limit).
+    await until(() => loadedTo(base.duration - 0.3), 8000);
+    const saveData = !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const top = saveData ? 1 : HERO_SIZES.length - 1;
+    // Bytes per second, from the first video's own download where the browser tells.
+    const entry = performance.getEntriesByName(new URL(HERO_SIZES[0].src, location.href).href).pop() as PerformanceResourceTiming | undefined;
+    let speed = entry && entry.transferSize > 100_000 && entry.responseEnd > entry.requestStart
+      ? entry.transferSize / ((entry.responseEnd - entry.requestStart) / 1000) : 0;
+    let size = 0;
+    let failures = 0;
+    while (scope.alive && size < top && failures < 4) {
+      if (!wanted()) { await pause(400); continue; }
+      let next = size + 1;
+      while (next < top && HERO_SIZES[next + 1].bytes / speed < HERO_PATIENCE_S) next += 1;
+      const job = new AbortController();
+      download = job;
+      let blob: Blob | null = null;
+      const from = performance.now();
+      try {
+        const res = await fetch(HERO_SIZES[next].src, { signal: job.signal });
+        if (res.ok) blob = await res.blob();
+      } catch { /* aborted or offline */ }
+      download = null;
       if (!scope.alive) return;
-      ready = true;
-      setQuality("720p");
-      const readyAt = performance.now();
-      const saveData = !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-      const first = () => {
-        p.off("timeupdate", first);
-        // Judged by how soon this video really started. Chrome's own estimate (connection.downlink)
-        // read 1.5 Mbps on a connection that carried 1080p, and Safari has none.
-        const fast = !saveData && wanted() && performance.now() - readyAt < 2500;
-        if (fast) setQuality("1080p");
-      };
-      p.on("timeupdate", first);
-      sync();
-    }).catch(() => undefined);
-    p.on("playing", () => { retries = 0; scope.clearTimeout(stallTimer); });
-    p.on("pause", retrySoon);
-    p.on("bufferstart", () => {
-      scope.clearTimeout(stallTimer);
-      stallTimer = scope.timeout(() => { if (wanted()) setQuality("720p"); }, 1200);
-    });
-    p.on("bufferend", () => scope.clearTimeout(stallTimer));
-    // The player never answered (failed request or an unfinished Vimeo connection check): load it once more.
-    scope.timeout(() => { if (!ready && !revealed && !still) frame.src = frame.src; }, 15000);
+      if (!blob) {
+        if (!job.signal.aborted) { failures += 1; await pause(3000); }
+        continue;
+      }
+      speed = blob.size / ((performance.now() - from) / 1000);
+      if (await show(blob, HERO_SIZES[next].src)) size = next;
+      else failures += 1;
+    }
+    if (scope.alive) announce("synkyn:herosettled");
   };
 
+  /* ---------- Wiring ---------- */
+  // A remount (React development mode) can find the first video already emptied.
+  if (!base.getAttribute("src")) { base.src = HERO_SIZES[0].src; base.classList.add("is-live"); }
+  base.muted = true;
+  watch(base);
+  scope.on(base, "playing", reveal);
+  scope.on(base, "timeupdate", reveal);
   scope.on(document, "visibilitychange", sync);
-  scope.on(window, "online", sync);
+  scope.on(window, "pageshow", sync);
   // Where autoplay is refused, the visitor's first tap or key press may allow it.
-  const onGesture = () => { if (wanted()) { retries = 0; tryPlay(); } };
-  for (const type of ["pointerup", "keydown"]) scope.on(document, type as "pointerup", onGesture, { passive: true, once: true });
+  const onGesture = () => { retries = 0; tryPlay(); };
+  for (const type of ["pointerup", "keydown"]) scope.on(document, type, onGesture, { passive: true });
   if ("IntersectionObserver" in window) {
-    const io = scope.observe(new IntersectionObserver((entries) => {
+    scope.observe(new IntersectionObserver((entries) => {
       inView = entries[entries.length - 1].isIntersecting;
       sync();
-    }, { threshold: 0.05 }));
-    io.observe(wrap);
+    }, { threshold: 0.05 })).observe(wrap);
   }
-
-  const doc = document as Document & { prerendering?: boolean };
-  if (doc.prerendering) scope.on(document, "prerenderingchange", boot, { once: true });
-  else boot();
-
-  scope.on(window, "pageshow", (e: PageTransitionEvent) => { if (e.persisted) { revealed = false; reveal(); } });
-
-  const poster = wrap.querySelector<HTMLImageElement>(".hero-video-poster");
-  if (poster && poster.tagName === "IMG") {
-    scope.on(poster, "error", () => { poster.style.display = "none"; }, { once: true });
-    if (poster.complete && poster.naturalWidth === 0) poster.style.display = "none";
-  }
+  // Once it has played it may never be left standing, whatever stopped it.
+  scope.interval(() => { if (started) tryPlay(); }, 2000);
+  hold();
+  reveal();
 }
 
 /** main.js — toggles `in-view` on #hero. */
@@ -201,9 +304,9 @@ export function showreelModal(scope: Scope) {
   const vTitle = document.getElementById("v-title");
 
   /*
-    The thumbnail player starts 2s after the hero background is playing (or after
-    12s), so the two Vimeo players don't split the connection at start-up and
-    the full-screen video gets there first. Its still frame shows until then.
+    The thumbnail player starts once the hero background has reached its sharpest
+    version (or after 12s), so the full-screen video gets the connection first.
+    Its still frame shows until then.
   */
   let thumbStarted = false;
   const startThumb = () => {
@@ -220,11 +323,8 @@ export function showreelModal(scope: Scope) {
       p.on("timeupdate", show);
     }).catch(() => undefined);
   };
-  if (document.querySelector(".hero-video-bg.is-playing")) startThumb();
-  else {
-    scope.on(document, "synkyn:vimeoready", () => scope.timeout(startThumb, 2000), { once: true });
-    scope.timeout(startThumb, 12000);
-  }
+  scope.on(document, "synkyn:herosettled", startThumb, { once: true });
+  scope.timeout(startThumb, 12000);
   if (!videoModal || !modalContent || !iframe || !backdrop) return;
 
   // The modal is moved under <body> when opened; put it back before React

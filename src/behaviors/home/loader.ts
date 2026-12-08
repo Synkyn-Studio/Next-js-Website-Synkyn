@@ -62,22 +62,6 @@ export function loaderBootstrap(): LoaderHandle {
   // Reduced motion: no counter-and-unblur intro, just the page.
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { kill(); return handle; }
 
-  /*
-    Start the Vimeo Player API now, while the page is still parsing: the hero
-    reveals on its first `playing` event. `loadScript("vimeo-api-js")` in
-    vendors.ts adopts this tag. (A preload hint in the page would also be
-    applied on every other page that merely prefetches Home.)
-  */
-  if (!document.getElementById("vimeo-api-js") && !(window as { Vimeo?: unknown }).Vimeo) {
-    const api = document.createElement("script");
-    api.id = "vimeo-api-js";
-    api.async = true;
-    api.onload = () => { api.dataset.loaded = "true"; };
-    api.onerror = () => { api.dataset.failed = "true"; };
-    api.src = "https://player.vimeo.com/api/player.js";
-    document.head.appendChild(api);
-  }
-
   root.classList.add("show-loader");
   root.classList.remove("hide-loader", "loader-open");
   // The veil is up and blurring the page, so the first-paint cover (layout.tsx) can go.
