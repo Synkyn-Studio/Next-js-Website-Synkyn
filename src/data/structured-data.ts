@@ -136,7 +136,7 @@ export const STRUCTURED_DATA: Record<PageKey, object[]> = {
           },
           "primaryImageOfPage": {
             "@type": "ImageObject",
-            "url": "https://www.synkynstudios.com/og/home-v2.jpg",
+            "url": "https://www.synkynstudios.com/og/home-v3.jpg",
             "width": 1200,
             "height": 630
           },
