@@ -50,7 +50,7 @@ export const WORKS: Work[] = [
   {
     id: "work-nbk111",
     slug: "nbk111",
-    og: "/og/work/nbk111.jpg",
+    og: "/og/work/nbk111-v3.jpg",
     title: "NBK111",
     category: "Film / Trailer",
     tag: "YouTube",
@@ -60,7 +60,7 @@ export const WORKS: Work[] = [
   {
     id: "work-america-america-2",
     slug: "america-america-2",
-    og: "/og/work/america-america-2.jpg",
+    og: "/og/work/america-america-2-v3.jpg",
     seo: {
       title: "America America 2 | Film / Trailer | Synkyn Studios",
       description: "America America 2: Official Trailer. Starring Nirup, Shanvi & Pruthvi. Directed by Nagathihalli Chandrashekhar.",
@@ -85,6 +85,7 @@ export const WORKS: Work[] = [
   {
     id: "work-red-bus",
     slug: "redbus",
+    og: "/og/work/redbus-v3.jpg",
     published: { uploadDate: "2026-07-08T12:07:41+05:30", seconds: 20 },
     seo: {
       title: "RedBus | AI VFX | Synkyn Studios",
@@ -106,6 +107,7 @@ export const WORKS: Work[] = [
   {
     id: "work-tata-sampann",
     slug: "tata-sampann",
+    og: "/og/work/tata-sampann-v3.jpg",
     published: { uploadDate: "2026-07-18T11:28:54+05:30", seconds: 4 },
     seo: {
       title: "Tata Sampann | Ad Film | Synkyn Studios",
@@ -126,7 +128,7 @@ export const WORKS: Work[] = [
   {
     id: "work-418",
     slug: "418-the-last-warning",
-    og: "/og/work/418-the-last-warning.jpg",
+    og: "/og/work/418-the-last-warning-v3.jpg",
     feature: true,
     published: { uploadDate: "2026-10-04T22:37:08-07:00", seconds: 211 },
     seo: {
@@ -151,7 +153,7 @@ export const WORKS: Work[] = [
   {
     id: "work-head",
     slug: "head",
-    og: "/og/work/head.jpg",
+    og: "/og/work/head-v3.jpg",
     spec: true,
     published: { uploadDate: "2026-12-02T08:32:08", seconds: 62 },
     seo: {
@@ -172,7 +174,7 @@ export const WORKS: Work[] = [
   {
     id: "work-marshall",
     slug: "marshall",
-    og: "/og/work/marshall.jpg",
+    og: "/og/work/marshall-v3.jpg",
     spec: true,
     published: { uploadDate: "2026-12-04T02:58:51", seconds: 35 },
     seo: {
@@ -191,6 +193,7 @@ export const WORKS: Work[] = [
   {
     id: "work-camel-2",
     slug: "camel-crayons",
+    og: "/og/work/camel-crayons-v3.jpg",
     spec: true,
     published: { uploadDate: "2026-07-10T13:30:58+05:30", seconds: 41 },
     seo: {
@@ -208,6 +211,7 @@ export const WORKS: Work[] = [
   {
     id: "work-tata-sampann-haldi",
     slug: "tata-sampann-haldi",
+    og: "/og/work/tata-sampann-haldi-v3.jpg",
     published: { uploadDate: "2026-10-13T08:37:17+05:30", seconds: 20 },
     seo: {
       title: "Tata Sampann Haldi | Ad Film | Synkyn Studios",
@@ -228,7 +232,7 @@ export const WORKS: Work[] = [
   {
     id: "work-dharmayana",
     slug: "dharmayana",
-    og: "/og/work/dharmayana.jpg",
+    og: "/og/work/dharmayana-v3.jpg",
     published: { uploadDate: "2026-12-03T04:54:44", seconds: 30 },
     seo: {
       title: "Dharmāyana | Social Film | Synkyn Studios",
